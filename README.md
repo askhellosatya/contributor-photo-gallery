@@ -1,7 +1,7 @@
 # Contributor Photo Gallery
 
 [![WordPress.org version](https://img.shields.io/wordpress/plugin/v/contributor-photo-gallery?label=WordPress.org)](https://wordpress.org/plugins/contributor-photo-gallery/)
-[![Tested up to](https://img.shields.io/wordpress/plugin/tested/contributor-photo-gallery)](https://wordpress.org/plugins/contributor-photo-gallery/)
+[![Tested up to](https://img.shields.io/wordpress/plugin/tested/contributor-photo-gallery?label=WordPress)](https://wordpress.org/plugins/contributor-photo-gallery/)
 [![Active installs](https://img.shields.io/wordpress/plugin/installs/contributor-photo-gallery)](https://wordpress.org/plugins/contributor-photo-gallery/)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-blue)](LICENSE)
 
