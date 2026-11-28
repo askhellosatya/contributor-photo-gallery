@@ -3,8 +3,8 @@ Contributors: hellosatya, bhargavbhandari90, sajidansari65, phantomcluster, mkrn
 Tags: gallery, photography, portfolio, shortcode, responsive
 Donate link: https://paypal.me/hellosatya
 Requires at least: 5.8
-Tested up to: 7.0
-Stable tag: 2.6.1
+Tested up to: 7.1
+Stable tag: 2.6.2
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -122,6 +122,13 @@ No. It is optimized with:
 
 
 == Changelog ==
+
+= 2.6.2 =
+
+* Add files via upload
+* Rename icon.svg to .wordpress-org/icon.svg
+* Leave development files out of the plugin zip (#38)
+* Test with WordPress 7.1 and update Tested up to (#48)
 
 = 2.6.1 - 2026-07-07 =
 * Security: Added ABSPATH guards to the API and Cache classes to block direct file access.

@@ -13,14 +13,14 @@ The following versions currently receive security updates and fixes.
 | older than last tag   | ❌        |
 
 Notes:
-- If formal releases with semantic versioning are introduced, this table will be updated to list explicit supported ranges (for example, 1.2.x).
 - Security fixes are backported to the latest tagged release when feasible.
 
 ## Reporting a Vulnerability
 
 Please report security issues privately so there’s time to fix them before public disclosure.
 
-- Preferred: send details via the contact form at https://satyamvishwakarma.com/contact with the subject “Security - Contributor Photo Gallery”.
+- Preferred: open the repository's **Security** tab and click **Report a vulnerability** ([direct link](https://github.com/askhellosatya/contributor-photo-gallery/security/advisories/new)).
+- Or send details via the contact form at https://satyamvishwakarma.com/contact with the subject “Security - Contributor Photo Gallery”.
 - If possible, include:
   - A clear description of the issue and potential impact.
   - Steps to reproduce (PoC if available).

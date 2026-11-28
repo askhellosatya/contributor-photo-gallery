@@ -1,0 +1,40 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Contributor Photo Gallery demo",
+		"description": "Installs the latest release and opens a page with a sample WordPress.org photo gallery.",
+		"author": "askhellosatya"
+	},
+	"landingPage": "/gallery-demo/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/askhellosatya/contributor-photo-gallery/releases/latest/download/contributor-photo-gallery.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Contributor Photo Gallery demo",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; $options = cpglry_get_plugin_options(); $options['default_user_id'] = '21053005'; update_option( 'cpglry_options', $options ); $id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'gallery-demo', 'post_title' => 'Contributor Photo Gallery demo', 'post_content' => \"<!-- wp:paragraph --><p>Photos from WordPress.org/photos, shown with the <code>[[cp_gallery]]</code> shortcode. Change the contributor and card style under Contributor Photo Gallery in the admin menu.</p><!-- /wp:paragraph -->\\n<!-- wp:shortcode -->[cp_gallery per_page=\\\"8\\\" columns=\\\"4\\\"]<!-- /wp:shortcode -->\" ), true ); if ( is_wp_error( $id ) ) { throw new Exception( $id->get_error_message() ); } flush_rewrite_rules();"
+		}
+	]
+}

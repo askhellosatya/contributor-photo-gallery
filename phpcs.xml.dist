@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset name="Contributor Photo Gallery">
+	<description>Coding standards for Contributor Photo Gallery.</description>
+
+	<file>.</file>
+
+	<exclude-pattern type="relative">^vendor/*</exclude-pattern>
+	<exclude-pattern type="relative">^node_modules/*</exclude-pattern>
+	<exclude-pattern type="relative">^build/*</exclude-pattern>
+	<exclude-pattern type="relative">^release/*</exclude-pattern>
+	<!-- Claude Code skills and worktrees (copies of this repo), not part of it. -->
+	<!-- type="relative" anchors each pattern to this folder: an absolute-path
+	     pattern like /.claude/* would hide every file when the repo itself is
+	     checked out inside a .claude/ folder (Claude Code worktrees). -->
+	<exclude-pattern type="relative">^\.claude/*</exclude-pattern>
+	<!-- Pre-submission test scripts run in WordPress Playground, not plugin code. -->
+	<exclude-pattern type="relative">^bin/presubmit/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+	<arg name="cache" value=".phpcs.cache"/>
+
+	<!-- Minimum versions: keep in sync with the plugin header and readme.txt. -->
+	<config name="testVersion" value="8.0-"/>
+	<config name="minimum_wp_version" value="5.8"/>
+
+	<rule ref="WordPress"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="contributor-photo-gallery"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="cpglry"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

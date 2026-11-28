@@ -1,50 +1,94 @@
-.github
-.vscode
-.idea
+# Files and folders left out of the release zip and the deploys.
+# Patterns use rsync/.gitignore syntax; a leading "/" anchors to the repo root.
+# Anything NOT listed here is "deployable": changing it triggers a release.
 
-docker-compose.yml
-Dockerfile
-.docker
+# GitHub, CI and repo setup
+/.github
+/bin
+/.wordpress-org
 
+# Git
 .git
-.gitattributes
-.wordpress-org
-package.json
-webpack.config.js
-*.zip
-
-.env
 .gitignore
+.gitattributes
 .distignore
 
-node_modules
+# IDE / editors / AI assistants
+.vscode
+.vscodeignore
+.idea
+sftp.json
+/.claude
+CLAUDE.md
 
-tests
+# Docker (local development)
+/.docker
+Dockerfile
+docker-compose.yml
 
-phpunit.xml.dist
+# Environment
+.env
+.env.example
 
+# Composer (dev tools only; the plugin does not need vendor/)
+/vendor
+composer.json
 composer.lock
+
+# Node / front-end tooling
+node_modules
+package.json
 package-lock.json
-
-vendor/bin
-
-.editorconfig
+.nvmrc
 .eslintrc
+.eslintcache
 .prettierrc
 .stylelintrc
+.stylelintcache
+
+# Coding standards / static analysis
+.editorconfig
 phpcs.xml
 phpcs.xml.dist
+.phpcs.cache
+phpcs-report.xml
 phpstan.neon
 phpstan.neon.dist
 
+# Testing
+/tests
+phpunit.xml
+phpunit.xml.dist
+phpunit-integration.xml.dist
+.wp-env.json
+.wp-env.override.json
+.phpunit.result.cache
+.phpunit.cache
+
+# Block sources: `npm run build` compiles them into build/, which ships
+/blocks
+
+# Build output
+/release
+*.zip
+
+# OS files
 .DS_Store
 Thumbs.db
 
+# Logs and database dumps
 *.log
 *.sql
 *.sqlite
 
-CODE_OF_CONDUCT.md
-CONTRIBUTING.md
-README.md
-SECURITY.md
+# Documentation only needed on GitHub (readme.txt ships)
+# Anchored, so bundled libraries keep their README and licence files.
+/README.md
+/CODE_OF_CONDUCT.md
+/CONTRIBUTING.md
+/SECURITY.md
+
+# --------------------------------------------------
+# Project-specific (kept from this repo)
+# --------------------------------------------------
+webpack.config.js
