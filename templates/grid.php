@@ -129,8 +129,8 @@ foreach ( $cpglry_photos as $cpglry_photo ) {
 	}
 
 	if ( isset( $cpglry_photo['content']['rendered'] ) ) {
-		$cpglry_title = wp_strip_all_tags( $cpglry_photo['content']['rendered'] );
-		$cpglry_title = mb_substr( $cpglry_title, 0, 30 ) . ( mb_strlen( $cpglry_title ) > 30 ? '...' : '' );
+		// Keep the full description: it is the image's alt text, and long captions are clamped in CSS.
+		$cpglry_title = trim( html_entity_decode( wp_strip_all_tags( $cpglry_photo['content']['rendered'] ), ENT_QUOTES, 'UTF-8' ) );
 	}
 
 	if ( $cpglry_image_url ) {

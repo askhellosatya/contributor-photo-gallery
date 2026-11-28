@@ -204,6 +204,16 @@
     text-align: center;
 }
 
+/* Long captions end on a whole line with an ellipsis; the full text stays in the markup. */
+.cpg-gallery-grid .cpg-photo-content p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: break-word;
+}
+
 .columns-6 .cpg-photo-content p {
     font-size: 11px;
 }

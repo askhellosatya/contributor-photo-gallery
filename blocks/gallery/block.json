@@ -76,5 +76,5 @@
 		}
 	},
 	"editorScript": "cpglry-block-editor",
-	"style": "cpg-frontend"
+	"editorStyle": "cpg-frontend"
 }

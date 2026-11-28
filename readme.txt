@@ -3,7 +3,7 @@ Contributors: hellosatya, mkrndmane, bhargavbhandari90, sajidansari65, phantomcl
 Tags: gallery, photography, portfolio, shortcode, responsive
 Donate link: https://paypal.me/hellosatya
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 3.2.1
 Requires PHP: 8.0
 License: GPLv3
@@ -127,6 +127,12 @@ No. It is optimized with:
 
 
 == Changelog ==
+
+= 3.2.2 - 2026-11-29 =
+
+* Fixed: Photo alt text is no longer cut off at 30 characters; long captions now end on a whole line with an ellipsis.
+* Improved: The gallery stylesheet loads only on pages that show a gallery.
+* Tested with WordPress 7.2.
 
 = 3.2.1 - 2026-11-28 =
 

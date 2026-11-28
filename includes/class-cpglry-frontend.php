@@ -16,14 +16,45 @@ class CPGLRY_Frontend {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
 	}
 
-	public function enqueue_frontend_assets() {
-		// Enqueue the main frontend stylesheet.
-		wp_enqueue_style( 'cpg-frontend', CPGLRY_PLUGIN_URL . 'assets/css/frontend.css', array(), CPGLRY_VERSION );
-
-		// The block may already have attached the critical CSS on init.
+	/**
+	 * Register the gallery stylesheet and its critical inline CSS once.
+	 */
+	public static function register_style() {
+		if ( ! wp_style_is( 'cpg-frontend', 'registered' ) ) {
+			wp_register_style( 'cpg-frontend', CPGLRY_PLUGIN_URL . 'assets/css/frontend.css', array(), CPGLRY_VERSION );
+		}
 		if ( ! wp_styles()->get_data( 'cpg-frontend', 'after' ) ) {
 			wp_add_inline_style( 'cpg-frontend', self::get_critical_css() );
 		}
+	}
+
+	/**
+	 * Load the stylesheet in the head only on pages whose content has a gallery.
+	 * Galleries elsewhere (widgets, templates, archives) load it when they render.
+	 */
+	public function enqueue_frontend_assets() {
+		self::register_style();
+		if ( self::current_post_has_gallery() ) {
+			wp_enqueue_style( 'cpg-frontend' );
+		}
+	}
+
+	/**
+	 * Whether the current singular post contains the shortcode or the block.
+	 *
+	 * @return bool
+	 */
+	private static function current_post_has_gallery() {
+		if ( ! is_singular() ) {
+			return false;
+		}
+		$post = get_post();
+		if ( ! $post ) {
+			return false;
+		}
+		return has_shortcode( $post->post_content, 'cp_gallery' )
+			|| has_shortcode( $post->post_content, 'wpcontrib_photos' )
+			|| has_block( 'contributor-photo-gallery/gallery', $post );
 	}
 
 	/**
@@ -102,6 +133,10 @@ class CPGLRY_Frontend {
 		}
 
 		$atts['columns'] = $columns;
+
+		// Make sure the styles load wherever the gallery is shown.
+		self::register_style();
+		wp_enqueue_style( 'cpg-frontend' );
 
 		ob_start();
 		include CPGLRY_PLUGIN_PATH . 'templates/grid.php';
