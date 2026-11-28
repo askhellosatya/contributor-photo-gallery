@@ -130,35 +130,13 @@ No. It is optimized with:
 
 = 3.2.1 - 2026-11-28 =
 
-* Updated: Plugin description, FAQ and screenshots for per-block styling.
-
-= 3.2.0 - 2026-11-28 =
-
-* New: Card style, background, border, shadow, captions, new-tab links and lazy-loading can be set per block; anything left alone uses the plugin settings.
-* Fixed: The Lazy-load images setting is now respected; images were always lazy-loaded.
-
-= 3.1.4 - 2026-11-28 =
-
-* Updated: Photo credit in the plugin description, and snilesh added to the contributors.
-
-= 3.1.3 - 2026-11-28 =
-
-* Updated: Plugin description rewritten for 3.1, with the new features first.
-
-= 3.1.2 - 2026-11-28 =
-
-* Updated: FAQ for the new settings screen and guided setup.
-
-= 3.1.1 - 2026-11-28 =
-
-* Maintenance release.
-
-= 3.1.0 - 2026-11-28 =
-
+* New: Style each gallery block on its own: card style, background, border, shadow, captions, new-tab links and lazy-loading. Anything left alone uses the plugin settings.
 * New: Redesigned settings page with a guided first-run setup, tabbed settings and a live gallery preview for desktop, tablet and phone.
 * New: Caption alignment option (left, center or right).
+* Fixed: The Lazy-load images setting is now respected; images were always lazy-loaded.
 * Fixed: The setup notice can now be dismissed for good, and WordPress.org username lookups are safer.
-* Updated: Plugin author details and contributors list.
+* Updated: Plugin description, FAQ and screenshots for the new settings screen and per-block styling.
+* Updated: Plugin author details, photo credit and contributors list.
 
 = 3.0.0 - 2026-11-28 =
 
@@ -205,11 +183,8 @@ No. It is optimized with:
 
 == Upgrade Notice ==
 
-= 3.2.0 =
-Style each gallery block on its own: card style, colors, border, shadow, captions, links and lazy-loading. Existing blocks keep using your plugin settings.
-
-= 3.1.3 =
-3.1 brings a guided setup, a redesigned settings screen with a live preview, caption alignment, and the gallery block from 3.0. Your settings carry over.
+= 3.2.1 =
+Style each gallery block on its own, plus 3.1's guided setup, redesigned settings with a live preview and caption alignment. Existing blocks and settings carry over.
 
 = 2.6.0 =
 You can now enter your WordPress.org username instead of a numeric User ID. Existing settings are preserved.
