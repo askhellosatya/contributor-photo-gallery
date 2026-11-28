@@ -28,13 +28,9 @@ class CPGLRY_Block {
 		}
 
 		// Frontend stylesheet, shared with the shortcode. Registering it here lets
-		// block.json load it in the editor preview as well.
-		if ( ! wp_style_is( 'cpg-frontend', 'registered' ) ) {
-			wp_register_style( 'cpg-frontend', CPGLRY_PLUGIN_URL . 'assets/css/frontend.css', array(), CPGLRY_VERSION );
-		}
-		if ( ! wp_styles()->get_data( 'cpg-frontend', 'after' ) ) {
-			wp_add_inline_style( 'cpg-frontend', CPGLRY_Frontend::get_critical_css() );
-		}
+		// block.json load it in the editor preview. On the front end it loads only
+		// where a gallery renders.
+		CPGLRY_Frontend::register_style();
 
 		wp_register_script(
 			'cpglry-block-editor',

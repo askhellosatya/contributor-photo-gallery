@@ -107,10 +107,8 @@ class CPGLRY_Admin {
 		}
 
 		// The preview renders the real gallery markup, so it needs the frontend styles.
-		wp_enqueue_style( 'cpg-frontend', CPGLRY_PLUGIN_URL . 'assets/css/frontend.css', array(), CPGLRY_VERSION );
-		if ( ! wp_styles()->get_data( 'cpg-frontend', 'after' ) ) {
-			wp_add_inline_style( 'cpg-frontend', CPGLRY_Frontend::get_critical_css() );
-		}
+		CPGLRY_Frontend::register_style();
+		wp_enqueue_style( 'cpg-frontend' );
 		wp_enqueue_style( 'cpg-admin', CPGLRY_PLUGIN_URL . 'assets/css/admin.css', array( 'cpg-frontend' ), CPGLRY_VERSION );
 		wp_enqueue_script( 'cpg-admin', CPGLRY_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'wp-i18n' ), CPGLRY_VERSION, true );
 
