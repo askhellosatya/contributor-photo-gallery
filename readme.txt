@@ -4,7 +4,7 @@ Tags: gallery, photography, portfolio, shortcode, responsive
 Donate link: https://paypal.me/hellosatya
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 2.6.2
+Stable tag: 2.6.3
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -122,6 +122,11 @@ No. It is optimized with:
 
 
 == Changelog ==
+
+= 2.6.3 =
+
+* Fix the Reset button next to the background color (#26)
+* Fix custom hex background and caption colors not saving (#28)
 
 = 2.6.2 =
 
