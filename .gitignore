@@ -1,27 +1,78 @@
+# --------------------------------------------------
 # OS
+# --------------------------------------------------
 .DS_Store
+Thumbs.db
 
-# IDE
-.vscode/
-.idea/
-
+# --------------------------------------------------
 # Logs
+# --------------------------------------------------
 *.log
+npm-debug.log*
 
-# Environment
+# --------------------------------------------------
+# Environment (copy .env.example to .env)
+# --------------------------------------------------
 .env
+!.env.example
 
-# Docker
-docker-compose.yml
-.docker/
-Dockerfile
-
+# --------------------------------------------------
 # Node
+# --------------------------------------------------
 node_modules/
-npm-debug.log
 
+# --------------------------------------------------
 # Composer
-vendor/bin/
+# --------------------------------------------------
+/vendor/
 
-# Databse
+# --------------------------------------------------
+# Tooling caches
+# --------------------------------------------------
+.phpcs.cache
+.eslintcache
+.stylelintcache
+phpcs-report.xml
+.phpunit.result.cache
+.phpunit.cache/
+.wp-env.override.json
+
+# --------------------------------------------------
+# Database / Local Development
+# --------------------------------------------------
+*.sql
+*.sqlite
 database/
+
+# --------------------------------------------------
+# Dreamweaver (legacy)
+# --------------------------------------------------
+_notes
+_compareTemp
+configs/
+dwsync.xml
+includes/_notes/dwsync.xml
+/dwsync.xml
+dw_php_codehinting.config
+*.mno
+*.lck
+
+# --------------------------------------------------
+# Release build output
+# --------------------------------------------------
+/release/
+/*.zip
+
+# --------------------------------------------------
+# IDE / Editors (incl. SFTP sync configs)
+# --------------------------------------------------
+.vscode/
+.vscodeignore
+.idea/
+sftp.json
+
+# --------------------------------------------------
+# Claude Code (the shared skills in .claude/skills/ are committed)
+# --------------------------------------------------
+.claude/settings.local.json
+.claude/worktrees/
