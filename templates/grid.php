@@ -136,12 +136,13 @@ foreach ( $cpglry_photos as $cpglry_photo ) {
 	if ( $cpglry_image_url ) {
 		$cpglry_open_in_new = isset( $cpglry_options['open_in_new_tab'] ) ? (bool) $cpglry_options['open_in_new_tab'] : true;
 		$cpglry_target      = $cpglry_open_in_new ? '_blank' : '';
+		$cpglry_lazy        = isset( $cpglry_options['enable_lazy_loading'] ) ? (bool) $cpglry_options['enable_lazy_loading'] : true;
 		// include noreferrer as recommended when opening new tab
 		$cpglry_rel = $cpglry_open_in_new ? 'noopener noreferrer' : '';
 
 		echo '<div class="cpg-photo-card cpg-style-' . esc_attr( $cpglry_card_style ) . '">';
 		echo '<a href="' . esc_url( $cpglry_link ) . '"' . ( $cpglry_target ? ' target="' . esc_attr( $cpglry_target ) . '"' : '' ) . ( $cpglry_rel ? ' rel="' . esc_attr( $cpglry_rel ) . '"' : '' ) . '>';
-		echo '<div class="cpg-photo-image"><img src="' . esc_url( $cpglry_image_url ) . '" alt="' . esc_attr( $cpglry_title ) . '" loading="lazy"></div>';
+		echo '<div class="cpg-photo-image"><img src="' . esc_url( $cpglry_image_url ) . '" alt="' . esc_attr( $cpglry_title ) . '"' . ( $cpglry_lazy ? ' loading="lazy"' : '' ) . '></div>';
 
 		if ( $cpglry_show_captions && ! empty( $cpglry_title ) ) {
 			echo '<div class="cpg-photo-content"><p style="color: var(--cpg-caption-color, ' . esc_attr( $cpglry_caption_color ) . ');">' . esc_html( $cpglry_title ) . '</p></div>';

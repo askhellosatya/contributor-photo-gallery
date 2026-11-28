@@ -6,7 +6,13 @@
 	"category": "media",
 	"icon": "format-gallery",
 	"description": "Show your WordPress.org/photos contributions in a responsive grid.",
-	"keywords": [ "photos", "wordpress.org", "contributor", "gallery", "grid" ],
+	"keywords": [
+		"photos",
+		"wordpress.org",
+		"contributor",
+		"gallery",
+		"grid"
+	],
 	"textdomain": "contributor-photo-gallery",
 	"attributes": {
 		"userId": {
@@ -18,11 +24,47 @@
 		},
 		"columns": {
 			"type": "number"
+		},
+		"cardStyle": {
+			"type": "string"
+		},
+		"cardBgColor": {
+			"type": "string"
+		},
+		"borderStyle": {
+			"type": "string"
+		},
+		"borderWidth": {
+			"type": "number"
+		},
+		"borderColor": {
+			"type": "string"
+		},
+		"shadowStyle": {
+			"type": "string"
+		},
+		"showCaptions": {
+			"type": "boolean"
+		},
+		"captionColor": {
+			"type": "string"
+		},
+		"captionAlignment": {
+			"type": "string"
+		},
+		"openInNewTab": {
+			"type": "boolean"
+		},
+		"lazyLoading": {
+			"type": "boolean"
 		}
 	},
 	"supports": {
 		"html": false,
-		"align": [ "wide", "full" ],
+		"align": [
+			"wide",
+			"full"
+		],
 		"spacing": {
 			"margin": true
 		}

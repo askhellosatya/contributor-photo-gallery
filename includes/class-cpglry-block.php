@@ -52,6 +52,20 @@ class CPGLRY_Block {
 				'userId'      => (string) $options['default_user_id'],
 				'perPage'     => (int) $options['default_per_page'],
 				'columns'     => (int) $options['default_columns'],
+				// The plugin settings each style control falls back to.
+				'styles'      => array(
+					'cardStyle'        => $options['card_style'],
+					'cardBgColor'      => $options['card_bg_color'],
+					'borderStyle'      => $options['card_border_style'],
+					'borderWidth'      => (int) $options['card_border_width'],
+					'borderColor'      => $options['card_border_color'],
+					'shadowStyle'      => $options['card_shadow_style'],
+					'showCaptions'     => (bool) $options['show_captions'],
+					'captionColor'     => $options['caption_text_color'],
+					'captionAlignment' => $options['caption_alignment'],
+					'openInNewTab'     => (bool) $options['open_in_new_tab'],
+					'lazyLoading'      => (bool) $options['enable_lazy_loading'],
+				),
 				'settingsUrl' => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=contributor-photo-gallery' ) : '',
 			)
 		);
@@ -103,7 +117,15 @@ class CPGLRY_Block {
 			$atts['columns'] = absint( $attributes['columns'] );
 		}
 
-		$html = CPGLRY_Frontend::render_shortcode( $atts );
+		// Styling set on this block; anything left empty uses the plugin settings.
+		$overrides = array();
+		foreach ( cpglry_style_override_keys() as $attribute => $option ) {
+			if ( isset( $attributes[ $attribute ] ) ) {
+				$overrides[ $option ] = $attributes[ $attribute ];
+			}
+		}
+
+		$html = CPGLRY_Frontend::render_shortcode( $atts, $overrides );
 
 		return sprintf( '<div %1$s>%2$s</div>', $this->wrapper_attributes(), $html );
 	}
