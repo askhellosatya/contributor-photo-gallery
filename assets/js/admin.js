@@ -421,8 +421,14 @@
       var $text = $group.find(".cpg-color-text");
       if (!$picker.length || !$text.length) return;
 
+      // Set while the text field updates the picker, so the picker's change
+      // handler doesn't rewrite the text the user is still typing
+      // (e.g. "#abc" -> "#aabbcc" before they type "def").
+      var fromText = false;
+
       // Picker -> text.
       $picker.on("input change", function () {
+        if (fromText) return;
         $text.val($picker.val()).removeClass("cpg-color-invalid");
       });
 
@@ -431,7 +437,11 @@
         var hex = normalizeHex($text.val());
         if (hex) {
           $text.removeClass("cpg-color-invalid");
-          if ($picker.val() !== hex) $picker.val(hex).trigger("change");
+          if ($picker.val() !== hex) {
+            fromText = true;
+            $picker.val(hex).trigger("change");
+            fromText = false;
+          }
         } else {
           $text.addClass("cpg-color-invalid");
         }
