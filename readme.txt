@@ -128,6 +128,10 @@ No. It is optimized with:
 
 == Changelog ==
 
+= 3.2.3 - 2026-11-29 =
+
+* Fixed: Uninstalling now removes cached photos and leftover settings, including those from earlier versions and on every site of a multisite network.
+
 = 3.2.2 - 2026-11-29 =
 
 * Fixed: Photo alt text is no longer cut off at 30 characters; long captions now end on a whole line with an ellipsis.
