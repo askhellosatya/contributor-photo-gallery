@@ -68,11 +68,13 @@ class CPGLRY_Frontend {
 	 * Static helper used by the global shortcode handler in the main plugin file.
 	 * Renders the gallery using templates/grid.php which expects $cpglry_photos and $cpglry_options.
 	 *
-	 * @param array $atts Shortcode attributes.
+	 * @param array $atts      Shortcode attributes.
+	 * @param array $overrides Styling options for this gallery only (option key => value),
+	 *                         such as the block's card style; unset keys use the saved settings.
 	 * @return string
 	 */
-	public static function render_shortcode( $atts = array() ) {
-		$cpglry_options = cpglry_get_plugin_options();
+	public static function render_shortcode( $atts = array(), $overrides = array() ) {
+		$cpglry_options = array_merge( cpglry_get_plugin_options(), cpglry_sanitize_style_overrides( $overrides ) );
 
 		// Shortcode attrs override options.
 		$atts = shortcode_atts(

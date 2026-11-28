@@ -27,6 +27,7 @@ return array(
 	// The block, the current shortcode and the legacy one.
 	'render'        => array(
 		'<!-- wp:contributor-photo-gallery/gallery {"perPage":2,"columns":2} /-->',
+		'<!-- wp:contributor-photo-gallery/gallery {"perPage":2,"columns":2,"cardStyle":"polaroid","captionAlignment":"left","captionColor":"#ff0000","lazyLoading":false} /-->',
 		'[cp_gallery per_page="4" columns="2"]',
 		'[wpcontrib_photos per_page="2"]',
 	),
@@ -35,7 +36,9 @@ return array(
 	'check_render'  => static function ( $html ) {
 		return 'galleries=' . substr_count( $html, 'cpg-gallery-grid' )
 			. ' cards=' . substr_count( $html, 'cpg-photo-card' )
-			. ' errors=' . substr_count( $html, 'cpg-shortcode-error' );
+			. ' errors=' . substr_count( $html, 'cpg-shortcode-error' )
+			. ' block_style_override=' . substr_count( $html, 'cpg-style-polaroid' )
+			. ' block_caption_override=' . substr_count( $html, '--cpg-caption-align: left' );
 	},
 
 	// Prints the settings page.

@@ -46,11 +46,11 @@ Everything is on one screen, with a live preview of your real gallery at desktop
 | Captions | Show or hide, color, alignment (left, center, right) |
 | Advanced | Cache duration, open photos in a new tab, lazy-loading |
 
-These settings are the defaults for every gallery. The block and the shortcode can override the contributor, number of photos and columns for a single gallery.
+These settings are the defaults for every gallery. A block can change any of them for itself, and the shortcode can change the contributor, number of photos and columns.
 
 ## The block and the shortcode
 
-**Block:** add **Contributor Photo Gallery** from the Media category. The sidebar sets the user, number of photos and columns, and the editor shows a live preview. Existing shortcode blocks can be turned into the block with **Transform to**.
+**Block:** add **Contributor Photo Gallery** from the Media category. The sidebar sets the user, number of photos and columns, and its **Cards**, **Captions**, and **Links and loading** panels style that block alone (each option starts on the plugin setting; **Reset to plugin settings** puts a panel back). The editor shows a live preview. Existing shortcode blocks can be turned into the block with **Transform to**.
 
 ![The Contributor Photo Gallery block in the editor](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-12.png)
 
@@ -76,7 +76,11 @@ The older `[wpcontrib_photos]` shortcode still works and shows the same gallery.
 
 </details>
 
-## What's new in 3.1
+## What's new
+
+**3.2:** style each block on its own: card style, colors, border, shadow, captions, links and lazy-loading.
+
+**3.1:**
 
 - **Guided setup** that finds your account and shows your photos before you start.
 - **Redesigned settings** with tabs, a live preview at three screen widths, and a save bar that warns about unsaved changes.
