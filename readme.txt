@@ -90,7 +90,7 @@ Note: The settings screen accepts either a username or a numeric ID. The `user_i
 
 1. Upload the plugin folder to `/wp-content/plugins/contributor-photo-gallery/` or install via the Plugin Installer.
 2. Activate through the "Plugins" menu.
-3. Go to **Settings > Contributor Photo Gallery** and enter your WordPress.org username or numeric User ID.
+3. Open **Contributor Photo Gallery** in the admin menu and follow the three-step setup: connect your WordPress.org username or numeric User ID, pick a layout, pick a card style.
 4. Adjust styling (card style, borders, shadows, caption color) and save.
 5. Add the **Contributor Photo Gallery** block, or the `[cp_gallery]` shortcode, to any page, post, or widget.
 
@@ -121,7 +121,7 @@ No. It is optimized with:
 
 == Screenshots ==
 
-1. Plugin settings page with username/user ID field
+1. Settings page with tabbed settings and a live preview of your gallery
 2. Modern card style display on the frontend
 3. Polaroid card style display on the frontend
 4. Circle card style display on the frontend
@@ -131,39 +131,32 @@ No. It is optimized with:
 8. About page with contributor photos in a 3-column grid
 9. Blog post enhanced with a compact gallery
 10. Sidebar widget display with a single-column gallery
+11. Guided first-run setup: connect your WordPress.org account
+12. The Contributor Photo Gallery block in the block editor
 
 
 == Changelog ==
 
-= 3.0.4 =
+= 3.1.0 =
 
-* Reordered contributors in readme.txt
-
-= 3.0.3 =
-
-* Update author information in contributor-photo-gallery.php
-
-= 3.0.2 =
-
-* Add a caption alignment option (left, center or right) (#25)
-
-= 3.0.1 =
-
-* Fix dismissing the setup notice and harden the WordPress.org username lookup (#52)
+* New: Redesigned settings page with a guided first-run setup, tabbed settings and a live gallery preview for desktop, tablet and phone.
+* New: Caption alignment option (left, center or right).
+* Fixed: The setup notice can now be dismissed for good, and WordPress.org username lookups are safer.
+* Updated: Plugin author details and contributors list.
 
 = 3.0.0 =
 
-* Add a Contributor Photo Gallery block for the block editor (#35)
+* Add a Contributor Photo Gallery block for the block editor
 
 = 2.6.3 =
 
-* Fix the Reset button next to the background color (#26)
-* Fix custom hex background and caption colors not saving (#28)
+* Fix the Reset button next to the background color
+* Fix custom hex background and caption colors not saving
 
 = 2.6.2 =
 
-* Leave development files out of the plugin zip (#38)
-* Test with WordPress 7.1 and update Tested up to (#48)
+* Leave development files out of the plugin zip
+* Test with WordPress 7.1 and update Tested up to
 
 = 2.6.1 - 2026-07-07 =
 * Security: Added ABSPATH guards to the API and Cache classes to block direct file access.
