@@ -3,11 +3,13 @@
 
 Tags: gallery, photography, portfolio, shortcode, responsive  
 Requires at least: 5.8  
-Tested up to: 7.0  
+Tested up to: 7.1  
 Stable tag: 2.6.1  
 
 Showcase your [WordPress.org/photos](https://wordpress.org/photos/) contributions in beautiful, responsive, and SEO-friendly galleries.  
 Built for photographers, agencies, and community contributors who want polished photo portfolios with minimal setup and full styling control.  
+
+**[▶ Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/blueprints/blueprint.json)**: a live WordPress Playground with the latest release and a sample gallery, nothing to install.
 
 ---
 
@@ -26,6 +28,7 @@ Built for photographers, agencies, and community contributors who want polished 
 - [🤝 Contributors](#-contributors)
 - [💡 Contributing & Support](#-contributing--support)
 - [🤝 Development Setup](#-development-setup)
+- [🚢 How Changes Ship](#-how-changes-ship)
 - [📄 License](#-license)
 - [💝 Show Your Appreciation](#-show-your-appreciation)
 
@@ -219,6 +222,10 @@ This repository includes a Docker-based local development environment for contri
 ### Start the development environment
 
 ```bash
+cp .env.example .env
+```
+
+```bash
 docker compose up -d
 ```
 
@@ -234,6 +241,20 @@ If you're new to Docker or need help installing Docker Desktop, please refer to 
 https://docs.docker.com/get-started/
 
 For WordPress plugin contributors, Docker provides a quick way to run a clean WordPress installation with this plugin already mounted and ready for development.
+
+---
+
+## 🚢 How Changes Ship
+
+```
+issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  →  automatic release  →  deploy to WordPress.org (when enabled)
+```
+
+- **`main` is protected.** Changes go through pull requests, merged with squash.
+- **Every PR closes an issue.** The *Linked issue* check fails a PR whose description has no `Closes #N`. The release changelog is built from those issue titles, so write them for users; label dev-only issues `changelog:skip`.
+- **CI** runs on every PR: PHP 8.0–8.5 syntax, PHPCS, PHPStan, JS/CSS lint and WordPress Plugin Check on the plugin as it ships. PHPCS, PHPStan and lint are report-only for now.
+- **Releases are automatic.** On each merge to `main`, the [Release workflow](.github/workflows/release.yml) releases only if the plugin zip would change (everything [`.distignore`](.distignore) doesn't exclude). It bumps the version (patch by default, or minor/major with the `release:minor` / `release:major` label), writes the version and changelog into the plugin header and `readme.txt`, tags it and publishes a GitHub release with the zip. Don't edit the version or changelog by hand.
+- **Deploys** to WordPress.org SVN run after each release through the [Deploy workflow](.github/workflows/deploy.yml), only while the repo variable `DEPLOY_ENABLED` is `true`.
 
 ---
 

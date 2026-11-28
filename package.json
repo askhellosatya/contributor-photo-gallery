@@ -1,8 +1,19 @@
 {
-  "name": "contributor-photo-gallery",
-  "private": true,
-  "description": "Showcase your contributions to WordPress.org/photos with elegant and responsive photo galleries.",
-  "scripts": {
-    "plugin-zip": "cd .. && rm -f contributor-photo-gallery.zip && zip -r contributor-photo-gallery.zip contributor-photo-gallery -x '*node_modules*' '*.git*' '*.docker*' '*docker-compose.yml*' '*.env*' '*package*.json*' '*.md' '*phpcs.xml*' '*.distignore*'"
-  }
+	"name": "contributor-photo-gallery",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Showcase your contributions to WordPress.org/photos with elegant and responsive photo galleries.",
+	"license": "GPL-3.0-or-later",
+	"engines": {
+		"node": "^20.19.0 || >=22.12.0"
+	},
+	"scripts": {
+		"lint": "npm run lint:js && npm run lint:css",
+		"lint:js": "wp-scripts lint-js assets/js",
+		"lint:css": "wp-scripts lint-style \"assets/css/**/*.css\"",
+		"format": "wp-scripts format assets"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^37.1.0"
+	}
 }
