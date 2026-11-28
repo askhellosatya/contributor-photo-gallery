@@ -271,6 +271,11 @@ class CPGLRY_Admin {
 				'callback' => array( $this, 'caption_text_color_field_callback' ),
 				'section'  => 'cpglry_styling',
 			),
+			'caption_alignment'   => array(
+				'title'    => '',
+				'callback' => array( $this, 'caption_alignment_field_callback' ),
+				'section'  => 'cpglry_styling',
+			),
 			'cache_time'          => array(
 				'title'    => esc_html__( 'Cache Duration', 'contributor-photo-gallery' ),
 				'callback' => array( $this, 'cache_time_field_callback' ),
@@ -572,6 +577,26 @@ class CPGLRY_Admin {
 		<?php
 	}
 
+	public function caption_alignment_field_callback() {
+		$alignment = isset( $this->options['caption_alignment'] ) ? $this->options['caption_alignment'] : 'center';
+		$choices   = array(
+			'left'   => __( 'Left', 'contributor-photo-gallery' ),
+			'center' => __( 'Center', 'contributor-photo-gallery' ),
+			'right'  => __( 'Right', 'contributor-photo-gallery' ),
+		);
+		?>
+		<label class="cpg-label" for="caption_alignment"><?php esc_html_e( 'Caption Alignment', 'contributor-photo-gallery' ); ?></label>
+		<div class="cpg-field-container">
+			<select id="caption_alignment" name="cpglry_options[caption_alignment]" class="cpg-select-field cpg-caption-align-select">
+				<?php foreach ( $choices as $value => $label ) : ?>
+					<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $alignment, $value ); ?>><?php echo esc_html( $label ); ?></option>
+				<?php endforeach; ?>
+			</select>
+			<p class="cpg-field-desc"><?php esc_html_e( 'Align photo titles on cards to the left, center or right.', 'contributor-photo-gallery' ); ?></p>
+		</div>
+		<?php
+	}
+
 	public function cache_time_field_callback() {
 		$cache_time = isset( $this->options['cache_time'] ) ? $this->options['cache_time'] : 3600;
 		$options    = array(
@@ -667,6 +692,7 @@ class CPGLRY_Admin {
 		// New: caption color
 		$tmp_caption                     = sanitize_hex_color( $input['caption_text_color'] ?? '#0f1724' );
 		$validated['caption_text_color'] = $tmp_caption ? $tmp_caption : '#0f1724';
+		$validated['caption_alignment']  = in_array( $input['caption_alignment'] ?? 'center', array( 'left', 'center', 'right' ), true ) ? $input['caption_alignment'] : 'center';
 
 		// Advanced
 		$validated['cache_time']          = absint( $input['cache_time'] ?? 3600 );

@@ -88,6 +88,12 @@ if ( ! empty( $cpglry_caption_color ) ) {
 	$cpglry_css_vars[] = '--cpg-caption-color: ' . esc_attr( $cpglry_caption_color );
 }
 
+// caption alignment (center is the stylesheet default, so only other values need a variable)
+$cpglry_caption_align = isset( $cpglry_options['caption_alignment'] ) ? $cpglry_options['caption_alignment'] : 'center';
+if ( in_array( $cpglry_caption_align, array( 'left', 'right' ), true ) ) {
+	$cpglry_css_vars[] = '--cpg-caption-align: ' . $cpglry_caption_align;
+}
+
 // Build style value (not attribute)
 $cpglry_style_value = '';
 if ( ! empty( $cpglry_css_vars ) ) {

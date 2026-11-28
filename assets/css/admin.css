@@ -3218,3 +3218,9 @@ body.wpcpg-modal-open {
   position: relative;
   overflow: hidden;
 }
+
+/* Caption alignment: set per gallery with --cpg-caption-align (left, center, right). */
+.cpg-gallery-grid.cpg-preview-grid .cpg-photo-card .cpg-photo-content,
+.cpg-gallery-grid.cpg-preview-grid .cpg-photo-card .cpg-photo-content p {
+    text-align: var(--cpg-caption-align, center);
+}

@@ -201,6 +201,10 @@ add_action(
 
 		$css_vars[] = '--cpg-caption-color: ' . esc_attr( $caption_color );
 
+		if ( in_array( $options['caption_alignment'] ?? 'center', array( 'left', 'right' ), true ) ) {
+			$css_vars[] = '--cpg-caption-align: ' . $options['caption_alignment'];
+		}
+
 		$style_attr    = ! empty( $css_vars ) ? implode( '; ', $css_vars ) : '';
 		$card_style    = $options['card_style'] ?? 'default';
 		$caption_class = ! $show_captions ? ' cpg-no-captions' : '';
