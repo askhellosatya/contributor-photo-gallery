@@ -9,90 +9,63 @@ Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Showcase your WordPress.org photo contributions in fast, responsive, SEO-friendly galleries with modern card styles.
+Show your WordPress.org Photo Directory contributions as a responsive gallery, with a block, a guided setup and a live preview.
 
 == Description ==
 
-# Contributor Photo Gallery: Display, Customize & Share Your WordPress.org Photo Contributions
+**Contributor Photo Gallery** turns the photos you've contributed to the [WordPress.org Photo Directory](https://wordpress.org/photos/) into a polished, responsive gallery on your own site. Connect your account in about a minute, pick a look, and add the gallery to any page with a block or a shortcode. No code needed.
 
-**Contributor Photo Gallery** is the easiest way to turn your [WordPress.org/photos](https://wordpress.org/photos/) contributions into a professional, responsive gallery.
-Built for **photographers, agencies, and WordPress community members**, it helps you create a beautiful portfolio or add authentic visual credibility to your site, with no coding required.
+Your photos stay hosted on WordPress.org and link back to it, and the gallery picks up new photos as you publish them.
 
-### Why Use Contributor Photo Gallery?
+### New in 3.1
 
-**Fast & Easy**: Display your WordPress.org photos with a single shortcode.
-**Username or ID**: Enter your WordPress.org username or numeric User ID; usernames are resolved automatically.
-**Multiple Styles**: Choose from Modern, Polaroid, Circle, and Fixed Height card designs.
-**Fully Customizable**: Adjust borders, shadows, backgrounds, and caption colors.
-**Live Preview**: Configure and style in the admin with instant preview updates.
-**SEO & Accessibility**: Semantic HTML, alt attributes, and WCAG-friendly controls.
-**Performance-Minded**: Smart caching, lazy loading, and optimized API calls.
-**Backwards Compatible**: Supports `[cp_gallery]` (new) and `[wpcontrib_photos]` (legacy).
+* **Guided setup.** Enter your WordPress.org username and the plugin finds your account, shows how many photos you have and a few of them, then helps you pick a layout and a card style.
+* **A redesigned settings screen.** Tabbed settings next to a live preview of your real gallery, at desktop, tablet and phone widths, with a save bar that warns about unsaved changes.
+* **Caption alignment.** Align photo titles left, center or right.
+* **The Contributor Photo Gallery block** (added in 3.0). Add your gallery from the block editor's Media category, with a live preview and sidebar controls.
 
+### Features
 
-### Perfect For:
+* **Block and shortcode.** Use the block in the block editor, or `[cp_gallery]` anywhere shortcodes work.
+* **Four card styles.** Modern, Polaroid, Circle and Fixed height, in 1 to 6 columns.
+* **Styling without code.** Card background, border style, width and color, shadow, and caption color and alignment, all with a live preview.
+* **Username or user ID.** Enter either; usernames are resolved for you.
+* **Fast pages.** Photo data is cached (5 minutes to 24 hours) and images lazy-load.
+* **Accessible and SEO-friendly.** Photo titles become `alt` text, links are real links to each photo, and colors are yours to set for good contrast.
+* **Works with any theme.** Classes and CSS variables make it easy to restyle.
+* **Backwards compatible.** The older `[wpcontrib_photos]` shortcode still works, and settings carry over on update.
 
-- **Photographers**: build a WordPress-powered portfolio using your contributions.
-- **Agencies & Professionals**: highlight team work beyond code.
-- **Speakers & Community Members**: add credibility for profiles and bios.
-- **Bloggers & Content Creators**: enrich content with authentic community photos.
+### Who it's for
 
-Lightweight, privacy-friendly, and compatible with any WordPress theme, Contributor Photo Gallery gives you a polished way to showcase your WordPress.org photos with speed and style.
+* **Photographers** showing a portfolio built from their contributions.
+* **Speakers and community members** adding their photos to a bio or about page.
+* **Agencies and teams** highlighting contributions beyond code.
+* **Bloggers** adding authentic WordPress.org photography to posts.
 
-### New in 2.6
+### Add a gallery
 
-- Enter your **WordPress.org username or numeric User ID** in settings. Usernames are automatically resolved to the correct User ID on save and cached for performance.
-- Security hardening: direct-access protection added to internal classes.
-- PHP coding-standards fixes and improved output escaping.
+**Block:** add **Contributor Photo Gallery** from the Media category. The sidebar sets the WordPress.org user, number of photos (1 to 50) and columns (1 to 6); leave the user empty to use your saved settings. Card styles and colors come from the settings screen, so blocks and shortcodes always match. Existing shortcode blocks can be turned into the block with **Transform to**.
 
-### Highlights from 2.5
+**Shortcode:** `[cp_gallery]` uses your saved settings. Attributes change a single gallery:
 
-- Primary shortcode `[cp_gallery]` (legacy `[wpcontrib_photos]` still supported).
-- Card styles: Modern, Polaroid, Circle, Fixed Height.
-- Caption text color, borders, backgrounds, and shadows with live preview.
+* `per_page`: photos to show, 1 to 50. Example: `[cp_gallery per_page="12"]`
+* `columns`: grid columns, 1 to 6. Example: `[cp_gallery columns="3"]`
+* `user_id`: a numeric WordPress.org user ID, to show someone else's photos. Example: `[cp_gallery user_id="21053005"]`
 
-== Special Thanks ==
-Special thanks to snilesh for his open-source WordPress.org photo contribution, which we are proud to feature in our plugin's identity and marketing visuals.
+### Support
 
-== Block ==
+* Documentation: [README on GitHub](https://github.com/askhellosatya/contributor-photo-gallery#readme)
+* Questions and ideas: [GitHub Discussions](https://github.com/askhellosatya/contributor-photo-gallery/discussions)
+* Bug reports: [GitHub Issues](https://github.com/askhellosatya/contributor-photo-gallery/issues)
 
-Add the **Contributor Photo Gallery** block from the Media category in the block editor.
-
-- Live preview of your photos right in the editor.
-- Sidebar controls for the WordPress.org username or user ID, number of photos (1-50) and columns (1-6).
-- Leave the user empty to use the default from plugin settings.
-- Supports wide and full alignment and margin controls.
-- Existing `[cp_gallery]` and `[wpcontrib_photos]` shortcode blocks can be converted with Transform to.
-
-Card styles, colors, borders and shadows still come from the plugin settings, so the block and shortcode always match.
-
-== Shortcodes ==
-
-**Primary Shortcode:**
-`[cp_gallery]`
-
-Examples:
-- `[cp_gallery]` : uses your saved settings.
-- `[cp_gallery per_page="12" columns="3"]`
-- `[cp_gallery per_page="20" columns="4" user_id="21053005"]`
-
-**Legacy Shortcode:**
-- `[wpcontrib_photos]` : still supported for backward compatibility.
-
-**Attributes:**
-- `per_page` : photos per page (1-50). Example: `per_page="12"`
-- `columns` : grid columns (1-6). Example: `columns="3"`
-- `user_id` : override the saved contributor ID with a numeric WordPress.org User ID. Example: `user_id="21053005"`
-
-Note: The settings screen accepts either a username or a numeric ID. The `user_id` shortcode attribute expects a numeric User ID.
+Special thanks to snilesh for the WordPress.org photo contribution featured in the plugin's icon and banners.
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/contributor-photo-gallery/` or install via the Plugin Installer.
-2. Activate through the "Plugins" menu.
-3. Open **Contributor Photo Gallery** in the admin menu and follow the three-step setup: connect your WordPress.org username or numeric User ID, pick a layout, pick a card style.
-4. Adjust styling (card style, borders, shadows, caption color) and save.
-5. Add the **Contributor Photo Gallery** block, or the `[cp_gallery]` shortcode, to any page, post, or widget.
+1. In your WordPress admin, go to **Plugins → Add New**, search for "Contributor Photo Gallery", then install and activate it.
+2. Open **Contributor Photo Gallery** in the admin menu. A three-step setup connects your WordPress.org username or user ID, then lets you pick a layout and a card style.
+3. Fine-tune the look on the settings screen, with a live preview, and save.
+4. Add the **Contributor Photo Gallery** block, or the `[cp_gallery]` shortcode, to any page, post or widget.
 
 == Frequently Asked Questions ==
 
@@ -139,6 +112,10 @@ No. It is optimized with:
 
 
 == Changelog ==
+
+= 3.1.3 - 2026-11-28 =
+
+* Updated: Plugin description rewritten for 3.1, with the new features first.
 
 = 3.1.2 - 2026-11-28 =
 
@@ -200,8 +177,8 @@ No. It is optimized with:
 
 == Upgrade Notice ==
 
-= 2.6.1 =
-Security and stability release: adds direct-access protection to internal classes and resolves PHP coding-standards issues. Recommended for all users.
+= 3.1.3 =
+3.1 brings a guided setup, a redesigned settings screen with a live preview, caption alignment, and the gallery block from 3.0. Your settings carry over.
 
 = 2.6.0 =
 You can now enter your WordPress.org username instead of a numeric User ID. Existing settings are preserved.
@@ -209,18 +186,3 @@ You can now enter your WordPress.org username instead of a numeric User ID. Exis
 = 2.5.1 =
 This update fixes visual inconsistencies in notices and photo cards.
 Developers: the function prefix has changed from `cpg_` to `cpglry_`. Update custom code accordingly.
-
-= 2.5.0 =
-New `[cp_gallery]` shortcode with fresh styling and customization options. Legacy `[wpcontrib_photos]` still works, and all your settings are safe.
-
-== Support ==
-
-- Documentation: https://github.com/askhellosatya/contributor-photo-gallery/wiki
-- Issues: https://github.com/askhellosatya/contributor-photo-gallery/issues
-- Discussions: https://github.com/askhellosatya/contributor-photo-gallery/discussions
-
-For commercial support, contact: [Satyam Vishwakarma](https://satyamvishwakarma.com)
-
-== License ==
-
-This plugin is licensed under the GPL v3. See the [LICENSE](https://www.gnu.org/licenses/gpl-3.0.html) for details.
