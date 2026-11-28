@@ -66,7 +66,7 @@ phpunit-integration.xml.dist
 .phpunit.cache
 
 # Block sources: `npm run build` compiles them into build/, which ships
-/blocks
+# /blocks  - kept: this plugin's blocks are plain JS, no build step
 
 # Build output
 /release
