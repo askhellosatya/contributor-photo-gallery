@@ -1,5 +1,5 @@
 === Contributor Photo Gallery ===
-Contributors: hellosatya, mkrndmane, bhargavbhandari90, sajidansari65, phantomcluster, alkesh7
+Contributors: hellosatya, mkrndmane, bhargavbhandari90, sajidansari65, phantomcluster, alkesh7, snilesh
 Tags: gallery, photography, portfolio, shortcode, responsive
 Donate link: https://paypal.me/hellosatya
 Requires at least: 5.8
@@ -58,7 +58,7 @@ Your photos stay hosted on WordPress.org and link back to it, and the gallery pi
 * Questions and ideas: [GitHub Discussions](https://github.com/askhellosatya/contributor-photo-gallery/discussions)
 * Bug reports: [GitHub Issues](https://github.com/askhellosatya/contributor-photo-gallery/issues)
 
-Special thanks to snilesh for the WordPress.org photo contribution featured in the plugin's icon and banners.
+Special thanks to [snilesh](https://profiles.wordpress.org/snilesh/) for the WordPress.org photo contribution featured in the plugin’s screenshots.
 
 == Installation ==
 
@@ -112,6 +112,10 @@ No. It is optimized with:
 
 
 == Changelog ==
+
+= 3.1.4 - 2026-11-28 =
+
+* Updated: Photo credit in the plugin description, and snilesh added to the contributors.
 
 = 3.1.3 - 2026-11-28 =
 
