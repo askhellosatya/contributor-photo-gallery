@@ -24,8 +24,9 @@ return array(
 		update_option( 'cpglry_options', $options );
 	},
 
-	// The current shortcode and the legacy one.
+	// The block, the current shortcode and the legacy one.
 	'render'        => array(
+		'<!-- wp:contributor-photo-gallery/gallery {"perPage":2,"columns":2} /-->',
 		'[cp_gallery per_page="4" columns="2"]',
 		'[wpcontrib_photos per_page="2"]',
 	),

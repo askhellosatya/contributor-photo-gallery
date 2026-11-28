@@ -20,6 +20,18 @@ class CPGLRY_Frontend {
 		// Enqueue the main frontend stylesheet.
 		wp_enqueue_style( 'cpg-frontend', CPGLRY_PLUGIN_URL . 'assets/css/frontend.css', array(), CPGLRY_VERSION );
 
+		// The block may already have attached the critical CSS on init.
+		if ( ! wp_styles()->get_data( 'cpg-frontend', 'after' ) ) {
+			wp_add_inline_style( 'cpg-frontend', self::get_critical_css() );
+		}
+	}
+
+	/**
+	 * Small, critical grid CSS shared by the shortcode and the block editor preview.
+	 *
+	 * @return string
+	 */
+	public static function get_critical_css() {
 		// Add small, critical inline CSS to guarantee columns behavior.
 		$inline = '
             /* Contributor Photo Gallery - critical grid rules */
@@ -49,7 +61,7 @@ class CPGLRY_Frontend {
                 }
             }
         ';
-		wp_add_inline_style( 'cpg-frontend', $inline );
+		return $inline;
 	}
 
 	/**
