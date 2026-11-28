@@ -1,0 +1,17 @@
+# Static analysis: finds wrong types, calls to things that don't exist,
+# unchecked WordPress return values (false, WP_Error, null) and dead code.
+# WordPress functions are known through szepeviktor/phpstan-wordpress.
+#
+#   composer phpstan
+#
+# Raise the level (max 10) as the code gets stricter. Templates are left out:
+# their variables come from the include in the classes, which PHPStan can't see.
+parameters:
+	level: 5
+	phpVersion: 80000
+	paths:
+		- contributor-photo-gallery.php
+		- uninstall.php
+		- includes
+	bootstrapFiles:
+		- tests/phpstan/bootstrap.php
