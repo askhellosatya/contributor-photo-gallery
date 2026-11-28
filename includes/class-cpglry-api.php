@@ -93,4 +93,76 @@ class CPGLRY_API {
 
 		return false;
 	}
+
+	/**
+	 * Public profile of a WordPress.org photo contributor: name, profile link,
+	 * avatar and number of published photos. Cached for 12 hours.
+	 *
+	 * @param int $user_id WordPress.org user ID.
+	 * @return array|WP_Error Keys: id, name, slug, link, avatar, photos.
+	 */
+	public static function get_contributor_profile( $user_id ) {
+		$user_id = absint( $user_id );
+		if ( ! $user_id ) {
+			return new WP_Error( 'cpglry_no_user', __( 'No contributor is set.', 'contributor-photo-gallery' ) );
+		}
+
+		$cache_key = 'cpglry_profile_' . $user_id;
+		$profile   = get_transient( $cache_key );
+		if ( is_array( $profile ) ) {
+			return $profile;
+		}
+
+		$response = wp_safe_remote_get(
+			add_query_arg( '_fields', 'id,name,slug,link,avatar_urls', 'https://wordpress.org/photos/wp-json/wp/v2/users/' . $user_id ),
+			array( 'timeout' => 15 )
+		);
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return new WP_Error( 'cpglry_user_not_found', __( 'That WordPress.org contributor could not be found.', 'contributor-photo-gallery' ) );
+		}
+
+		$user = json_decode( wp_remote_retrieve_body( $response ), true );
+		if ( ! is_array( $user ) || empty( $user['id'] ) ) {
+			return new WP_Error( 'cpglry_user_not_found', __( 'That WordPress.org contributor could not be found.', 'contributor-photo-gallery' ) );
+		}
+
+		$profile = array(
+			'id'     => absint( $user['id'] ),
+			'name'   => isset( $user['name'] ) ? sanitize_text_field( $user['name'] ) : '',
+			'slug'   => isset( $user['slug'] ) ? sanitize_title( $user['slug'] ) : '',
+			'link'   => isset( $user['link'] ) ? esc_url_raw( $user['link'] ) : '',
+			'avatar' => isset( $user['avatar_urls']['96'] ) ? esc_url_raw( $user['avatar_urls']['96'] ) : '',
+			'photos' => self::get_photo_count( $user_id ),
+		);
+
+		set_transient( $cache_key, $profile, 12 * HOUR_IN_SECONDS );
+		return $profile;
+	}
+
+	/**
+	 * Number of published photos by a contributor, from the API's total header.
+	 *
+	 * @param int $user_id WordPress.org user ID.
+	 * @return int|null Null when the count couldn't be fetched.
+	 */
+	public static function get_photo_count( $user_id ) {
+		$response = wp_safe_remote_get(
+			add_query_arg(
+				array(
+					'author'   => absint( $user_id ),
+					'per_page' => 1,
+					'_fields'  => 'id',
+				),
+				'https://wordpress.org/photos/wp-json/wp/v2/photos/'
+			),
+			array( 'timeout' => 15 )
+		);
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return null;
+		}
+		return absint( wp_remote_retrieve_header( $response, 'x-wp-total' ) );
+	}
 }
