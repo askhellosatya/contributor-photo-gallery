@@ -96,14 +96,17 @@ Note: The settings screen accepts either a username or a numeric ID. The `user_i
 
 == Frequently Asked Questions ==
 
-= How do I set my WordPress.org profile? =
-As of version 2.6.0 you can simply enter your WordPress.org username (for example, `hellosatya`) in Settings. The plugin resolves it to the correct numeric User ID automatically when you save.
+= How do I connect my WordPress.org account? =
+Open **Contributor Photo Gallery** in the admin menu. The first time, a short setup asks for your WordPress.org username (for example, `hellosatya`) or numeric user ID, shows the photos it found, then lets you pick a layout and a card style. To change the account later, use the **Source** tab on the settings screen, or click **Run setup again**.
 
-= How do I find my numeric User ID? =
-If you prefer to enter the numeric ID directly, visit `https://wordpress.org/photos/author/YOUR-USERNAME/`, right-click and choose "View Source", then search for `wp-json/wp/v2/users/`. The number following the endpoint is your User ID.
+= Do I need my numeric User ID? =
+No. Enter your username and the plugin finds the ID for you; after you save, the **Source** tab shows it. To look it up yourself, open `https://wordpress.org/photos/wp-json/wp/v2/users?slug=YOUR-USERNAME` and look for `"id"`.
+
+= Why don't my newest photos show yet? =
+Photo data is cached for the time set on the **Advanced** tab (one hour by default). Click **Clear cache** on the settings screen to load the latest photos right away.
 
 = Will my settings be preserved on update? =
-Yes. Settings are stored safely and preserved during updates. Version 2.5.0 and later also migrate legacy options automatically.
+Yes. Settings are kept on update, including the 3.1 redesign of the settings screen, and settings from versions before 2.5.0 are migrated automatically.
 
 = Can I style the gallery with CSS? =
 Yes. The plugin outputs predictable classes like:
@@ -111,11 +114,11 @@ Yes. The plugin outputs predictable classes like:
 - `.cpg-photo-card`
 - `.cpg-photo-content`
 
-You can override these or use built-in CSS variables for deeper customization.
+You can override these, or set the CSS variables `--cpg-card-bg`, `--cpg-card-border`, `--cpg-card-shadow`, `--cpg-caption-color` and `--cpg-caption-align` on `.cpg-gallery-grid`.
 
 = Will this plugin slow down my site? =
 No. It is optimized with:
-- Smart caching (configurable from 5 minutes to 24 hours).
+- Smart caching (5 minutes to 24 hours, set on the **Advanced** tab).
 - Lazy loading images.
 - Lightweight, semantic markup.
 
@@ -137,18 +140,22 @@ No. It is optimized with:
 
 == Changelog ==
 
-= 3.1.1 =
+= 3.1.2 - 2026-11-28 =
+
+* Updated: FAQ for the new settings screen and guided setup.
+
+= 3.1.1 - 2026-11-28 =
 
 * Maintenance release.
 
-= 3.1.0 =
+= 3.1.0 - 2026-11-28 =
 
 * New: Redesigned settings page with a guided first-run setup, tabbed settings and a live gallery preview for desktop, tablet and phone.
 * New: Caption alignment option (left, center or right).
 * Fixed: The setup notice can now be dismissed for good, and WordPress.org username lookups are safer.
 * Updated: Plugin author details and contributors list.
 
-= 3.0.0 =
+= 3.0.0 - 2026-11-28 =
 
 * New: Contributor Photo Gallery block for the block editor.
 * Fixed: The Reset button next to the background color.
@@ -182,7 +189,7 @@ No. It is optimized with:
 * Auto-refresh preview (removed manual refresh button).
 * Minimum WordPress version bumped to 5.8.
 
-= 2.0.3 =
+= 2.0.3 - 2025-08-07 =
 * Security improvements and caching refinements.
 
 = 2.0.0 =
