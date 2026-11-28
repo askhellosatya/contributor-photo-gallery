@@ -211,7 +211,9 @@
 		} );
 
 		// A link such as #cards opens that tab; otherwise the last tab used.
-		const fromHash = $( '#cpgs-tab-' + window.location.hash.replace( /[^a-z]/g, '' ) );
+		const fromHash = $(
+			'#cpgs-tab-' + window.location.hash.replace( /[^a-z]/g, '' )
+		);
 		if ( window.location.hash && fromHash.length ) {
 			select( fromHash, false );
 			return;
