@@ -1,264 +1,144 @@
 # Contributor Photo Gallery
-[![WordPress Plugin](https://img.shields.io/badge/WordPress-Plugin-blue.svg)](https://wordpress.org) [![Version](https://img.shields.io/badge/Version-3.1.0-green.svg)](https://github.com/askhellosatya/contributor-photo-gallery/releases)  [![License](https://img.shields.io/badge/License-GPL%20v2%2B-red.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 
-Tags: gallery, photography, portfolio, shortcode, responsive  
-Requires at least: 5.8  
-Tested up to: 7.1  
-Stable tag: 3.1.0  
+[![WordPress.org version](https://img.shields.io/wordpress/plugin/v/contributor-photo-gallery?label=WordPress.org)](https://wordpress.org/plugins/contributor-photo-gallery/)
+[![Tested up to](https://img.shields.io/wordpress/plugin/tested/contributor-photo-gallery)](https://wordpress.org/plugins/contributor-photo-gallery/)
+[![Active installs](https://img.shields.io/wordpress/plugin/installs/contributor-photo-gallery)](https://wordpress.org/plugins/contributor-photo-gallery/)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-blue)](LICENSE)
 
-Showcase your [WordPress.org/photos](https://wordpress.org/photos/) contributions in beautiful, responsive, and SEO-friendly galleries.  
-Built for photographers, agencies, and community contributors who want polished photo portfolios with minimal setup and full styling control.  
+**Show the photos you've contributed to the [WordPress.org Photo Directory](https://wordpress.org/photos/) as a polished, responsive gallery on your own site. Setup takes about a minute and needs no code.**
 
-**[▶ Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/blueprints/blueprint.json)**: a live WordPress Playground with the latest release and a sample gallery, nothing to install.
+[Install from WordPress.org](https://wordpress.org/plugins/contributor-photo-gallery/) · [Try it in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/blueprints/blueprint.json) · [Report an issue](https://github.com/askhellosatya/contributor-photo-gallery/issues)
 
----
+![A four-column gallery of WordPress.org photo contributions on a site](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-2.png)
 
-## 📑 Table of Contents
-- [🆕 What's New](#-whats-new)
-- [✨ Features](#-features)
-- [🚀 Quick Start](#-quick-start)
-  - [Step 1: Install & Activate](#step-1-install--activate)
-  - [Step 2: Configure Your Profile](#step-2-configure-your-profile)
-  - [Step 3: Display Your Gallery](#step-3-display-your-gallery)
-- [📸 Shortcodes](#-shortcodes)
-- [🎯 Perfect For](#-perfect-for)
-- [⚙️ Settings (Admin Panel)](#️-settings-admin-panel)
-- [🎨 Frontend Classes & CSS Variables](#-frontend-classes--css-variables)
-- [🔍 Accessibility & SEO](#-accessibility--seo)
-- [📋 Changelog](#-changelog)
-- [🤝 Contributors](#-contributors)
-- [💡 Contributing & Support](#-contributing--support)
-- [🤝 Development Setup](#-development-setup)
-- [🚢 How Changes Ship](#-how-changes-ship)
-- [📄 License](#-license)
-- [💝 Show Your Appreciation](#-show-your-appreciation)
+## Why use it
 
----
+- **Your work, on your site.** Photos stay hosted on WordPress.org and link back to it. Your gallery updates as you publish more.
+- **Looks good without effort.** Four card styles (Modern, Polaroid, Circle, Fixed height), 1–6 columns, and colors, borders, shadows and captions you can tune with a live preview.
+- **Works the way you build pages.** Use the block in the block editor or the `[cp_gallery]` shortcode anywhere.
+- **Light on your site.** Photo data is cached (5 minutes to 24 hours) and images lazy-load.
 
-## 🆕 What's New
+Good for photographers' portfolios, speaker and community bios, agency team pages and blog posts.
 
-### 3.1.0: a redesigned settings page
-- **Guided first-run setup.** Three steps: connect your WordPress.org account (it shows who it found and how many photos), pick a layout, pick a card style. Run it again any time.
-- **Settings studio.** Tabbed settings (Source, Layout, Cards, Captions, Advanced) next to a live preview of your real gallery, with desktop, tablet and phone widths.
-- **At a glance.** Your contributor profile, photo count and the number of pages that show a gallery, plus copy shortcode, clear cache and run setup again.
-- **Sticky save bar** that tells you when there are unsaved changes, with a Discard button.
-- **Caption alignment:** left, center or right.
-- Fixed: the setup notice can be dismissed for good, and username lookups are safer.
+## Get started in 3 steps
 
-![Settings studio with a live preview](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-1.png)
+1. **Install** Contributor Photo Gallery from **Plugins → Add New** and activate it.
+2. **Connect your account.** Open **Contributor Photo Gallery** in the admin menu. A short setup asks for your WordPress.org username (or numeric user ID), shows the photos it found, then lets you pick a layout and a card style.
+3. **Add your gallery** to any page: the **Contributor Photo Gallery** block (Media category), or this shortcode:
 
-![Guided first-run setup](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-11.png)
+   ```text
+   [cp_gallery]
+   ```
 
-### 3.0.0: the Contributor Photo Gallery block
-- Add your gallery from the block editor's **Media** category, with a live preview and sidebar controls for the WordPress.org user, number of photos and columns.
-- Existing `[cp_gallery]` and `[wpcontrib_photos]` shortcode blocks can be turned into the block with **Transform to**.
+![Guided setup: connect your WordPress.org account](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-11.png)
+
+## Make it yours
+
+Everything is on one screen, with a live preview of your real gallery at desktop, tablet and phone widths.
+
+![Settings with a live preview](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-1.png)
+
+| Tab | What you can set |
+|---|---|
+| Source | WordPress.org username or user ID |
+| Layout | Columns (1–6), photos per gallery (1–50) |
+| Cards | Card style, background color, border style, width and color, shadow |
+| Captions | Show or hide, color, alignment (left, center, right) |
+| Advanced | Cache duration, open photos in a new tab, lazy-loading |
+
+These settings are the defaults for every gallery. The block and the shortcode can override the contributor, number of photos and columns for a single gallery.
+
+## The block and the shortcode
+
+**Block:** add **Contributor Photo Gallery** from the Media category. The sidebar sets the user, number of photos and columns, and the editor shows a live preview. Existing shortcode blocks can be turned into the block with **Transform to**.
 
 ![The Contributor Photo Gallery block in the editor](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-12.png)
 
----
+**Shortcode:** `[cp_gallery]` uses your saved settings. Add attributes to change a single gallery:
 
-## ✨ Features
+| Attribute | Values | Example |
+|---|---|---|
+| `per_page` | 1–50 | `[cp_gallery per_page="12"]` |
+| `columns` | 1–6 | `[cp_gallery columns="3"]` |
+| `user_id` | A numeric WordPress.org user ID | `[cp_gallery user_id="21053005"]` |
 
-- Fetches photos you contributed to WordPress.org/photos and renders them on your site.  
-- Enter your **WordPress.org username or numeric User ID**; usernames are resolved automatically on save.  
-- Multiple gallery/card styles: **Modern, Polaroid, Circle, Fixed Height**.  
-- Fine-grained styling: background color, border style/width/color, shadow presets, caption text color and alignment.  
-- Guided first-run setup and a settings studio with a live preview of your real gallery (desktop, tablet and phone).  
-- A **Contributor Photo Gallery block** for the block editor, alongside the shortcode.  
-- **Primary shortcode:** `[cp_gallery]` (recommended). Legacy `[wpcontrib_photos]` still supported.  
-- Performance-minded: smart caching + lazy loading.  
-- SEO-friendly markup with `alt` attributes, semantic links, and accessible captions.  
+<details>
+<summary>Ready-made examples</summary>
 
----
+| Where | Shortcode |
+|---|---|
+| Portfolio page | `[cp_gallery per_page="20" columns="4"]` |
+| About page | `[cp_gallery per_page="12" columns="3"]` |
+| Blog post | `[cp_gallery per_page="6" columns="2"]` |
+| Sidebar | `[cp_gallery per_page="4" columns="1"]` |
 
-## 🚀 Quick Start
+The older `[wpcontrib_photos]` shortcode still works and shows the same gallery.
 
-### Step 1: Install & Activate
-1. Go to **Plugins → Add New** in your WordPress admin.  
-2. Search for **"Contributor Photo Gallery"** or upload the ZIP from GitHub.  
-3. Click **Install** → **Activate**.  
+</details>
 
----
+## What's new in 3.1
 
-### Step 2: Run the guided setup
-1. Open **Contributor Photo Gallery** in the admin menu. The first time, a three-step setup opens.  
-2. Enter your **WordPress.org username** (e.g., `hellosatya`) or your **numeric User ID** (e.g., `21053005`) and click **Find**. You'll see your name, photo count and a few of your photos.  
-3. Pick the columns and number of photos, then a card style, and click **Finish setup**.  
-4. Fine-tune colors, borders, shadows and captions in the settings studio, with a live preview, then **Save changes**.  
+- **Guided setup** that finds your account and shows your photos before you start.
+- **Redesigned settings** with tabs, a live preview at three screen widths, and a save bar that warns about unsaved changes.
+- **Caption alignment:** left, center or right.
 
-![Settings studio](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-1.png)
+3.0 added the block. See the full history in the [changelog](readme.txt) or on the [releases page](https://github.com/askhellosatya/contributor-photo-gallery/releases).
 
----
+## FAQ
 
-### Step 3: Display Your Gallery
-Add the **Contributor Photo Gallery** block from the block editor's Media category, or this shortcode anywhere:  
+<details>
+<summary>Do I need my numeric user ID?</summary>
 
-```text
-[cp_gallery]
-```
+No. Enter your WordPress.org username and the plugin finds the ID for you. Once you've saved, the **Source** tab shows the ID. To look it up yourself, open `https://wordpress.org/photos/wp-json/wp/v2/users?slug=YOUR-USERNAME` and look for `"id"`.
 
-![Gallery Preview](https://github.com/user-attachments/assets/30acdc34-77ab-4011-8607-79a23852bbf7)
+</details>
 
----
+<details>
+<summary>Why don't my newest photos show yet?</summary>
 
-## 📸 Shortcodes
+Photo data is cached for the time set under **Advanced** (one hour by default). Click **Clear cache** on the settings screen to load the latest photos right away.
 
-### `[cp_gallery]` (primary, recommended)  
-**Attributes:**  
-- `per_page` : photos per gallery page (1-50). Example: `per_page="12"`  
-- `columns` : grid columns (1-6). Example: `columns="3"`  
-- `user_id` : override the saved contributor ID with a numeric WordPress.org User ID. Example: `user_id="21053005"`  
+</details>
 
-> Tip: The settings screen accepts a username or a numeric ID. The `user_id` shortcode attribute expects a numeric User ID.
+<details>
+<summary>Will my settings survive updates?</summary>
 
-## 📖 Usage Examples
+Yes. Settings are kept on update, and settings from older versions are migrated automatically.
 
-| Use Case | Shortcode | Description |
-|----------|-----------|-------------|
-| 🏆 **Portfolio Showcase** | `[cp_gallery per_page="20" columns="4"]` | Professional portfolios and showcases |
-| 👤 **About Page** | `[cp_gallery per_page="12" columns="3"]` | Personal branding sections |
-| ✍️ **Blog Enhancement** | `[cp_gallery per_page="6" columns="2"]` | Content creation and articles |
-| 📱 **Sidebar Widget** | `[cp_gallery per_page="4" columns="1"]` | Compact sidebar displays |
-| ⚙️ **Default** | `[cp_gallery]` | Uses your configured settings |
+</details>
 
+<details>
+<summary>Can I style the gallery with my own CSS?</summary>
 
-Uses your configured default settings.
-
-### `[wpcontrib_photos]` (legacy)  
-- Fully supported to preserve older galleries.  
-- Internally maps to the same handler as `[cp_gallery]`.  
-
----
-
-## 🎯 Perfect For
-
-- **Photographers**: portfolio sites, showcasing community involvement.  
-- **Agencies & Developers**: team contributions beyond code.  
-- **Speakers & Community Members**: add credibility for WordCamps, profiles, and blogs.  
-- **Bloggers & Content Creators**: enhance posts with authentic WordPress.org photography.  
-
----
-
-## ⚙️ Settings (Admin Panel)
-
-- **Username or User ID**: enter your WordPress.org username or numeric contributor ID (usernames auto-resolve on save).  
-- **Photos per gallery**: 1-50 (default: 12).  
-- **Grid columns**: 1-6, previewed at desktop, tablet and phone widths.  
-- **Card styling**: Modern, Polaroid, Circle, Fixed Height.  
-- **Caption settings**: show/hide toggle, caption text color, alignment (left, center, right).  
-- **Borders & shadows**: full styling controls.  
-- **Performance**: caching duration, lazy loading, link behavior.  
-
----
-
-## 🎨 Frontend Classes & CSS Variables
-
-The plugin outputs easy-to-target CSS classes so you can theme the gallery from your theme or custom CSS.
+Yes. Target `.cpg-gallery-grid`, `.cpg-photo-card` and `.cpg-photo-content`, or set these CSS variables on the grid:
 
 ```css
-/* Variables */
---cpg-card-bg
---cpg-card-border
---cpg-card-shadow
---cpg-caption-color
-
-/* Example override */
-.cpg-gallery-grid .cpg-photo-content p {
-  color: #ffffff !important;
+.cpg-gallery-grid {
+	--cpg-card-bg: #ffffff;
+	--cpg-card-border: 1px solid #e5e5e5;
+	--cpg-card-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+	--cpg-caption-color: #0f1724;
+	--cpg-caption-align: center;
 }
 ```
 
----
+</details>
 
-## 🔍 Accessibility & SEO
+<details>
+<summary>Is it accessible?</summary>
 
-- Captions double as `alt` text where available.  
-- Semantic anchors link back to WordPress.org/photos.  
-- Custom caption and card contrast controls for WCAG compliance.  
+Photo titles are used as `alt` text, links are real links to each photo on WordPress.org, and the caption and card colors are yours to set for good contrast. The settings screen has labelled fields and tabs you can move through with the keyboard.
 
----
+</details>
 
-## 📋 Changelog
+## Contributing
 
-### 3.1.0
-- New: Redesigned settings page with a guided first-run setup, tabbed settings and a live gallery preview for desktop, tablet and phone.
-- New: Caption alignment option (left, center or right).
-- Fixed: The setup notice can now be dismissed for good, and WordPress.org username lookups are safer.
-- Updated: Plugin author details and contributors list.
+Bug reports, ideas and pull requests are welcome. Start with an [issue](https://github.com/askhellosatya/contributor-photo-gallery/issues) and see [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
-### 3.0.0
-- New: Contributor Photo Gallery block for the block editor, with a live preview and sidebar controls.
+<details>
+<summary>Local development</summary>
 
-### 2.6.3
-- Fixed: Custom hex background and caption colors now save, and the color Reset buttons work.
-
-### 2.6.2
-- Leave development files out of the plugin zip; tested with WordPress 7.1.
-
-### 2.6.1 - 2026-07-07
-- Security: Added `ABSPATH` guards to the API and Cache classes to block direct file access.
-- Fixed: PHP coding-standards issues flagged by Plugin Check and PHPCS.
-- Improved: Output escaping of inline styles and layout consistency in the gallery grid template.
-- Developer: Added a Docker-based local development environment, a GitHub Actions release-build workflow, and refined `.distignore` rules for cleaner release packages.
-
-### 2.6.0 - 2026-06-23
-- New: Enter a WordPress.org username or a numeric contributor User ID in settings.
-- New: Usernames are automatically converted to the correct User ID on save, then cached for performance.
-- Improved: Updated field placeholder, help text, and validation for username support.
-
-### 2.5.1 - 2025-09-10
-- Fixed: Review notice styling inconsistencies (spacing, alignment, and typography).
-- Fixed: Uneven photo card layouts by standardizing aspect ratios and ensuring images scale correctly. [#17](https://github.com/askhellosatya/contributor-photo-gallery/issues/17)
-- Fixed: Overlapping and stacking issues where images or pseudo elements could break alignment.
-- Changed: Replaced `cpg_` function prefix with `cpglry_` for better clarity and to avoid conflicts.
-- Improved: Cross-browser and cross-device reliability of all card styles.
-- Improved: Polaroid-style font for vintage feel.
-
-### 2.5.0 - 2025-08-16
-- New primary shortcode: `[cp_gallery]`.  
-- Caption text color option + live preview.  
-- Grid styles: Modern, Polaroid, Circle, Fixed Height.  
-- Card customization: borders, background, shadows.  
-- Auto-refresh live preview.  
-- Minimum WordPress: 5.8.  
-
-### 2.0.0  
-- Major UI/UX overhaul with modern design.  
-- Copy-to-clipboard for shortcode examples.  
-- Accessibility & mobile enhancements.  
-
-### 1.0.0  
-- Initial release. Basic gallery with shortcode.  
-
----
-
-## 🤝 Contributors
-
-*"The heartbeat of open source: You!"* ✨  
-
-Thanks to all contributors, testers, and reviewers:  
-
-<a href="https://github.com/askhellosatya/contributor-photo-gallery/graphs/contributors">
-  <img height="36px" src="https://contrib.rocks/image?repo=askhellosatya/contributor-photo-gallery"/>
-</a>  
-
----
-
-## 💡 Contributing & Support
-
-- Repo: https://github.com/askhellosatya/contributor-photo-gallery  
-- Issues: https://github.com/askhellosatya/contributor-photo-gallery/issues  
-- Discussions: https://github.com/askhellosatya/contributor-photo-gallery/discussions  
-
-Maintainer: [Satyam Vishwakarma](https://satyamvishwakarma.com) 
-
----
-
-## 🤝 Development Setup
-
-This repository includes a Docker-based local development environment for contributors.
-
-### Start the development environment
+A Docker setup runs WordPress with the plugin mounted. You need [Docker](https://docs.docker.com/get-started/).
 
 ```bash
 cp .env.example .env
@@ -268,43 +148,38 @@ cp .env.example .env
 docker compose up -d
 ```
 
-After the containers start:
+WordPress opens at http://localhost:8000 and phpMyAdmin at http://localhost:8080.
 
-* WordPress: http://localhost:8000
-* phpMyAdmin: http://localhost:8080
+Checks: `composer install`, then `composer lint`, `composer phpcs` and `composer phpstan`; `npm ci`, then `npm run lint`.
 
-### Need help with Docker?
+</details>
 
-If you're new to Docker or need help installing Docker Desktop, please refer to the official Docker documentation:
-
-https://docs.docker.com/get-started/
-
-For WordPress plugin contributors, Docker provides a quick way to run a clean WordPress installation with this plugin already mounted and ready for development.
-
----
-
-## 🚢 How Changes Ship
+<details>
+<summary>How changes ship</summary>
 
 ```
-issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  →  automatic release  →  deploy to WordPress.org (when enabled)
+issue → branch → pull request (Closes #N) → squash merge to main → automatic release → WordPress.org deploy
 ```
 
-- **`main` is protected.** Changes go through pull requests, merged with squash.
-- **Every PR closes an issue.** The *Linked issue* check fails a PR whose description has no `Closes #N`. The release changelog is built from those issue titles, so write them for users; label dev-only issues `changelog:skip`.
-- **CI** runs on every PR: PHP 8.0–8.5 syntax, PHPCS, PHPStan, JS/CSS lint and WordPress Plugin Check on the plugin as it ships. PHPCS, PHPStan and lint are report-only for now.
-- **Releases are automatic.** On each merge to `main`, the [Release workflow](.github/workflows/release.yml) releases only if the plugin zip would change (everything [`.distignore`](.distignore) doesn't exclude). It bumps the version (patch by default, or minor/major with the `release:minor` / `release:major` label), writes the version and changelog into the plugin header and `readme.txt`, tags it and publishes a GitHub release with the zip. Don't edit the version or changelog by hand.
-- **Deploys** to WordPress.org SVN run after each release through the [Deploy workflow](.github/workflows/deploy.yml), only while the repo variable `DEPLOY_ENABLED` is `true`.
+- `main` is protected: changes go through pull requests, and every pull request closes an issue.
+- CI runs PHP 8.0–8.5 syntax checks, PHPCS, PHPStan, JS/CSS lint and WordPress Plugin Check on every pull request.
+- A merge that changes the plugin zip releases automatically: the version goes up (patch, or minor/major with a `release:minor` or `release:major` label), the changelog is written from the closed issues, and a GitHub release is published with the zip.
+- The release is then deployed to WordPress.org while the repository variable `DEPLOY_ENABLED` is `true`.
 
----
+</details>
 
-## 📄 License
+### Contributors
 
-Contributor Photo Gallery is licensed under the **GPL v2 or later**, see [LICENSE](LICENSE).  
+Thanks to everyone who has contributed code, testing and reviews.
 
----
+<a href="https://github.com/askhellosatya/contributor-photo-gallery/graphs/contributors">
+  <img height="36" src="https://contrib.rocks/image?repo=askhellosatya/contributor-photo-gallery" alt="Contributors" />
+</a>
 
-## 💝 Show Your Appreciation
+## Support the project
 
-- ⭐ Star the repo to help others discover it.  
-- 📸 Contribute more photos to [WordPress.org/photos](https://wordpress.org/photos/).  
-- ☕ [Support development](https://paypal.me/hellosatya).
+- Star the repository so others can find it.
+- Contribute photos to the [WordPress.org Photo Directory](https://wordpress.org/photos/).
+- [Support development](https://paypal.me/hellosatya).
+
+Maintained by [Satyam Vishwakarma](https://satyamvishwakarma.com). Licensed under the [GPL v3](LICENSE).
