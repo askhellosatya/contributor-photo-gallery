@@ -146,22 +146,14 @@ No. It is optimized with:
 
 = 3.0.0 =
 
-* Add a Contributor Photo Gallery block for the block editor
-
-= 2.6.3 =
-
-* Fix the Reset button next to the background color
-* Fix custom hex background and caption colors not saving
-
-= 2.6.2 =
-
-* Leave development files out of the plugin zip
-* Test with WordPress 7.1 and update Tested up to
-
-= 2.6.1 - 2026-07-07 =
+* New: Contributor Photo Gallery block for the block editor.
+* Fixed: The Reset button next to the background color.
+* Fixed: Custom hex background and caption colors not saving.
 * Security: Added ABSPATH guards to the API and Cache classes to block direct file access.
 * Fixed: PHP coding-standards issues flagged by Plugin Check and PHPCS.
 * Improved: Output escaping of inline styles and layout consistency in the gallery grid template.
+* Improved: Tested with WordPress 7.1.
+* Developer: Development files are left out of the plugin zip.
 * Developer: Added a Docker-based local development environment and GitHub Actions release-build workflow.
 
 = 2.6.0 - 2026-06-23 =
