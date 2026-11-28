@@ -32,6 +32,7 @@ function cpglry_get_default_options() {
 		'show_captions'       => 1,
 		// NEW: caption text color
 		'caption_text_color'  => '#0f1724',
+		'caption_alignment'   => 'center',
 	);
 }
 

@@ -384,7 +384,7 @@
     });
 
     $(
-      '.cpg-color-picker, .cpg-style-selector select, .cpg-style-selector input[type="checkbox"]'
+      '.cpg-color-picker, .cpg-style-selector select, .cpg-style-selector input[type="checkbox"], .cpg-caption-align-select'
     ).on("change", function () {
       if ($("#default_user_id").val().trim() !== "") requestPreview();
     });
