@@ -507,6 +507,7 @@
 
 .cpgs-preview-frame .cpg-photo-card a {
 	pointer-events: none;
+	text-decoration: none;
 }
 
 .cpgs-preview-foot {

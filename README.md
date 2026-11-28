@@ -1,10 +1,10 @@
 # Contributor Photo Gallery
-[![WordPress Plugin](https://img.shields.io/badge/WordPress-Plugin-blue.svg)](https://wordpress.org) [![Version](https://img.shields.io/badge/Version-2.6.1-green.svg)](https://github.com/askhellosatya/contributor-photo-gallery/releases)  [![License](https://img.shields.io/badge/License-GPL%20v2%2B-red.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
+[![WordPress Plugin](https://img.shields.io/badge/WordPress-Plugin-blue.svg)](https://wordpress.org) [![Version](https://img.shields.io/badge/Version-3.1.0-green.svg)](https://github.com/askhellosatya/contributor-photo-gallery/releases)  [![License](https://img.shields.io/badge/License-GPL%20v2%2B-red.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 
 Tags: gallery, photography, portfolio, shortcode, responsive  
 Requires at least: 5.8  
 Tested up to: 7.1  
-Stable tag: 2.6.1  
+Stable tag: 3.1.0  
 
 Showcase your [WordPress.org/photos](https://wordpress.org/photos/) contributions in beautiful, responsive, and SEO-friendly galleries.  
 Built for photographers, agencies, and community contributors who want polished photo portfolios with minimal setup and full styling control.  
@@ -14,6 +14,7 @@ Built for photographers, agencies, and community contributors who want polished 
 ---
 
 ## 📑 Table of Contents
+- [🆕 What's New](#-whats-new)
 - [✨ Features](#-features)
 - [🚀 Quick Start](#-quick-start)
   - [Step 1: Install & Activate](#step-1-install--activate)
@@ -34,13 +35,36 @@ Built for photographers, agencies, and community contributors who want polished 
 
 ---
 
+## 🆕 What's New
+
+### 3.1.0: a redesigned settings page
+- **Guided first-run setup.** Three steps: connect your WordPress.org account (it shows who it found and how many photos), pick a layout, pick a card style. Run it again any time.
+- **Settings studio.** Tabbed settings (Source, Layout, Cards, Captions, Advanced) next to a live preview of your real gallery, with desktop, tablet and phone widths.
+- **At a glance.** Your contributor profile, photo count and the number of pages that show a gallery, plus copy shortcode, clear cache and run setup again.
+- **Sticky save bar** that tells you when there are unsaved changes, with a Discard button.
+- **Caption alignment:** left, center or right.
+- Fixed: the setup notice can be dismissed for good, and username lookups are safer.
+
+![Settings studio with a live preview](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-1.png)
+
+![Guided first-run setup](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-11.png)
+
+### 3.0.0: the Contributor Photo Gallery block
+- Add your gallery from the block editor's **Media** category, with a live preview and sidebar controls for the WordPress.org user, number of photos and columns.
+- Existing `[cp_gallery]` and `[wpcontrib_photos]` shortcode blocks can be turned into the block with **Transform to**.
+
+![The Contributor Photo Gallery block in the editor](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-12.png)
+
+---
+
 ## ✨ Features
 
 - Fetches photos you contributed to WordPress.org/photos and renders them on your site.  
 - Enter your **WordPress.org username or numeric User ID**; usernames are resolved automatically on save.  
 - Multiple gallery/card styles: **Modern, Polaroid, Circle, Fixed Height**.  
-- Fine-grained styling: background color, border style/width/color, shadow presets, caption text color.  
-- Live admin preview with auto-refresh, so you style and see changes instantly.  
+- Fine-grained styling: background color, border style/width/color, shadow presets, caption text color and alignment.  
+- Guided first-run setup and a settings studio with a live preview of your real gallery (desktop, tablet and phone).  
+- A **Contributor Photo Gallery block** for the block editor, alongside the shortcode.  
 - **Primary shortcode:** `[cp_gallery]` (recommended). Legacy `[wpcontrib_photos]` still supported.  
 - Performance-minded: smart caching + lazy loading.  
 - SEO-friendly markup with `alt` attributes, semantic links, and accessible captions.  
@@ -56,18 +80,18 @@ Built for photographers, agencies, and community contributors who want polished 
 
 ---
 
-### Step 2: Configure Your Profile
-1. Go to **Settings → Contributor Photo Gallery**.  
-2. Enter your **WordPress.org username** (e.g., `hellosatya`) or your **numeric User ID** (e.g., `21053005`). Usernames are converted to the matching User ID automatically when you save.  
-3. Adjust styling: card type, captions, borders, shadows, colors.  
-4. Save changes and preview instantly in the admin.  
+### Step 2: Run the guided setup
+1. Open **Contributor Photo Gallery** in the admin menu. The first time, a three-step setup opens.  
+2. Enter your **WordPress.org username** (e.g., `hellosatya`) or your **numeric User ID** (e.g., `21053005`) and click **Find**. You'll see your name, photo count and a few of your photos.  
+3. Pick the columns and number of photos, then a card style, and click **Finish setup**.  
+4. Fine-tune colors, borders, shadows and captions in the settings studio, with a live preview, then **Save changes**.  
 
-![Settings Page](https://github.com/user-attachments/assets/7ec490a0-94a2-48b5-ae32-55616c380168)
+![Settings studio](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-1.png)
 
 ---
 
 ### Step 3: Display Your Gallery
-Add this shortcode anywhere:  
+Add the **Contributor Photo Gallery** block from the block editor's Media category, or this shortcode anywhere:  
 
 ```text
 [cp_gallery]
@@ -119,9 +143,9 @@ Uses your configured default settings.
 
 - **Username or User ID**: enter your WordPress.org username or numeric contributor ID (usernames auto-resolve on save).  
 - **Photos per gallery**: 1-50 (default: 12).  
-- **Grid columns**: 1-6 with live preview.  
+- **Grid columns**: 1-6, previewed at desktop, tablet and phone widths.  
 - **Card styling**: Modern, Polaroid, Circle, Fixed Height.  
-- **Caption settings**: show/hide toggle, caption text color.  
+- **Caption settings**: show/hide toggle, caption text color, alignment (left, center, right).  
 - **Borders & shadows**: full styling controls.  
 - **Performance**: caching duration, lazy loading, link behavior.  
 
@@ -155,6 +179,21 @@ The plugin outputs easy-to-target CSS classes so you can theme the gallery from 
 ---
 
 ## 📋 Changelog
+
+### 3.1.0
+- New: Redesigned settings page with a guided first-run setup, tabbed settings and a live gallery preview for desktop, tablet and phone.
+- New: Caption alignment option (left, center or right).
+- Fixed: The setup notice can now be dismissed for good, and WordPress.org username lookups are safer.
+- Updated: Plugin author details and contributors list.
+
+### 3.0.0
+- New: Contributor Photo Gallery block for the block editor, with a live preview and sidebar controls.
+
+### 2.6.3
+- Fixed: Custom hex background and caption colors now save, and the color Reset buttons work.
+
+### 2.6.2
+- Leave development files out of the plugin zip; tested with WordPress 7.1.
 
 ### 2.6.1 - 2026-07-07
 - Security: Added `ABSPATH` guards to the API and Cache classes to block direct file access.

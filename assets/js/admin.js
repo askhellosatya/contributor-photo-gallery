@@ -210,6 +210,13 @@
 			}
 		} );
 
+		// A link such as #cards opens that tab; otherwise the last tab used.
+		const fromHash = $( '#cpgs-tab-' + window.location.hash.replace( /[^a-z]/g, '' ) );
+		if ( window.location.hash && fromHash.length ) {
+			select( fromHash, false );
+			return;
+		}
+
 		try {
 			const saved = window.sessionStorage.getItem( storeKey );
 			if ( saved && $( '#' + saved ).length ) {
