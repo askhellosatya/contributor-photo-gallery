@@ -6,8 +6,8 @@
  * Version: 3.0.2
  * Requires at least: 5.8
  * Requires PHP: 8.0
- * Author: Satyam Vishwakarma
- * Author URI: https://satyamvishwakarma.com
+ * Author: HelloSatya (Satyam Vishwakarma)
+ * Author URI: https://hellosatya.com/
  * License: GPL v3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: contributor-photo-gallery
