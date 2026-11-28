@@ -3,7 +3,7 @@
  * Plugin Name: Contributor Photo Gallery
  * Plugin URI: https://wordpress.org/plugins/contributor-photo-gallery/
  * Description: Showcase your contributions to WordPress.org/photos with elegant and responsive photo galleries.
- * Version: 3.1.1
+ * Version: 3.1.2
  * Requires at least: 5.8
  * Requires PHP: 8.0
  * Author: HelloSatya (Satyam Vishwakarma)
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CPGLRY_VERSION', '3.1.1' );
+define( 'CPGLRY_VERSION', '3.1.2' );
 define( 'CPGLRY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'CPGLRY_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 
