@@ -4,7 +4,7 @@ Tags: gallery, photography, portfolio, shortcode, responsive
 Donate link: https://paypal.me/hellosatya
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -134,6 +134,10 @@ No. It is optimized with:
 
 
 == Changelog ==
+
+= 3.0.3 =
+
+* Update author information in contributor-photo-gallery.php
 
 = 3.0.2 =
 
