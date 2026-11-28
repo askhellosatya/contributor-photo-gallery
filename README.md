@@ -14,9 +14,9 @@
 ## Why use it
 
 - **Your work, on your site.** Photos stay hosted on WordPress.org and link back to it. Your gallery updates as you publish more.
-- **Looks good without effort.** Four card styles (Modern, Polaroid, Circle, Fixed height), 1–6 columns, and colors, borders, shadows and captions you can tune with a live preview.
+- **Looks good without effort.** Four card styles (Modern, Polaroid, Circle, Fixed height), 1–6 columns, and colors, borders, shadows and captions you can tune with a live preview, once for every gallery or per block.
 - **Works the way you build pages.** Use the block in the block editor or the `[cp_gallery]` shortcode anywhere.
-- **Light on your site.** Photo data is cached (5 minutes to 24 hours) and images lazy-load.
+- **Light on your site.** Photo data is cached (5 minutes to 24 hours) and images lazy-load by default.
 
 Good for photographers' portfolios, speaker and community bios, agency team pages and blog posts.
 
@@ -46,13 +46,24 @@ Everything is on one screen, with a live preview of your real gallery at desktop
 | Captions | Show or hide, color, alignment (left, center, right) |
 | Advanced | Cache duration, open photos in a new tab, lazy-loading |
 
-These settings are the defaults for every gallery. A block can change any of them for itself, and the shortcode can change the contributor, number of photos and columns.
+These settings are the defaults for every gallery. A block can change everything except the cache duration for itself; the shortcode can change the contributor, number of photos and columns.
 
 ## The block and the shortcode
 
-**Block:** add **Contributor Photo Gallery** from the Media category. The sidebar sets the user, number of photos and columns, and its **Cards**, **Captions**, and **Links and loading** panels style that block alone (each option starts on the plugin setting; **Reset to plugin settings** puts a panel back). The editor shows a live preview. Existing shortcode blocks can be turned into the block with **Transform to**.
+**Block:** add **Contributor Photo Gallery** from the Media category. The editor shows a live preview, and the sidebar has:
+
+| Panel | What it sets for this block |
+|---|---|
+| Gallery settings | WordPress.org user, photos (1–50), columns (1–6) |
+| Cards | Card style, background, border style, width and color, shadow |
+| Captions | Show or hide, color, alignment |
+| Links and loading | Open photos in a new tab, lazy-load images |
+
+Each option starts on the plugin setting, and **Reset to plugin settings** puts a panel back. The block also supports wide and full alignment and margin, and existing shortcode blocks can be turned into it with **Transform to**.
 
 ![The Contributor Photo Gallery block in the editor](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-12.png)
+
+![Styling a single block in the block sidebar](https://raw.githubusercontent.com/askhellosatya/contributor-photo-gallery/main/.wordpress-org/screenshot-13.png)
 
 **Shortcode:** `[cp_gallery]` uses your saved settings. Add attributes to change a single gallery:
 
@@ -101,6 +112,13 @@ No. Enter your WordPress.org username and the plugin finds the ID for you. Once 
 <summary>Why don't my newest photos show yet?</summary>
 
 Photo data is cached for the time set under **Advanced** (one hour by default). Click **Clear cache** on the settings screen to load the latest photos right away.
+
+</details>
+
+<details>
+<summary>Can different galleries look different?</summary>
+
+Yes. Each block has its own Cards, Captions, and Links and loading options, so one page can show a Polaroid gallery and another circles. Anything you don't change on a block uses the plugin settings. The `[cp_gallery]` shortcode always uses the plugin settings for styling.
 
 </details>
 

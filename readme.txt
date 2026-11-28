@@ -30,11 +30,11 @@ Your photos stay hosted on WordPress.org and link back to it, and the gallery pi
 
 ### Features
 
-* **Block and shortcode.** Use the block in the block editor, or `[cp_gallery]` anywhere shortcodes work.
+* **Block and shortcode.** Use the block in the block editor, or `[cp_gallery]` anywhere shortcodes work. The block supports wide and full alignment and margin.
 * **Four card styles.** Modern, Polaroid, Circle and Fixed height, in 1 to 6 columns.
-* **Styling without code.** Card background, border style, width and color, shadow, and caption color and alignment, all with a live preview.
+* **Styling without code.** Card background, border style, width and color, shadow, and caption color and alignment, all with a live preview. Set them once for every gallery, or per block.
 * **Username or user ID.** Enter either; usernames are resolved for you.
-* **Fast pages.** Photo data is cached (5 minutes to 24 hours) and images lazy-load.
+* **Fast pages.** Photo data is cached (5 minutes to 24 hours) and images lazy-load by default.
 * **Accessible and SEO-friendly.** Photo titles become `alt` text, links are real links to each photo, and colors are yours to set for good contrast.
 * **Works with any theme.** Classes and CSS variables make it easy to restyle.
 * **Backwards compatible.** The older `[wpcontrib_photos]` shortcode still works, and settings carry over on update.
@@ -48,7 +48,14 @@ Your photos stay hosted on WordPress.org and link back to it, and the gallery pi
 
 ### Add a gallery
 
-**Block:** add **Contributor Photo Gallery** from the Media category. The sidebar sets the WordPress.org user, number of photos (1 to 50) and columns (1 to 6); leave the user empty to use your saved settings. The **Cards**, **Captions**, and **Links and loading** panels style this block only; each option starts on the plugin setting, and **Reset to plugin settings** puts a panel back. Existing shortcode blocks can be turned into the block with **Transform to**.
+**Block:** add **Contributor Photo Gallery** from the Media category. The editor shows a live preview, and the sidebar has:
+
+* **Gallery settings:** the WordPress.org user, number of photos (1 to 50) and columns (1 to 6). Leave the user empty to use your saved settings.
+* **Cards:** card style, background, border style, width and color, and shadow.
+* **Captions:** show or hide, color and alignment.
+* **Links and loading:** open photos in a new tab, and lazy-load images.
+
+The Cards, Captions, and Links and loading options style this block only. Each starts on the plugin setting, and **Reset to plugin settings** puts a panel back. The block also supports wide and full alignment and margin, and existing shortcode blocks can be turned into it with **Transform to**.
 
 **Shortcode:** `[cp_gallery]` uses your saved settings. Attributes change a single gallery:
 
@@ -68,7 +75,7 @@ Special thanks to [snilesh](https://profiles.wordpress.org/snilesh/) for the Wor
 
 1. In your WordPress admin, go to **Plugins → Add New**, search for "Contributor Photo Gallery", then install and activate it.
 2. Open **Contributor Photo Gallery** in the admin menu. A three-step setup connects your WordPress.org username or user ID, then lets you pick a layout and a card style.
-3. Fine-tune the look on the settings screen, with a live preview, and save.
+3. Fine-tune the look on the settings screen, with a live preview, and save. You can also style each block on its own in the editor.
 4. Add the **Contributor Photo Gallery** block, or the `[cp_gallery]` shortcode, to any page, post or widget.
 
 == Frequently Asked Questions ==
@@ -85,6 +92,9 @@ Photo data is cached for the time set on the **Advanced** tab (one hour by defau
 = Will my settings be preserved on update? =
 Yes. Settings are kept on update, including the 3.1 redesign of the settings screen, and settings from versions before 2.5.0 are migrated automatically.
 
+= Can different galleries look different? =
+Yes. Each block has its own Cards, Captions, and Links and loading options, so one page can show a Polaroid gallery and another circles. Anything you don't change on a block uses the plugin settings. The `[cp_gallery]` shortcode always uses the plugin settings for styling.
+
 = Can I style the gallery with CSS? =
 Yes. The plugin outputs predictable classes like:
 - `.cpg-gallery-grid`
@@ -96,7 +106,7 @@ You can override these, or set the CSS variables `--cpg-card-bg`, `--cpg-card-bo
 = Will this plugin slow down my site? =
 No. It is optimized with:
 - Smart caching (5 minutes to 24 hours, set on the **Advanced** tab).
-- Lazy loading images.
+- Lazy loading images (on by default).
 - Lightweight, semantic markup.
 
 == Screenshots ==
@@ -113,37 +123,20 @@ No. It is optimized with:
 10. Sidebar widget display with a single-column gallery
 11. Guided first-run setup: connect your WordPress.org account
 12. The Contributor Photo Gallery block in the block editor
+13. Styling a single block: the Cards and Captions panels in the block sidebar
 
 
 == Changelog ==
 
-= 3.2.0 - 2026-11-28 =
+= 3.2.1 - 2026-11-28 =
 
-* New: Card style, background, border, shadow, captions, new-tab links and lazy-loading can be set per block; anything left alone uses the plugin settings.
-* Fixed: The Lazy-load images setting is now respected; images were always lazy-loaded.
-
-= 3.1.4 - 2026-11-28 =
-
-* Updated: Photo credit in the plugin description, and snilesh added to the contributors.
-
-= 3.1.3 - 2026-11-28 =
-
-* Updated: Plugin description rewritten for 3.1, with the new features first.
-
-= 3.1.2 - 2026-11-28 =
-
-* Updated: FAQ for the new settings screen and guided setup.
-
-= 3.1.1 - 2026-11-28 =
-
-* Maintenance release.
-
-= 3.1.0 - 2026-11-28 =
-
+* New: Style each gallery block on its own: card style, background, border, shadow, captions, new-tab links and lazy-loading. Anything left alone uses the plugin settings.
 * New: Redesigned settings page with a guided first-run setup, tabbed settings and a live gallery preview for desktop, tablet and phone.
 * New: Caption alignment option (left, center or right).
+* Fixed: The Lazy-load images setting is now respected; images were always lazy-loaded.
 * Fixed: The setup notice can now be dismissed for good, and WordPress.org username lookups are safer.
-* Updated: Plugin author details and contributors list.
+* Updated: Plugin description, FAQ and screenshots for the new settings screen and per-block styling.
+* Updated: Plugin author details, photo credit and contributors list.
 
 = 3.0.0 - 2026-11-28 =
 
@@ -190,11 +183,8 @@ No. It is optimized with:
 
 == Upgrade Notice ==
 
-= 3.2.0 =
-Style each gallery block on its own: card style, colors, border, shadow, captions, links and lazy-loading. Existing blocks keep using your plugin settings.
-
-= 3.1.3 =
-3.1 brings a guided setup, a redesigned settings screen with a live preview, caption alignment, and the gallery block from 3.0. Your settings carry over.
+= 3.2.1 =
+Style each gallery block on its own, plus 3.1's guided setup, redesigned settings with a live preview and caption alignment. Existing blocks and settings carry over.
 
 = 2.6.0 =
 You can now enter your WordPress.org username instead of a numeric User ID. Existing settings are preserved.
