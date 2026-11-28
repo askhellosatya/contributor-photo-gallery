@@ -3,7 +3,7 @@ Contributors: hellosatya, bhargavbhandari90, sajidansari65, phantomcluster, mkrn
 Tags: gallery, photography, portfolio, shortcode, responsive
 Donate link: https://paypal.me/hellosatya
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.1
 Stable tag: 2.6.1
 Requires PHP: 8.0
 License: GPLv3
