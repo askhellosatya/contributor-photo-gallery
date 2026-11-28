@@ -140,22 +140,22 @@ No. It is optimized with:
 
 == Changelog ==
 
-= 3.1.2 =
+= 3.1.2 - 2026-11-28 =
 
 * Updated: FAQ for the new settings screen and guided setup.
 
-= 3.1.1 =
+= 3.1.1 - 2026-11-28 =
 
 * Maintenance release.
 
-= 3.1.0 =
+= 3.1.0 - 2026-11-28 =
 
 * New: Redesigned settings page with a guided first-run setup, tabbed settings and a live gallery preview for desktop, tablet and phone.
 * New: Caption alignment option (left, center or right).
 * Fixed: The setup notice can now be dismissed for good, and WordPress.org username lookups are safer.
 * Updated: Plugin author details and contributors list.
 
-= 3.0.0 =
+= 3.0.0 - 2026-11-28 =
 
 * New: Contributor Photo Gallery block for the block editor.
 * Fixed: The Reset button next to the background color.
@@ -189,7 +189,7 @@ No. It is optimized with:
 * Auto-refresh preview (removed manual refresh button).
 * Minimum WordPress version bumped to 5.8.
 
-= 2.0.3 =
+= 2.0.3 - 2025-08-07 =
 * Security improvements and caching refinements.
 
 = 2.0.0 =
