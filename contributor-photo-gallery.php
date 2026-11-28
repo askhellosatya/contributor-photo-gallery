@@ -5,7 +5,6 @@
  * Description: Showcase your contributions to WordPress.org/photos with elegant and responsive photo galleries.
  * Version: 2.6.1
  * Requires at least: 5.8
- * Tested up to: 7.0
  * Requires PHP: 8.0
  * Author: Satyam Vishwakarma
  * Author URI: https://satyamvishwakarma.com
