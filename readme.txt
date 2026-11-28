@@ -1,5 +1,5 @@
 === Contributor Photo Gallery ===
-Contributors: hellosatya, mkrndmane, bhargavbhandari90, sajidansari65, phantomcluster, alkesh7
+Contributors: hellosatya, mkrndmane, bhargavbhandari90, sajidansari65, phantomcluster, alkesh7, snilesh
 Tags: gallery, photography, portfolio, shortcode, responsive
 Donate link: https://paypal.me/hellosatya
 Requires at least: 5.8
@@ -115,7 +115,7 @@ No. It is optimized with:
 
 = 3.1.4 - 2026-11-28 =
 
-* Updated: Photo credit in the plugin description.
+* Updated: Photo credit in the plugin description, and snilesh added to the contributors.
 
 = 3.1.3 - 2026-11-28 =
 
