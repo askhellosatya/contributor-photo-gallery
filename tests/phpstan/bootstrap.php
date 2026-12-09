@@ -10,4 +10,4 @@ define( 'CPGLRY_PLUGIN_URL', 'https://example.test/wp-content/plugins/contributo
 define( 'CPGLRY_PLUGIN_PATH', __DIR__ . '/../../' );
 
 // WordPress core constant the stubs don't define.
-define( 'WPINC', 'wp-includes' );
+define( 'WPINC', 'wp-includes' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WordPress core constant.

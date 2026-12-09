@@ -9,7 +9,7 @@ Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Show your WordPress.org Photo Directory contributions as a responsive gallery or as albums by category, with a block, a guided setup and a live preview.
+Show your WordPress.org Photo Directory photos as a responsive gallery or as albums by category, with a block, guided setup and live preview.
 
 == Description ==
 
