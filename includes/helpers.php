@@ -33,6 +33,12 @@ function cpglry_get_default_options() {
 		// NEW: caption text color
 		'caption_text_color'  => '#0f1724',
 		'caption_alignment'   => 'center',
+		// Albums.
+		'display_mode'        => 'grid',
+		'album_order'         => 'count',
+		'album_hidden'        => array(),
+		'album_custom_order'  => array(),
+		'album_covers'        => array(),
 	);
 }
 
@@ -125,4 +131,62 @@ function cpglry_sanitize_style_overrides( $overrides ) {
 	}
 
 	return $clean;
+}
+
+/**
+ * Inline CSS custom properties for a gallery's cards: background, border,
+ * shadow, caption color and alignment. Shared by the grid and the albums.
+ *
+ * @param array $options Plugin options, with any per-gallery overrides.
+ * @return string Style attribute value (not escaped), or an empty string.
+ */
+function cpglry_gallery_style( $options ) {
+	$css_vars = array();
+
+	// Lower-case and expand short hex colors such as #fff, for comparison.
+	$normalize_hex = static function ( $c ) {
+		$c = strtolower( trim( (string) $c ) );
+		if ( preg_match( '/^#([0-9a-f]{3})$/', $c, $m ) ) {
+			return '#' . $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2];
+		}
+		return $c;
+	};
+
+	if ( ! empty( $options['card_bg_color'] ) ) {
+		$bg = $normalize_hex( $options['card_bg_color'] );
+		// White is the stylesheet default, so it needs no variable.
+		if ( '#ffffff' !== $bg ) {
+			$css_vars[] = '--cpg-card-bg: ' . esc_attr( $bg );
+		}
+	}
+
+	if ( ! empty( $options['card_border_style'] ) && 'none' !== $options['card_border_style'] ) {
+		$border_width = max( 0, min( 20, intval( $options['card_border_width'] ?? 1 ) ) );
+		$border_color = isset( $options['card_border_color'] ) ? $normalize_hex( $options['card_border_color'] ) : '#e5e5e5';
+		$css_vars[]   = '--cpg-card-border: ' . esc_attr( $border_width ) . 'px ' . esc_attr( $options['card_border_style'] ) . ' ' . esc_attr( $border_color );
+	}
+
+	$shadows = array(
+		'none'   => array( 'none', 'none' ),
+		'subtle' => array( '0 1px 4px rgba(0,0,0,0.12)', '0 4px 12px rgba(0,0,0,0.16)' ),
+		'medium' => array( '0 4px 14px rgba(0,0,0,0.16)', '0 8px 22px rgba(0,0,0,0.22)' ),
+		'strong' => array( '0 10px 28px rgba(0,0,0,0.22)', '0 14px 36px rgba(0,0,0,0.28)' ),
+	);
+	if ( ! empty( $options['card_shadow_style'] ) && isset( $shadows[ $options['card_shadow_style'] ] ) ) {
+		$css_vars[] = '--cpg-card-shadow: ' . $shadows[ $options['card_shadow_style'] ][0];
+		$css_vars[] = '--cpg-card-shadow-hover: ' . $shadows[ $options['card_shadow_style'] ][1];
+	}
+
+	$caption_color = $options['caption_text_color'] ?? '#0f1724';
+	if ( ! empty( $caption_color ) ) {
+		$css_vars[] = '--cpg-caption-color: ' . esc_attr( $caption_color );
+	}
+
+	// Center is the stylesheet default, so only other values need a variable.
+	$caption_align = $options['caption_alignment'] ?? 'center';
+	if ( in_array( $caption_align, array( 'left', 'right' ), true ) ) {
+		$css_vars[] = '--cpg-caption-align: ' . $caption_align;
+	}
+
+	return implode( '; ', $css_vars );
 }

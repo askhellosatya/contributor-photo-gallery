@@ -54,7 +54,11 @@ $cpglry_styles     = array(
 				if ( in_array( $cpglry_key, $cpglry_setup_keys, true ) ) {
 					continue;
 				}
-				printf( '<input type="hidden" name="cpglry_options[%1$s]" value="%2$s" />', esc_attr( $cpglry_key ), esc_attr( $cpglry_value ) );
+				// Array settings (album selection, order, covers) are sent one value per field.
+				foreach ( is_array( $cpglry_value ) ? $cpglry_value : array( '' => $cpglry_value ) as $cpglry_sub => $cpglry_sub_value ) {
+					$cpglry_name = 'cpglry_options[' . $cpglry_key . ']' . ( is_array( $cpglry_value ) ? '[' . $cpglry_sub . ']' : '' );
+					printf( '<input type="hidden" name="%1$s" value="%2$s" />', esc_attr( $cpglry_name ), esc_attr( $cpglry_sub_value ) );
+				}
 			}
 			?>
 

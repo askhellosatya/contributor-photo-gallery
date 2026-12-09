@@ -14,21 +14,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 class CPGLRY_Cache {
 
 	/**
-	 * Delete cached photo lists, contributor profiles and the gallery page count.
+	 * Delete cached photo lists, contributor profiles, the gallery page count
+	 * and, unless asked not to, the albums and the photo category list.
+	 *
+	 * @param bool $albums Also delete album data and categories.
 	 */
-	public static function clear() {
+	public static function clear( $albums = true ) {
 		global $wpdb;
 
 		delete_transient( 'cpglry_gallery_pages' );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-		$transient_names = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-				$wpdb->esc_like( '_transient_cpglry_photos_' ) . '%',
-				$wpdb->esc_like( '_transient_cpglry_profile_' ) . '%'
-			)
-		);
+		$prefixes = array( 'cpglry_photos_', 'cpglry_profile_' );
+		if ( $albums ) {
+			$prefixes[] = 'cpglry_albums_';
+			delete_transient( 'cpglry_photo_categories' );
+		}
+		$where = implode( ' OR ', array_fill( 0, count( $prefixes ), 'option_name LIKE %s' ) );
+		$likes = array();
+		foreach ( $prefixes as $prefix ) {
+			$likes[] = $wpdb->esc_like( '_transient_' . $prefix ) . '%';
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where only holds placeholders.
+		$transient_names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE {$where}", $likes ) );
 
 		foreach ( (array) $transient_names as $transient_name ) {
 			// Stored names are like "_transient_cpglry_photos_<hash>".

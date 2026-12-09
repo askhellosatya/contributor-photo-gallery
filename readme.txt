@@ -9,7 +9,7 @@ Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Show your WordPress.org Photo Directory contributions as a responsive gallery, with a block, a guided setup and a live preview.
+Show your WordPress.org Photo Directory contributions as a responsive gallery or as albums by category, with a block, a guided setup and a live preview.
 
 == Description ==
 
@@ -31,10 +31,11 @@ Your photos stay hosted on WordPress.org and link back to it, and the gallery pi
 ### Features
 
 * **Block and shortcode.** Use the block in the block editor, or `[cp_gallery]` anywhere shortcodes work. The block supports wide and full alignment and margin.
-* **Four card styles.** Modern, Polaroid, Circle and Fixed height, in 1 to 6 columns.
+* **Grid or albums.** Show your latest photos in a grid, or every photo grouped into albums by Photo Directory category (Nature, Animals, Food & Drink…). Each album card shows a cover, the category name and a photo count, and opens all of its photos in a lightbox with thumbnails, zoom, swipe and keyboard support.
+* **Four card styles.** Modern, Polaroid, Circle and Fixed height, in 1 to 6 columns. Album cards use the same styles.
 * **Styling without code.** Card background, border style, width and color, shadow, and caption color and alignment, all with a live preview. Set them once for every gallery, or per block.
 * **Username or user ID.** Enter either; usernames are resolved for you.
-* **Fast pages.** Photo data is cached (5 minutes to 24 hours) and images lazy-load by default.
+* **Fast pages.** Photo data is cached (5 minutes to 24 hours) and images lazy-load by default. Albums keep showing the saved photos while they update in the background, so visitors never wait on WordPress.org.
 * **Accessible and SEO-friendly.** Photo titles become `alt` text, links are real links to each photo, and colors are yours to set for good contrast.
 * **Works with any theme.** Classes and CSS variables make it easy to restyle.
 * **Backwards compatible.** The older `[wpcontrib_photos]` shortcode still works, and settings carry over on update.
@@ -50,18 +51,36 @@ Your photos stay hosted on WordPress.org and link back to it, and the gallery pi
 
 **Block:** add **Contributor Photo Gallery** from the Media category. The editor shows a live preview, and the sidebar has:
 
-* **Gallery settings:** the WordPress.org user, number of photos (1 to 50) and columns (1 to 6). Leave the user empty to use your saved settings.
+* **Gallery settings:** the WordPress.org user, display mode (grid or albums), number of photos (1 to 50, grid only) and columns (1 to 6). Leave the user empty to use your saved settings.
+* **Albums** (albums mode): which categories to show and the album order.
 * **Cards:** card style, background, border style, width and color, and shadow.
 * **Captions:** show or hide, color and alignment.
 * **Links and loading:** open photos in a new tab, and lazy-load images.
 
-The Cards, Captions, and Links and loading options style this block only. Each starts on the plugin setting, and **Reset to plugin settings** puts a panel back. The block also supports wide and full alignment and margin, and existing shortcode blocks can be turned into it with **Transform to**.
+The Albums, Cards, Captions, and Links and loading options apply to this block only. Each starts on the plugin setting, and **Reset to plugin settings** puts a panel back. The block also supports wide and full alignment and margin, and existing shortcode blocks can be turned into it with **Transform to**.
 
 **Shortcode:** `[cp_gallery]` uses your saved settings. Attributes change a single gallery:
 
 * `per_page`: photos to show, 1 to 50. Example: `[cp_gallery per_page="12"]`
 * `columns`: grid columns, 1 to 6. Example: `[cp_gallery columns="3"]`
 * `user_id`: a numeric WordPress.org user ID, to show someone else's photos. Example: `[cp_gallery user_id="21053005"]`
+* `layout`: `grid` or `albums`. Example: `[cp_gallery layout="albums"]`
+* `categories`: albums only, the category slugs to show, separated by commas. Example: `[cp_gallery layout="albums" categories="nature,animals"]`
+* `order`: albums only, `count` (most photos first), `name` (A to Z) or `custom` (the order set on the settings screen). Example: `[cp_gallery layout="albums" order="name"]`
+
+### Albums
+
+Switch **Display mode** to **Albums** on the **Layout** tab. Every photo you've contributed is grouped by its Photo Directory category, with one card per category; a photo in two categories shows in both albums. There is no photo limit in albums mode. On the Layout tab you can:
+
+* Tick the categories to show. Each shows how many photos it has, and new categories appear automatically.
+* Order albums by most photos (the default), A to Z, or your own order: drag the categories or use their arrow buttons.
+* Pick a cover photo for each album. The newest photo is the default.
+
+Album cards use your card style, columns, colors, border, shadow and captions. Clicking a card opens its photos in a lightbox; each caption has the photo's title and a link to it on WordPress.org.
+
+### Credits
+
+The albums lightbox is [Foldbox](https://github.com/wpgenius/foldbox) 2.0.0 by WPGenius, MIT licence, bundled in `assets/vendor/foldbox/`. Its readable source is at [github.com/wpgenius/foldbox](https://github.com/wpgenius/foldbox/tree/v2.0.0/src).
 
 ### Support
 
@@ -87,7 +106,7 @@ Open **Contributor Photo Gallery** in the admin menu. The first time, a short se
 No. Enter your username and the plugin finds the ID for you; after you save, the **Source** tab shows it. To look it up yourself, open `https://wordpress.org/photos/wp-json/wp/v2/users?slug=YOUR-USERNAME` and look for `"id"`.
 
 = Why don't my newest photos show yet? =
-Photo data is cached for the time set on the **Advanced** tab (one hour by default). Click **Clear cache** on the settings screen to load the latest photos right away.
+Photo data is cached for the time set on the **Advanced** tab (one hour by default). Click **Clear cache** on the settings screen, or **Refresh photos now** on the **Advanced** tab, to load the latest photos right away. Albums keep showing the saved photos while they refresh in the background.
 
 = Will my settings be preserved on update? =
 Yes. Settings are kept on update, including the 3.1 redesign of the settings screen, and settings from versions before 2.5.0 are migrated automatically.
@@ -95,11 +114,15 @@ Yes. Settings are kept on update, including the 3.1 redesign of the settings scr
 = Can different galleries look different? =
 Yes. Each block has its own Cards, Captions, and Links and loading options, so one page can show a Polaroid gallery and another circles. Anything you don't change on a block uses the plugin settings. The `[cp_gallery]` shortcode always uses the plugin settings for styling.
 
+= I have more than 50 photos. Can I show them all? =
+Yes. Switch the **Display mode** to **Albums** on the **Layout** tab, or use `[cp_gallery layout="albums"]`. Albums show every photo, grouped by category, and each album opens in a lightbox, so the page stays short.
+
 = Can I style the gallery with CSS? =
 Yes. The plugin outputs predictable classes like:
 - `.cpg-gallery-grid`
 - `.cpg-photo-card`
 - `.cpg-photo-content`
+- `.cpg-albums`, `.cpg-album-card`, `.cpg-album-name` and `.cpg-album-count` (albums)
 
 You can override these, or set the CSS variables `--cpg-card-bg`, `--cpg-card-border`, `--cpg-card-shadow`, `--cpg-caption-color` and `--cpg-caption-align` on `.cpg-gallery-grid`.
 

@@ -14,6 +14,7 @@
 ## Why use it
 
 - **Your work, on your site.** Photos stay hosted on WordPress.org and link back to it. Your gallery updates as you publish more.
+- **Grid or albums.** Show your latest photos in a grid, or every photo in albums by Photo Directory category that open in a lightbox.
 - **Looks good without effort.** Four card styles (Modern, Polaroid, Circle, Fixed height), 1–6 columns, and colors, borders, shadows and captions you can tune with a live preview, once for every gallery or per block.
 - **Works the way you build pages.** Use the block in the block editor or the `[cp_gallery]` shortcode anywhere.
 - **Light on your site.** Photo data is cached (5 minutes to 24 hours) and images lazy-load by default.
@@ -41,12 +42,12 @@ Everything is on one screen, with a live preview of your real gallery at desktop
 | Tab | What you can set |
 |---|---|
 | Source | WordPress.org username or user ID |
-| Layout | Columns (1–6), photos per gallery (1–50) |
+| Layout | Display mode (grid or albums), columns (1–6), photos per gallery (1–50, grid only); for albums: categories to show, album order, cover photos |
 | Cards | Card style, background color, border style, width and color, shadow |
 | Captions | Show or hide, color, alignment (left, center, right) |
-| Advanced | Cache duration, open photos in a new tab, lazy-loading |
+| Advanced | Cache duration, **Refresh photos now**, open photos in a new tab, lazy-loading |
 
-These settings are the defaults for every gallery. A block can change everything except the cache duration for itself; the shortcode can change the contributor, number of photos and columns.
+These settings are the defaults for every gallery. A block can change everything except the cache duration for itself; the shortcode can change the contributor, number of photos, columns and the album options.
 
 ## The block and the shortcode
 
@@ -54,7 +55,8 @@ These settings are the defaults for every gallery. A block can change everything
 
 | Panel | What it sets for this block |
 |---|---|
-| Gallery settings | WordPress.org user, photos (1–50), columns (1–6) |
+| Gallery settings | WordPress.org user, display mode, photos (1–50, grid only), columns (1–6) |
+| Albums | Categories to show, album order (albums mode only) |
 | Cards | Card style, background, border style, width and color, shadow |
 | Captions | Show or hide, color, alignment |
 | Links and loading | Open photos in a new tab, lazy-load images |
@@ -72,6 +74,17 @@ Each option starts on the plugin setting, and **Reset to plugin settings** puts 
 | `per_page` | 1–50 | `[cp_gallery per_page="12"]` |
 | `columns` | 1–6 | `[cp_gallery columns="3"]` |
 | `user_id` | A numeric WordPress.org user ID | `[cp_gallery user_id="21053005"]` |
+| `layout` | `grid` or `albums` | `[cp_gallery layout="albums"]` |
+| `categories` | Albums only: category slugs, comma-separated | `[cp_gallery layout="albums" categories="nature,animals"]` |
+| `order` | Albums only: `count`, `name` or `custom` | `[cp_gallery layout="albums" order="name"]` |
+
+### Albums
+
+With **Display mode** set to **Albums**, every photo is grouped by its Photo Directory category, one card per category (cover, name, photo count). A card opens all of its photos in a lightbox with thumbnails, zoom, swipe and keyboard support; captions link back to each photo on WordPress.org. There's no photo limit, so a contributor with 300 photos in 10 categories gets 10 album cards instead of a 300-photo wall.
+
+On the Layout tab, tick the categories to show, order them by most photos, A to Z or by dragging, and pick each album's cover (the newest photo by default). Album data is fetched once and cached; when the cache expires, visitors still see the saved albums while a background refresh runs, and a failed refresh keeps the last good data.
+
+The lightbox is [Foldbox](https://github.com/wpgenius/foldbox) 2.0.0 (MIT), bundled in `assets/vendor/foldbox/` and loaded only on pages with an album gallery.
 
 <details>
 <summary>Ready-made examples</summary>
@@ -82,6 +95,8 @@ Each option starts on the plugin setting, and **Reset to plugin settings** puts 
 | About page | `[cp_gallery per_page="12" columns="3"]` |
 | Blog post | `[cp_gallery per_page="6" columns="2"]` |
 | Sidebar | `[cp_gallery per_page="4" columns="1"]` |
+| Albums by category | `[cp_gallery layout="albums" columns="3"]` |
+| Two albums only | `[cp_gallery layout="albums" categories="nature,animals"]` |
 
 The older `[wpcontrib_photos]` shortcode still works and shows the same gallery.
 

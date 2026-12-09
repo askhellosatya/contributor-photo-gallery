@@ -2,8 +2,9 @@
 /**
  * Settings studio: overview strip, tabbed settings, live preview and save bar.
  *
- * Expects $cpglry_options, $cpglry_profile (array, WP_Error or null) and
- * $cpglry_pages from CPGLRY_Admin::settings_page().
+ * Expects $cpglry_options, $cpglry_profile (array, WP_Error or null),
+ * $cpglry_albums (album data, WP_Error or null) and $cpglry_pages from
+ * CPGLRY_Admin::settings_page().
  *
  * @package ContributorPhotoGallery
  */
@@ -12,42 +13,55 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$cpglry_page_url = admin_url( 'admin.php?page=' . CPGLRY_Admin::PAGE );
-$cpglry_tabs     = array(
+$cpglry_page_url   = admin_url( 'admin.php?page=' . CPGLRY_Admin::PAGE );
+$cpglry_tabs       = array(
 	'source'   => __( 'Source', 'contributor-photo-gallery' ),
 	'layout'   => __( 'Layout', 'contributor-photo-gallery' ),
 	'cards'    => __( 'Cards', 'contributor-photo-gallery' ),
 	'captions' => __( 'Captions', 'contributor-photo-gallery' ),
 	'advanced' => __( 'Advanced', 'contributor-photo-gallery' ),
 );
-$cpglry_styles   = array(
+$cpglry_styles     = array(
 	'default'  => __( 'Modern', 'contributor-photo-gallery' ),
 	'polaroid' => __( 'Polaroid', 'contributor-photo-gallery' ),
 	'circle'   => __( 'Circle', 'contributor-photo-gallery' ),
 	'fixed'    => __( 'Fixed height', 'contributor-photo-gallery' ),
 );
-$cpglry_shadows  = array(
+$cpglry_shadows    = array(
 	'none'   => __( 'None', 'contributor-photo-gallery' ),
 	'subtle' => __( 'Light', 'contributor-photo-gallery' ),
 	'medium' => __( 'Medium', 'contributor-photo-gallery' ),
 	'strong' => __( 'Strong', 'contributor-photo-gallery' ),
 );
-$cpglry_borders  = array(
+$cpglry_borders    = array(
 	'none'   => __( 'None', 'contributor-photo-gallery' ),
 	'solid'  => __( 'Solid', 'contributor-photo-gallery' ),
 	'dashed' => __( 'Dashed', 'contributor-photo-gallery' ),
 	'dotted' => __( 'Dotted', 'contributor-photo-gallery' ),
 );
-$cpglry_aligns   = array(
+$cpglry_aligns     = array(
 	'left'   => __( 'Left', 'contributor-photo-gallery' ),
 	'center' => __( 'Center', 'contributor-photo-gallery' ),
 	'right'  => __( 'Right', 'contributor-photo-gallery' ),
 );
-$cpglry_examples = array(
+$cpglry_modes      = array(
+	'grid'   => __( 'Grid', 'contributor-photo-gallery' ),
+	'albums' => __( 'Albums', 'contributor-photo-gallery' ),
+);
+$cpglry_orders     = array(
+	'count'  => __( 'Most photos', 'contributor-photo-gallery' ),
+	'name'   => __( 'A to Z', 'contributor-photo-gallery' ),
+	'custom' => __( 'Custom', 'contributor-photo-gallery' ),
+);
+$cpglry_album_rows = is_array( $cpglry_albums ) ? CPGLRY_Albums::sort( $cpglry_albums['albums'], $cpglry_options['album_order'], $cpglry_options['album_custom_order'] ) : array();
+$cpglry_album_mode = 'albums' === $cpglry_options['display_mode'];
+$cpglry_examples   = array(
 	array( __( 'Portfolio page', 'contributor-photo-gallery' ), '[cp_gallery per_page="20" columns="4"]' ),
 	array( __( 'About page', 'contributor-photo-gallery' ), '[cp_gallery per_page="12" columns="3"]' ),
 	array( __( 'Blog post', 'contributor-photo-gallery' ), '[cp_gallery per_page="6" columns="2"]' ),
 	array( __( 'Sidebar', 'contributor-photo-gallery' ), '[cp_gallery per_page="4" columns="1"]' ),
+	array( __( 'Albums by category', 'contributor-photo-gallery' ), '[cp_gallery layout="albums" columns="3"]' ),
+	array( __( 'Two albums only', 'contributor-photo-gallery' ), '[cp_gallery layout="albums" categories="nature,animals"]' ),
 );
 
 /**
@@ -194,6 +208,15 @@ $cpglry_toggle = static function ( $key, $label, $help, $value ) {
 
 				<section class="cpgs-tabpanel" role="tabpanel" id="cpgs-panel-layout" aria-labelledby="cpgs-tab-layout" hidden>
 					<fieldset class="cpgs-field">
+						<legend><?php esc_html_e( 'Display mode', 'contributor-photo-gallery' ); ?></legend>
+						<div class="cpgs-segmented">
+							<?php foreach ( $cpglry_modes as $cpglry_value => $cpglry_label ) : ?>
+								<label><input type="radio" name="cpglry_options[display_mode]" value="<?php echo esc_attr( $cpglry_value ); ?>" <?php checked( $cpglry_options['display_mode'], $cpglry_value ); ?> /><span><?php echo esc_html( $cpglry_label ); ?></span></label>
+							<?php endforeach; ?>
+						</div>
+						<p class="cpgs-help"><?php esc_html_e( 'Albums group your photos by Photo Directory category. Each album opens all of its photos in a lightbox.', 'contributor-photo-gallery' ); ?></p>
+					</fieldset>
+					<fieldset class="cpgs-field">
 						<legend><?php esc_html_e( 'Columns', 'contributor-photo-gallery' ); ?></legend>
 						<div class="cpgs-segmented">
 							<?php for ( $cpglry_i = 1; $cpglry_i <= 6; $cpglry_i++ ) : ?>
@@ -202,7 +225,7 @@ $cpglry_toggle = static function ( $key, $label, $help, $value ) {
 						</div>
 						<p class="cpgs-help"><?php esc_html_e( 'Galleries switch to one column on small screens.', 'contributor-photo-gallery' ); ?></p>
 					</fieldset>
-					<div class="cpgs-field">
+					<div class="cpgs-field" data-cpgs-mode="grid" <?php echo $cpglry_album_mode ? 'hidden' : ''; ?>>
 						<label for="default_per_page"><?php esc_html_e( 'Photos per gallery', 'contributor-photo-gallery' ); ?></label>
 						<div class="cpgs-range">
 							<input type="range" min="1" max="50" step="1" value="<?php echo esc_attr( $cpglry_options['default_per_page'] ); ?>" data-sync="#default_per_page" aria-hidden="true" tabindex="-1" />
@@ -210,6 +233,86 @@ $cpglry_toggle = static function ( $key, $label, $help, $value ) {
 						</div>
 						<p class="cpgs-help"><?php esc_html_e( 'The preview shows up to two rows.', 'contributor-photo-gallery' ); ?></p>
 					</div>
+					<fieldset class="cpgs-field" data-cpgs-mode="albums" <?php echo $cpglry_album_mode ? '' : 'hidden'; ?>>
+						<legend><?php esc_html_e( 'Album order', 'contributor-photo-gallery' ); ?></legend>
+						<div class="cpgs-segmented">
+							<?php foreach ( $cpglry_orders as $cpglry_value => $cpglry_label ) : ?>
+								<label><input type="radio" name="cpglry_options[album_order]" value="<?php echo esc_attr( $cpglry_value ); ?>" <?php checked( $cpglry_options['album_order'], $cpglry_value ); ?> /><span><?php echo esc_html( $cpglry_label ); ?></span></label>
+							<?php endforeach; ?>
+						</div>
+						<p class="cpgs-help"><?php esc_html_e( 'For a custom order, drag the categories below or use their arrow buttons.', 'contributor-photo-gallery' ); ?></p>
+					</fieldset>
+					<fieldset class="cpgs-field" data-cpgs-mode="albums" <?php echo $cpglry_album_mode ? '' : 'hidden'; ?>>
+						<legend><?php esc_html_e( 'Categories', 'contributor-photo-gallery' ); ?></legend>
+						<?php if ( ! $cpglry_album_rows ) : ?>
+							<?php
+							// Nothing to list: keep the saved selection, order and covers as they are.
+							foreach ( array( 'album_hidden', 'album_custom_order', 'album_covers' ) as $cpglry_key ) {
+								foreach ( (array) $cpglry_options[ $cpglry_key ] as $cpglry_sub => $cpglry_sub_value ) {
+									printf( '<input type="hidden" name="%1$s" value="%2$s" />', esc_attr( 'cpglry_options[' . $cpglry_key . '][' . $cpglry_sub . ']' ), esc_attr( $cpglry_sub_value ) );
+								}
+							}
+							?>
+						<?php endif; ?>
+						<?php if ( is_wp_error( $cpglry_albums ) ) : ?>
+							<p class="cpgs-help"><?php echo esc_html( $cpglry_albums->get_error_message() ); ?></p>
+						<?php elseif ( ! $cpglry_album_rows ) : ?>
+							<p class="cpgs-help"><?php esc_html_e( 'No categorized photos found for this contributor yet.', 'contributor-photo-gallery' ); ?></p>
+						<?php else : ?>
+							<p class="cpgs-help"><?php esc_html_e( 'Untick a category to hide its album. New categories show automatically.', 'contributor-photo-gallery' ); ?></p>
+							<ul class="cpgs-albums" id="cpgs-albums">
+								<?php foreach ( $cpglry_album_rows as $cpglry_album ) : ?>
+									<?php
+									$cpglry_slug      = $cpglry_album['slug'];
+									$cpglry_count     = count( $cpglry_album['photos'] );
+									$cpglry_cover_id  = absint( $cpglry_options['album_covers'][ $cpglry_slug ] ?? 0 );
+									$cpglry_cover_id  = in_array( $cpglry_cover_id, $cpglry_album['photos'], true ) ? $cpglry_cover_id : 0;
+									$cpglry_row_id    = 'cpgs-album-' . $cpglry_slug;
+									$cpglry_newest    = __( 'Newest photo', 'contributor-photo-gallery' );
+									$cpglry_cover_txt = $cpglry_cover_id ? $cpglry_albums['photos'][ $cpglry_cover_id ]['title'] : $cpglry_newest;
+									?>
+									<li class="cpgs-album" data-slug="<?php echo esc_attr( $cpglry_slug ); ?>">
+										<input type="hidden" name="cpglry_options[album_listed][]" value="<?php echo esc_attr( $cpglry_slug ); ?>" />
+										<span class="cpgs-album-handle dashicons dashicons-menu" aria-hidden="true"></span>
+										<label class="cpgs-album-name" for="<?php echo esc_attr( $cpglry_row_id ); ?>">
+											<input type="checkbox" id="<?php echo esc_attr( $cpglry_row_id ); ?>" name="cpglry_options[album_shown][]" value="<?php echo esc_attr( $cpglry_slug ); ?>" <?php checked( ! in_array( $cpglry_slug, $cpglry_options['album_hidden'], true ) ); ?> />
+											<span><?php echo esc_html( $cpglry_album['name'] ); ?></span>
+											<span class="cpgs-muted"><?php echo esc_html( number_format_i18n( $cpglry_count ) ); ?></span>
+										</label>
+										<span class="cpgs-album-move">
+											<button type="button" class="button-link cpgs-album-up" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: category name. */ __( 'Move %s up', 'contributor-photo-gallery' ), $cpglry_album['name'] ) ); ?>"><span class="dashicons dashicons-arrow-up-alt2" aria-hidden="true"></span></button>
+											<button type="button" class="button-link cpgs-album-down" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: category name. */ __( 'Move %s down', 'contributor-photo-gallery' ), $cpglry_album['name'] ) ); ?>"><span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></button>
+										</span>
+										<details class="cpgs-album-cover">
+											<summary>
+												<?php esc_html_e( 'Cover:', 'contributor-photo-gallery' ); ?>
+												<span class="cpgs-album-cover-name" data-newest="<?php echo esc_attr( $cpglry_newest ); ?>"><?php echo esc_html( $cpglry_cover_txt ); ?></span>
+											</summary>
+											<fieldset class="cpgs-covers">
+												<legend class="screen-reader-text">
+													<?php
+													/* translators: %s: category name. */
+													echo esc_html( sprintf( __( 'Cover photo for %s', 'contributor-photo-gallery' ), $cpglry_album['name'] ) );
+													?>
+												</legend>
+												<label class="cpgs-cover-newest">
+													<input type="radio" name="cpglry_options[album_covers][<?php echo esc_attr( $cpglry_slug ); ?>]" value="" <?php checked( $cpglry_cover_id, 0 ); ?> />
+													<span><?php echo esc_html( $cpglry_newest ); ?></span>
+												</label>
+												<?php foreach ( $cpglry_album['photos'] as $cpglry_photo_id ) : ?>
+													<?php $cpglry_photo = $cpglry_albums['photos'][ $cpglry_photo_id ]; ?>
+													<label class="cpgs-cover" title="<?php echo esc_attr( $cpglry_photo['title'] ); ?>">
+														<input type="radio" name="cpglry_options[album_covers][<?php echo esc_attr( $cpglry_slug ); ?>]" value="<?php echo esc_attr( $cpglry_photo_id ); ?>" data-title="<?php echo esc_attr( $cpglry_photo['title'] ); ?>" <?php checked( $cpglry_cover_id, $cpglry_photo_id ); ?> />
+														<img src="<?php echo esc_url( $cpglry_photo['thumb'] ); ?>" alt="<?php echo esc_attr( $cpglry_photo['title'] ); ?>" width="64" height="64" loading="lazy" />
+													</label>
+												<?php endforeach; ?>
+											</fieldset>
+										</details>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						<?php endif; ?>
+					</fieldset>
 				</section>
 
 				<section class="cpgs-tabpanel" role="tabpanel" id="cpgs-panel-cards" aria-labelledby="cpgs-tab-cards" hidden>
@@ -274,6 +377,10 @@ $cpglry_toggle = static function ( $key, $label, $help, $value ) {
 							<?php endforeach; ?>
 						</select>
 						<p class="cpgs-help"><?php esc_html_e( 'New photos appear after this time, or right away when you clear the cache.', 'contributor-photo-gallery' ); ?></p>
+					</div>
+					<div class="cpgs-field">
+						<button type="button" class="button cpgs-refresh-albums"><span class="dashicons dashicons-update" aria-hidden="true"></span><?php esc_html_e( 'Refresh photos now', 'contributor-photo-gallery' ); ?></button>
+						<p class="cpgs-help"><?php esc_html_e( 'Albums keep showing the saved photos while they update in the background. This fetches them from WordPress.org right away.', 'contributor-photo-gallery' ); ?></p>
 					</div>
 					<?php $cpglry_toggle( 'open_in_new_tab', __( 'Open photos in a new tab', 'contributor-photo-gallery' ), __( 'Photo links go to WordPress.org; this keeps visitors on your site.', 'contributor-photo-gallery' ), $cpglry_options['open_in_new_tab'] ); ?>
 					<?php $cpglry_toggle( 'enable_lazy_loading', __( 'Lazy-load images', 'contributor-photo-gallery' ), __( 'Loads images as visitors scroll, for faster pages.', 'contributor-photo-gallery' ), $cpglry_options['enable_lazy_loading'] ); ?>

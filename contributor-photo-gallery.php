@@ -32,6 +32,7 @@ require_once CPGLRY_PLUGIN_PATH . 'includes/class-cpglry-frontend.php';
 require_once CPGLRY_PLUGIN_PATH . 'includes/class-cpglry-admin.php';
 require_once CPGLRY_PLUGIN_PATH . 'includes/class-cpglry-cache.php';
 require_once CPGLRY_PLUGIN_PATH . 'includes/class-cpglry-api.php';
+require_once CPGLRY_PLUGIN_PATH . 'includes/class-cpglry-albums.php';
 require_once CPGLRY_PLUGIN_PATH . 'includes/class-cpglry-block.php';
 
 /*
@@ -40,6 +41,15 @@ require_once CPGLRY_PLUGIN_PATH . 'includes/class-cpglry-block.php';
 new CPGLRY_Frontend();
 new CPGLRY_Admin();
 new CPGLRY_Block();
+new CPGLRY_Albums();
+
+// Stop background album refreshes when the plugin is deactivated.
+register_deactivation_hook(
+	__FILE__,
+	function () {
+		wp_unschedule_hook( CPGLRY_Albums::REFRESH_HOOK );
+	}
+);
 
 /*
  * Preserve legacy options on upgrade (safe migration)
