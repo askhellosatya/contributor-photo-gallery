@@ -3,7 +3,7 @@
  * Contributor Photo Gallery: settings page behaviour.
  *
  * Studio: tabs, live preview, preview widths, color fields, copy buttons,
- * cache clearing and the unsaved-changes save bar.
+ * cache clearing, album settings and the unsaved-changes save bar.
  * Guided setup: contributor lookup and step navigation.
  *
  * @param {Object} $  jQuery.
@@ -311,7 +311,7 @@
 		return refresh;
 	}
 
-	function initSaveBar( $form, refreshPreview ) {
+	function initSaveBar( $form, refreshPreview, onDiscard ) {
 		const $bar = $form.find( '.cpgs-savebar' );
 		const $label = $( '#cpgs-dirty' );
 		const $discard = $( '#cpgs-discard' );
@@ -334,6 +334,7 @@
 
 		$discard.on( 'click', function () {
 			$form[ 0 ].reset();
+			onDiscard();
 			$form.find( '.cpg-color-group' ).each( function () {
 				$( this )
 					.find( '.cpg-color-text' )
@@ -380,6 +381,124 @@
 						refreshPreview();
 					} else {
 						notice( 'error', failed );
+					}
+				} )
+				.fail( function () {
+					notice( 'error', failed );
+				} )
+				.always( function () {
+					$btn.prop( 'disabled', false );
+				} );
+		} );
+	}
+
+	/* Albums */
+
+	function initDisplayMode( $form ) {
+		const $radios = $form.find(
+			'input[name="cpglry_options[display_mode]"]'
+		);
+
+		function update() {
+			const mode = $radios.filter( ':checked' ).val() || 'grid';
+			$form.find( '[data-cpgs-mode]' ).each( function () {
+				$( this ).prop(
+					'hidden',
+					$( this ).data( 'cpgsMode' ) !== mode
+				);
+			} );
+		}
+
+		$radios.on( 'change', update );
+		return update;
+	}
+
+	function initAlbumList( $form ) {
+		const $list = $( '#cpgs-albums' );
+		if ( ! $list.length ) {
+			return function () {};
+		}
+		const initialOrder = $list
+			.children()
+			.map( function () {
+				return $( this ).data( 'slug' );
+			} )
+			.get();
+
+		// Reordering by hand switches the album order to Custom.
+		function changed() {
+			$form
+				.find(
+					'input[name="cpglry_options[album_order]"][value="custom"]'
+				)
+				.prop( 'checked', true );
+			$list.find( 'input[type="hidden"]' ).first().trigger( 'change' );
+		}
+
+		if ( $.fn.sortable ) {
+			$list.sortable( {
+				handle: '.cpgs-album-handle',
+				axis: 'y',
+				items: '> .cpgs-album',
+				update: changed,
+			} );
+		}
+
+		$list.on( 'click', '.cpgs-album-up, .cpgs-album-down', function () {
+			const $btn = $( this );
+			const $row = $btn.closest( '.cpgs-album' );
+			const up = $btn.hasClass( 'cpgs-album-up' );
+			const $target = up ? $row.prev() : $row.next();
+			if ( ! $target.length ) {
+				return;
+			}
+			if ( up ) {
+				$row.insertBefore( $target );
+			} else {
+				$row.insertAfter( $target );
+			}
+			$btn.trigger( 'focus' );
+			changed();
+		} );
+
+		$list.on( 'change', '.cpgs-covers input[type="radio"]', function () {
+			const $name = $( this )
+				.closest( '.cpgs-album-cover' )
+				.find( '.cpgs-album-cover-name' );
+			$name.text( $( this ).data( 'title' ) || $name.data( 'newest' ) );
+		} );
+
+		// Put the rows and cover labels back as they were (Discard changes).
+		return function reset() {
+			initialOrder.forEach( function ( slug ) {
+				$list.append( $list.children( '[data-slug="' + slug + '"]' ) );
+			} );
+			$list.find( '.cpgs-covers input:checked' ).trigger( 'change' );
+		};
+	}
+
+	function initRefreshAlbums( refreshPreview ) {
+		$( '.cpgs-refresh-albums' ).on( 'click', function () {
+			const $btn = $( this ).prop( 'disabled', true );
+			const failed = __(
+				"Photos couldn't be refreshed. Try again.",
+				'contributor-photo-gallery'
+			);
+			$.post( config.ajaxurl, {
+				action: 'cpglry_refresh_albums',
+				nonce: config.nonce,
+			} )
+				.done( function ( response ) {
+					const text =
+						response && response.data && response.data.message
+							? response.data.message
+							: failed;
+					notice(
+						response && response.success ? 'success' : 'error',
+						text
+					);
+					if ( response && response.success ) {
+						refreshPreview();
 					}
 				} )
 				.fail( function () {
@@ -641,8 +760,14 @@
 		const $form = $( '#cpgs-form' );
 		initColorFields( $form );
 		initTabs( $root );
+		const updateMode = initDisplayMode( $form );
+		const resetAlbums = initAlbumList( $form );
 		const refreshPreview = initPreview( $form );
-		initSaveBar( $form, refreshPreview );
+		initSaveBar( $form, refreshPreview, function () {
+			resetAlbums();
+			updateMode();
+		} );
 		initClearCache( refreshPreview );
+		initRefreshAlbums( refreshPreview );
 	} );
 } )( jQuery, window.wp );

@@ -37,9 +37,13 @@ function cpglry_uninstall_site() {
 	}
 
 	delete_transient( 'cpglry_gallery_pages' );
+	delete_transient( 'cpglry_photo_categories' );
 
-	// Cached photo lists, contributor profiles and username lookups, current and older prefixes.
-	$prefixes = array( 'cpglry_photos_', 'cpglry_profile_', 'cpglry_author_id_', 'cpg_photos_', 'wporg_photos_', 'wpcontrib_photos_' );
+	// Background album refreshes.
+	wp_unschedule_hook( 'cpglry_refresh_albums' );
+
+	// Cached photo lists, albums, contributor profiles and username lookups, current and older prefixes.
+	$prefixes = array( 'cpglry_photos_', 'cpglry_albums_', 'cpglry_profile_', 'cpglry_author_id_', 'cpg_photos_', 'wporg_photos_', 'wpcontrib_photos_' );
 	foreach ( $prefixes as $prefix ) {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		$names = $wpdb->get_col(

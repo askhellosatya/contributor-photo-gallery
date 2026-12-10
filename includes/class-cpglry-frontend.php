@@ -12,6 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class CPGLRY_Frontend {
+
+	/**
+	 * Bundled Foldbox release (assets/vendor/foldbox).
+	 */
+	const FOLDBOX_VERSION = '2.0.0';
+
 	public function __construct() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
 	}
@@ -26,6 +32,51 @@ class CPGLRY_Frontend {
 		if ( ! wp_styles()->get_data( 'cpg-frontend', 'after' ) ) {
 			wp_add_inline_style( 'cpg-frontend', self::get_critical_css() );
 		}
+	}
+
+	/**
+	 * Register the lightbox (Foldbox, bundled in assets/vendor/foldbox) and the
+	 * script that opens albums in it. Enqueued only where an album gallery renders.
+	 */
+	public static function register_album_assets() {
+		if ( wp_script_is( 'cpglry-albums', 'registered' ) ) {
+			return;
+		}
+		wp_register_style( 'cpglry-foldbox', CPGLRY_PLUGIN_URL . 'assets/vendor/foldbox/foldbox.min.css', array(), self::FOLDBOX_VERSION );
+		wp_register_script( 'cpglry-foldbox', CPGLRY_PLUGIN_URL . 'assets/vendor/foldbox/foldbox.min.js', array(), self::FOLDBOX_VERSION, true );
+		wp_register_script( 'cpglry-albums', CPGLRY_PLUGIN_URL . 'assets/js/albums.js', array( 'cpglry-foldbox' ), CPGLRY_VERSION, true );
+		wp_localize_script(
+			'cpglry-albums',
+			'cpglryAlbums',
+			array(
+				'labels' => array(
+					'dialog'         => __( 'Photo album', 'contributor-photo-gallery' ),
+					'close'          => __( 'Close', 'contributor-photo-gallery' ),
+					'prev'           => __( 'Previous photo', 'contributor-photo-gallery' ),
+					'next'           => __( 'Next photo', 'contributor-photo-gallery' ),
+					'zoomIn'         => __( 'Zoom in', 'contributor-photo-gallery' ),
+					'zoomOut'        => __( 'Zoom out', 'contributor-photo-gallery' ),
+					'fullscreen'     => __( 'Full screen', 'contributor-photo-gallery' ),
+					'exitFullscreen' => __( 'Exit full screen', 'contributor-photo-gallery' ),
+					'play'           => __( 'Play slideshow', 'contributor-photo-gallery' ),
+					'pause'          => __( 'Pause slideshow', 'contributor-photo-gallery' ),
+					'download'       => __( 'Download', 'contributor-photo-gallery' ),
+					'playVideo'      => __( 'Play video', 'contributor-photo-gallery' ),
+					/* translators: %1: current photo number, %2: number of photos. Keep %1 and %2 as they are. */
+					'counter'        => __( '%1 of %2', 'contributor-photo-gallery' ),
+					'error'          => __( 'This photo could not be loaded.', 'contributor-photo-gallery' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Enqueue the lightbox for an album gallery.
+	 */
+	public static function enqueue_album_assets() {
+		self::register_album_assets();
+		wp_enqueue_style( 'cpglry-foldbox' );
+		wp_enqueue_script( 'cpglry-albums' );
 	}
 
 	/**
@@ -110,9 +161,12 @@ class CPGLRY_Frontend {
 		// Shortcode attrs override options.
 		$atts = shortcode_atts(
 			array(
-				'per_page' => $cpglry_options['default_per_page'],
-				'columns'  => $cpglry_options['default_columns'],
-				'user_id'  => $cpglry_options['default_user_id'],
+				'per_page'   => $cpglry_options['default_per_page'],
+				'columns'    => $cpglry_options['default_columns'],
+				'user_id'    => $cpglry_options['default_user_id'],
+				'layout'     => $cpglry_options['display_mode'],
+				'categories' => '',
+				'order'      => '',
 			),
 			$atts,
 			'cp_gallery'
@@ -124,6 +178,12 @@ class CPGLRY_Frontend {
 
 		if ( empty( $user_id ) ) {
 			return '<div class="cpg-shortcode-error">Please configure a User ID in the plugin settings.</div>';
+		}
+
+		if ( 'albums' === $atts['layout'] ) {
+			$only  = '' !== trim( (string) $atts['categories'] ) ? array_filter( array_map( 'sanitize_title', explode( ',', (string) $atts['categories'] ) ) ) : null;
+			$order = in_array( $atts['order'], array( 'count', 'name', 'custom' ), true ) ? $atts['order'] : '';
+			return self::render_albums( $user_id, $columns, $cpglry_options, $only, $order );
 		}
 
 		$cpglry_photos = CPGLRY_API::get_photos( $user_id, $per_page, $cpglry_options['cache_time'] );
@@ -140,6 +200,39 @@ class CPGLRY_Frontend {
 
 		ob_start();
 		include CPGLRY_PLUGIN_PATH . 'templates/grid.php';
+		return ob_get_clean();
+	}
+
+	/**
+	 * Render the albums layout: one card per category, opening in a lightbox.
+	 * The photos-per-gallery limit doesn't apply here.
+	 *
+	 * @param int|string $user_id        WordPress.org user ID.
+	 * @param int        $columns        Columns, 1 to 6.
+	 * @param array      $cpglry_options Plugin options with this gallery's overrides.
+	 * @param array|null $only        Category slugs to show, or null for the saved selection.
+	 * @param string     $order          'count', 'name' or 'custom'; empty for the saved order.
+	 * @return string
+	 */
+	public static function render_albums( $user_id, $columns, $cpglry_options, $only = null, $order = '' ) {
+		$data = CPGLRY_Albums::get( $user_id, $cpglry_options['cache_time'] );
+		if ( is_wp_error( $data ) ) {
+			return '<div class="cpg-shortcode-error">' . esc_html( $data->get_error_message() ) . '</div>';
+		}
+
+		$cpglry_albums = CPGLRY_Albums::prepare( $data, $cpglry_options, $only, $order );
+		if ( ! $cpglry_albums ) {
+			return '<div class="cpg-shortcode-error">' . esc_html__( 'No albums to show for this contributor.', 'contributor-photo-gallery' ) . '</div>';
+		}
+		$cpglry_album_photos = $data['photos'];
+		$atts                = array( 'columns' => $columns );
+
+		self::register_style();
+		wp_enqueue_style( 'cpg-frontend' );
+		self::enqueue_album_assets();
+
+		ob_start();
+		include CPGLRY_PLUGIN_PATH . 'templates/albums.php';
 		return ob_get_clean();
 	}
 }

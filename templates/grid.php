@@ -28,77 +28,7 @@ $cpglry_card_style    = $cpglry_options['card_style'] ?? 'default';
 $cpglry_show_captions = isset( $cpglry_options['show_captions'] ) ? ! empty( $cpglry_options['show_captions'] ) : true;
 $cpglry_caption_color = isset( $cpglry_options['caption_text_color'] ) ? $cpglry_options['caption_text_color'] : '#0f1724';
 
-// Build CSS custom properties safely
-$cpglry_css_vars = array();
-
-// Normalize hex color for comparison, simple lower-case trim helper
-$cpglry_normalize_hex = function ( $c ) {
-	$c = trim( (string) $c );
-	$c = strtolower( $c );
-	// expand short hex like #fff to #ffffff if needed, or return as-is
-	if ( preg_match( '/^#([0-9a-f]{3})$/', $c, $m ) ) {
-		return '#' . $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2];
-	}
-	return $c;
-};
-
-if ( ! empty( $cpglry_options['card_bg_color'] ) ) {
-	$cpglry_bg = $cpglry_normalize_hex( $cpglry_options['card_bg_color'] );
-	// treat '#ffffff' and '#fff' as default white, skip if white
-	if ( $cpglry_bg !== '#ffffff' ) {
-		$cpglry_css_vars[] = '--cpg-card-bg: ' . esc_attr( $cpglry_bg );
-	}
-}
-
-if ( ! empty( $cpglry_options['card_border_style'] ) && $cpglry_options['card_border_style'] !== 'none' ) {
-	$cpglry_border_width = intval( $cpglry_options['card_border_width'] ?? 1 );
-	$cpglry_border_color = isset( $cpglry_options['card_border_color'] ) ? $cpglry_normalize_hex( $cpglry_options['card_border_color'] ) : '#e5e5e5';
-	$cpglry_border_style = esc_attr( $cpglry_options['card_border_style'] );
-	// Ensure a sane border width
-	$cpglry_border_width = max( 0, min( 20, $cpglry_border_width ) );
-	$cpglry_css_vars[]   = '--cpg-card-border: ' . esc_attr( $cpglry_border_width ) . 'px ' . $cpglry_border_style . ' ' . esc_attr( $cpglry_border_color );
-}
-
-// shadow presets
-$cpglry_shadow_styles = array(
-	'none'   => array(
-		'base'  => 'none',
-		'hover' => 'none',
-	),
-	'subtle' => array(
-		'base'  => '0 1px 4px rgba(0,0,0,0.12)',
-		'hover' => '0 4px 12px rgba(0,0,0,0.16)',
-	),
-	'medium' => array(
-		'base'  => '0 4px 14px rgba(0,0,0,0.16)',
-		'hover' => '0 8px 22px rgba(0,0,0,0.22)',
-	),
-	'strong' => array(
-		'base'  => '0 10px 28px rgba(0,0,0,0.22)',
-		'hover' => '0 14px 36px rgba(0,0,0,0.28)',
-	),
-);
-
-if ( ! empty( $cpglry_options['card_shadow_style'] ) && isset( $cpglry_shadow_styles[ $cpglry_options['card_shadow_style'] ] ) ) {
-	$cpglry_css_vars[] = '--cpg-card-shadow: ' . $cpglry_shadow_styles[ $cpglry_options['card_shadow_style'] ]['base'];
-	$cpglry_css_vars[] = '--cpg-card-shadow-hover: ' . $cpglry_shadow_styles[ $cpglry_options['card_shadow_style'] ]['hover'];
-}
-
-if ( ! empty( $cpglry_caption_color ) ) {
-	$cpglry_css_vars[] = '--cpg-caption-color: ' . esc_attr( $cpglry_caption_color );
-}
-
-// caption alignment (center is the stylesheet default, so only other values need a variable)
-$cpglry_caption_align = isset( $cpglry_options['caption_alignment'] ) ? $cpglry_options['caption_alignment'] : 'center';
-if ( in_array( $cpglry_caption_align, array( 'left', 'right' ), true ) ) {
-	$cpglry_css_vars[] = '--cpg-caption-align: ' . $cpglry_caption_align;
-}
-
-// Build style value (not attribute)
-$cpglry_style_value = '';
-if ( ! empty( $cpglry_css_vars ) ) {
-	$cpglry_style_value = implode( '; ', $cpglry_css_vars );
-}
+$cpglry_style_value = cpglry_gallery_style( $cpglry_options );
 
 $cpglry_caption_class = ! $cpglry_show_captions ? ' cpg-no-captions' : '';
 

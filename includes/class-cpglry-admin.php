@@ -36,6 +36,7 @@ class CPGLRY_Admin {
 		add_action( 'wp_ajax_cpglry_dismiss_setup_notice', array( $this, 'ajax_dismiss_setup_notice' ) );
 		add_action( 'wp_ajax_cpglry_refresh_preview', array( $this, 'ajax_refresh_preview' ) );
 		add_action( 'wp_ajax_cpglry_lookup_contributor', array( $this, 'ajax_lookup_contributor' ) );
+		add_action( 'wp_ajax_cpglry_refresh_albums', array( $this, 'ajax_refresh_albums' ) );
 	}
 
 	/**
@@ -110,7 +111,9 @@ class CPGLRY_Admin {
 		CPGLRY_Frontend::register_style();
 		wp_enqueue_style( 'cpg-frontend' );
 		wp_enqueue_style( 'cpg-admin', CPGLRY_PLUGIN_URL . 'assets/css/admin.css', array( 'cpg-frontend' ), CPGLRY_VERSION );
-		wp_enqueue_script( 'cpg-admin', CPGLRY_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'wp-i18n' ), CPGLRY_VERSION, true );
+		wp_enqueue_script( 'cpg-admin', CPGLRY_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'jquery-ui-sortable', 'wp-i18n' ), CPGLRY_VERSION, true );
+		// Album cards in the preview open in the lightbox, as on the site.
+		CPGLRY_Frontend::enqueue_album_assets();
 
 		wp_localize_script(
 			'cpg-admin',
@@ -195,11 +198,54 @@ class CPGLRY_Admin {
 		$validated['caption_text_color'] = $color ? $color : '#0f1724';
 		$validated['caption_alignment']  = in_array( $input['caption_alignment'] ?? '', array( 'left', 'center', 'right' ), true ) ? $input['caption_alignment'] : 'center';
 
+		$validated = array_merge( $validated, self::sanitize_album_options( $input ) );
+
 		$validated['cache_time']          = array_key_exists( absint( $input['cache_time'] ?? 0 ), self::cache_choices() ) ? absint( $input['cache_time'] ) : 3600;
 		$validated['open_in_new_tab']     = ! empty( $input['open_in_new_tab'] ) ? 1 : 0;
 		$validated['enable_lazy_loading'] = ! empty( $input['enable_lazy_loading'] ) ? 1 : 0;
 
 		return $validated;
+	}
+
+	/**
+	 * Sanitize the album settings.
+	 *
+	 * The settings screen sends the category rows it shows (album_listed, in
+	 * their on-screen order) and the ones that are ticked (album_shown). The
+	 * guided setup sends the saved values back as they are.
+	 *
+	 * @param array $input Raw values.
+	 * @return array
+	 */
+	public static function sanitize_album_options( $input ) {
+		$slugs = static function ( $value ) {
+			return array_values( array_unique( array_filter( array_map( 'sanitize_title', array_map( 'strval', (array) $value ) ) ) ) );
+		};
+
+		$album = array(
+			'display_mode' => in_array( $input['display_mode'] ?? '', array( 'grid', 'albums' ), true ) ? $input['display_mode'] : 'grid',
+			'album_order'  => in_array( $input['album_order'] ?? '', array( 'count', 'name', 'custom' ), true ) ? $input['album_order'] : 'count',
+		);
+
+		if ( isset( $input['album_listed'] ) ) {
+			$listed                      = $slugs( $input['album_listed'] );
+			$album['album_hidden']       = array_values( array_diff( $listed, $slugs( $input['album_shown'] ?? array() ) ) );
+			$album['album_custom_order'] = $listed;
+		} else {
+			$album['album_hidden']       = $slugs( $input['album_hidden'] ?? array() );
+			$album['album_custom_order'] = $slugs( $input['album_custom_order'] ?? array() );
+		}
+
+		$album['album_covers'] = array();
+		foreach ( (array) ( $input['album_covers'] ?? array() ) as $slug => $photo_id ) {
+			$slug     = sanitize_title( (string) $slug );
+			$photo_id = absint( $photo_id );
+			if ( $slug && $photo_id ) {
+				$album['album_covers'][ $slug ] = $photo_id;
+			}
+		}
+
+		return $album;
 	}
 
 	/**
@@ -287,6 +333,7 @@ class CPGLRY_Admin {
 		}
 
 		$cpglry_profile = empty( $cpglry_options['default_user_id'] ) ? null : CPGLRY_API::get_contributor_profile( $cpglry_options['default_user_id'] );
+		$cpglry_albums  = empty( $cpglry_options['default_user_id'] ) ? null : CPGLRY_Albums::get( $cpglry_options['default_user_id'], $cpglry_options['cache_time'] );
 		$cpglry_pages   = self::get_gallery_page_count();
 		include CPGLRY_PLUGIN_PATH . 'templates/admin/settings-page.php';
 	}
@@ -321,6 +368,11 @@ class CPGLRY_Admin {
 
 		if ( empty( $options['default_user_id'] ) ) {
 			wp_send_json_error( array( 'message' => __( 'Add a WordPress.org username or user ID to see the preview.', 'contributor-photo-gallery' ) ) );
+		}
+
+		if ( 'albums' === $options['display_mode'] ) {
+			$html = CPGLRY_Frontend::render_albums( $options['default_user_id'], $options['default_columns'], $options );
+			wp_send_json_success( array( 'html' => $html ) );
 		}
 
 		// Enough photos to fill two rows, at most 12, so the preview stays quick.
@@ -386,6 +438,52 @@ class CPGLRY_Admin {
 				'avatar' => $profile['avatar'],
 				'photos' => $profile['photos'],
 				'thumbs' => $thumbs,
+			)
+		);
+	}
+
+	/**
+	 * AJAX: fetch the contributor's photos from WordPress.org now ("Refresh
+	 * photos now"). On failure the cached albums stay as they were.
+	 */
+	public function ajax_refresh_albums() {
+		check_ajax_referer( 'wpcpglry_admin_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do that.', 'contributor-photo-gallery' ) ), 403 );
+		}
+
+		$options = cpglry_get_plugin_options();
+		if ( empty( $options['default_user_id'] ) ) {
+			wp_send_json_error( array( 'message' => __( 'No contributor is set.', 'contributor-photo-gallery' ) ) );
+		}
+
+		// Fetch first, so a failure leaves every cache in place.
+		$data = CPGLRY_Albums::refresh( $options['default_user_id'] );
+		if ( is_wp_error( $data ) ) {
+			wp_send_json_error(
+				array(
+					/* translators: %s: error message. */
+					'message' => sprintf( __( 'Photos could not be refreshed, so the saved ones are still shown. %s', 'contributor-photo-gallery' ), $data->get_error_message() ),
+				)
+			);
+		}
+
+		// The grid's cached photo lists and profile count follow the new data.
+		CPGLRY_Cache::clear( false );
+
+		$photos = count( $data['photos'] );
+		$albums = count( $data['albums'] );
+		wp_send_json_success(
+			array(
+				'message' => sprintf(
+					/* translators: 1: number of photos, such as "290 photos", 2: number of albums, such as "10 albums". */
+					__( 'Photos refreshed: %1$s in %2$s.', 'contributor-photo-gallery' ),
+					/* translators: %s: number of photos. */
+					sprintf( _n( '%s photo', '%s photos', $photos, 'contributor-photo-gallery' ), number_format_i18n( $photos ) ),
+					/* translators: %s: number of albums. */
+					sprintf( _n( '%s album', '%s albums', $albums, 'contributor-photo-gallery' ), number_format_i18n( $albums ) )
+				),
 			)
 		);
 	}

@@ -17,6 +17,7 @@ class CPGLRY_Block {
 
 	public function __construct() {
 		add_action( 'init', array( $this, 'register' ) );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'editor_album_data' ) );
 	}
 
 	/**
@@ -62,6 +63,8 @@ class CPGLRY_Block {
 					'openInNewTab'     => (bool) $options['open_in_new_tab'],
 					'lazyLoading'      => (bool) $options['enable_lazy_loading'],
 				),
+				'displayMode' => $options['display_mode'],
+				'albumOrder'  => $options['album_order'],
 				'settingsUrl' => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=contributor-photo-gallery' ) : '',
 			)
 		);
@@ -113,6 +116,24 @@ class CPGLRY_Block {
 			$atts['columns'] = absint( $attributes['columns'] );
 		}
 
+		if ( ! empty( $attributes['displayMode'] ) ) {
+			$atts['layout'] = 'albums' === $attributes['displayMode'] ? 'albums' : 'grid';
+		}
+		if ( isset( $attributes['albumCategories'] ) && is_array( $attributes['albumCategories'] ) ) {
+			$categories = array_filter( array_map( 'sanitize_title', array_map( 'strval', $attributes['albumCategories'] ) ) );
+			if ( ! $categories ) {
+				return sprintf(
+					'<div %1$s><div class="cpg-shortcode-error">%2$s</div></div>',
+					$this->wrapper_attributes(),
+					esc_html__( 'No categories are selected for this album gallery.', 'contributor-photo-gallery' )
+				);
+			}
+			$atts['categories'] = implode( ',', $categories );
+		}
+		if ( ! empty( $attributes['albumOrder'] ) ) {
+			$atts['order'] = sanitize_key( $attributes['albumOrder'] );
+		}
+
 		// Styling set on this block; anything left empty uses the plugin settings.
 		$overrides = array();
 		foreach ( cpglry_style_override_keys() as $attribute => $option ) {
@@ -124,6 +145,43 @@ class CPGLRY_Block {
 		$html = CPGLRY_Frontend::render_shortcode( $atts, $overrides );
 
 		return sprintf( '<div %1$s>%2$s</div>', $this->wrapper_attributes(), $html );
+	}
+
+	/**
+	 * Categories for the block's album controls: every Photo Directory
+	 * category, with the default contributor's photo counts and the categories
+	 * hidden in the plugin settings. Only cached data is read for the counts.
+	 */
+	public function editor_album_data() {
+		if ( ! wp_script_is( 'cpglry-block-editor', 'registered' ) ) {
+			return;
+		}
+
+		$options    = cpglry_get_plugin_options();
+		$terms      = CPGLRY_Albums::get_categories();
+		$cached     = empty( $options['default_user_id'] ) ? null : CPGLRY_Albums::get_cached( $options['default_user_id'] );
+		$categories = array();
+
+		if ( is_array( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$categories[] = array(
+					'slug'  => $term['slug'],
+					'name'  => $term['name'],
+					'count' => $cached ? count( $cached['albums'][ $term['slug'] ]['photos'] ?? array() ) : null,
+				);
+			}
+		}
+
+		wp_add_inline_script(
+			'cpglry-block-editor',
+			'window.cpglryBlockAlbums = ' . wp_json_encode(
+				array(
+					'categories' => $categories,
+					'hidden'     => array_values( (array) $options['album_hidden'] ),
+				)
+			) . ';',
+			'before'
+		);
 	}
 
 	/**

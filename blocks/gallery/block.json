@@ -5,7 +5,7 @@
 	"title": "Contributor Photo Gallery",
 	"category": "media",
 	"icon": "format-gallery",
-	"description": "Show your WordPress.org/photos contributions in a responsive grid.",
+	"description": "Show your WordPress.org/photos contributions in a responsive grid, or as albums by category.",
 	"keywords": [
 		"photos",
 		"wordpress.org",
@@ -57,6 +57,20 @@
 		},
 		"lazyLoading": {
 			"type": "boolean"
+		},
+		"displayMode": {
+			"type": "string",
+			"enum": [ "grid", "albums" ]
+		},
+		"albumCategories": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		},
+		"albumOrder": {
+			"type": "string",
+			"enum": [ "count", "name", "custom" ]
 		}
 	},
 	"supports": {

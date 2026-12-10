@@ -496,3 +496,85 @@
 .cpg-gallery-grid .cpg-photo-card .cpg-photo-content p {
     text-align: var(--cpg-caption-align, center);
 }
+
+/* ====== ALBUMS ====== */
+
+/* Album cards reuse the photo card styles. The button inside is
+   reset so themes don't restyle it. */
+.cpg-gallery-grid .cpg-album-card .cpg-album-button {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: normal;
+	text-align: inherit;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.cpg-gallery-grid .cpg-album-card .cpg-album-button:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 4px;
+}
+
+.cpg-album-card .cpg-photo-image,
+.cpg-album-card .cpg-photo-content,
+.cpg-album-card .cpg-album-name,
+.cpg-album-card .cpg-album-count {
+	display: block;
+}
+
+.cpg-gallery-grid.cpg-albums .cpg-photo-card.cpg-style-circle .cpg-album-button {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.cpg-album-card .cpg-album-name {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--cpg-caption-color, #2c3338);
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
+.cpg-album-card .cpg-album-count {
+	margin-top: 2px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--cpg-caption-color, #2c3338);
+	opacity: 0.75;
+}
+
+.cpg-album-card.cpg-style-polaroid .cpg-album-name {
+	font-family: "Courier New", Courier, monospace;
+	letter-spacing: 0.4px;
+}
+
+.cpg-gallery-grid .cpg-album-card .cpg-photo-content {
+	text-align: var(--cpg-caption-align, center);
+}
+
+/* Lightbox caption: the photo title, then a link back to WordPress.org. */
+.foldbox .cpg-lightbox-link {
+	color: inherit;
+	text-decoration: underline;
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cpg-photo-card.cpg-album-card,
+	.cpg-photo-card.cpg-album-card:hover {
+		transition: none;
+		transform: none;
+	}
+}

@@ -26,6 +26,22 @@
 	const defaultPerPage = parseInt( defaults.perPage, 10 ) || 12;
 	const defaultColumns = parseInt( defaults.columns, 10 ) || 4;
 	const styleDefaults = defaults.styles || {};
+	const albumData = window.cpglryBlockAlbums || {};
+	const albumCategories = albumData.categories || [];
+	const albumHidden = albumData.hidden || [];
+
+	const MODES = {
+		grid: __( 'Grid', 'contributor-photo-gallery' ),
+		albums: __( 'Albums', 'contributor-photo-gallery' ),
+	};
+	const ALBUM_ORDERS = {
+		count: __( 'Most photos first', 'contributor-photo-gallery' ),
+		name: __( 'A to Z', 'contributor-photo-gallery' ),
+		custom: __(
+			'Custom (from plugin settings)',
+			'contributor-photo-gallery'
+		),
+	};
 
 	const CARD_STYLES = {
 		default: __( 'Modern', 'contributor-photo-gallery' ),
@@ -360,6 +376,106 @@
 		];
 	}
 
+	/**
+	 * Albums panel: which categories to show, and in what order.
+	 *
+	 * @param {Object}   attributes    Block attributes.
+	 * @param {Function} setAttributes Setter.
+	 * @return {Object} Panel element.
+	 */
+	function albumPanel( attributes, setAttributes ) {
+		// Photo counts are the default contributor's, so they only apply when
+		// this block shows that contributor.
+		const ownCounts =
+			! attributes.userId &&
+			albumCategories.some( function ( category ) {
+				return category.count !== null;
+			} );
+		const listed = albumCategories.filter( function ( category ) {
+			return ! ownCounts || category.count > 0;
+		} );
+		const selected =
+			attributes.albumCategories !== undefined
+				? attributes.albumCategories
+				: listed
+						.map( function ( category ) {
+							return category.slug;
+						} )
+						.filter( function ( slug ) {
+							return albumHidden.indexOf( slug ) === -1;
+						} );
+
+		const checkboxes = listed.map( function ( category ) {
+			return el( components.CheckboxControl, {
+				key: category.slug,
+				label: ownCounts
+					? sprintf(
+							/* translators: 1: category name, 2: number of photos. */
+							__( '%1$s (%2$s)', 'contributor-photo-gallery' ),
+							category.name,
+							category.count
+						)
+					: category.name,
+				checked: selected.indexOf( category.slug ) !== -1,
+				onChange( checked ) {
+					const next = selected.filter( function ( slug ) {
+						return slug !== category.slug;
+					} );
+					if ( checked ) {
+						next.push( category.slug );
+					}
+					setAttributes( { albumCategories: next } );
+				},
+			} );
+		} );
+
+		return el(
+			components.PanelBody,
+			{
+				key: 'albums',
+				title: __( 'Albums', 'contributor-photo-gallery' ),
+				initialOpen: true,
+			},
+			el(
+				components.BaseControl,
+				{
+					label: __( 'Categories', 'contributor-photo-gallery' ),
+					help:
+						attributes.albumCategories === undefined
+							? __(
+									'Using the categories from plugin settings.',
+									'contributor-photo-gallery'
+								)
+							: null,
+				},
+				checkboxes.length
+					? checkboxes
+					: el(
+							'p',
+							null,
+							__(
+								'Photo categories could not be loaded.',
+								'contributor-photo-gallery'
+							)
+						)
+			),
+			choiceControl( {
+				label: __( 'Album order', 'contributor-photo-gallery' ),
+				choices: ALBUM_ORDERS,
+				value: attributes.albumOrder,
+				fallback: defaults.albumOrder || 'count',
+				onChange( value ) {
+					setAttributes( { albumOrder: value } );
+				},
+			} ),
+			resetButton(
+				[ 'albumCategories', 'albumOrder' ],
+				attributes,
+				setAttributes
+			)
+		);
+	}
+
 	function Placeholder( props ) {
 		return el(
 			components.Placeholder,
@@ -409,6 +525,8 @@
 		const effectiveUserId = attributes.userId || defaultUserId;
 		const perPage = attributes.perPage || defaultPerPage;
 		const columns = attributes.columns || defaultColumns;
+		const albums =
+			( attributes.displayMode || defaults.displayMode ) === 'albums';
 
 		const inspector = el(
 			blockEditor.InspectorControls,
@@ -445,18 +563,28 @@
 						setAttributes( { userId: value.trim() } );
 					},
 				} ),
-				el( components.RangeControl, {
-					label: __(
-						'Number of photos',
-						'contributor-photo-gallery'
-					),
-					value: perPage,
-					min: 1,
-					max: 50,
+				choiceControl( {
+					label: __( 'Display mode', 'contributor-photo-gallery' ),
+					choices: MODES,
+					value: attributes.displayMode,
+					fallback: defaults.displayMode || 'grid',
 					onChange( value ) {
-						setAttributes( { perPage: value } );
+						setAttributes( { displayMode: value } );
 					},
 				} ),
+				! albums &&
+					el( components.RangeControl, {
+						label: __(
+							'Number of photos',
+							'contributor-photo-gallery'
+						),
+						value: perPage,
+						min: 1,
+						max: 50,
+						onChange( value ) {
+							setAttributes( { perPage: value } );
+						},
+					} ),
 				el( components.RangeControl, {
 					label: __( 'Columns', 'contributor-photo-gallery' ),
 					value: columns,
@@ -480,6 +608,7 @@
 						)
 					)
 			),
+			albums && albumPanel( attributes, setAttributes ),
 			stylePanels( attributes, setAttributes )
 		);
 
@@ -531,6 +660,37 @@
 							shortcode( attrs ) {
 								const n = parseInt( attrs.named.columns, 10 );
 								return isNaN( n ) ? undefined : n;
+							},
+						},
+						displayMode: {
+							type: 'string',
+							shortcode( attrs ) {
+								const mode = attrs.named.layout;
+								return mode === 'albums' || mode === 'grid'
+									? mode
+									: undefined;
+							},
+						},
+						albumCategories: {
+							type: 'array',
+							shortcode( attrs ) {
+								const list = ( attrs.named.categories || '' )
+									.split( ',' )
+									.map( function ( slug ) {
+										return slug.trim();
+									} )
+									.filter( Boolean );
+								return list.length ? list : undefined;
+							},
+						},
+						albumOrder: {
+							type: 'string',
+							shortcode( attrs ) {
+								return [ 'count', 'name', 'custom' ].indexOf(
+									attrs.named.order
+								) === -1
+									? undefined
+									: attrs.named.order;
 							},
 						},
 					},

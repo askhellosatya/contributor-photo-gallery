@@ -828,3 +828,139 @@
 		transition: none;
 	}
 }
+
+/* Album categories: tick to show, drag or use the arrows to reorder,
+   and pick a cover. */
+.cpgs-albums {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.cpgs-album {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	margin: 0;
+	padding: 8px 10px;
+	border-top: 1px solid #f0f0f1;
+	background: #fff;
+}
+
+.cpgs-album:first-child {
+	border-top: 0;
+}
+
+.cpgs-album.ui-sortable-helper {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cpgs-album.ui-sortable-placeholder {
+	visibility: visible !important;
+	background: #f6f7f7;
+}
+
+.cpgs-album-handle {
+	color: #8c8f94;
+	cursor: move;
+}
+
+.cpgs-album-name {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.cpgs-album-move .button-link {
+	color: #50575e;
+	text-decoration: none;
+}
+
+.cpgs-album:first-child .cpgs-album-up,
+.cpgs-album:last-child .cpgs-album-down {
+	visibility: hidden;
+}
+
+.cpgs-album-cover {
+	flex: 1 0 100%;
+	margin-left: 28px;
+}
+
+.cpgs-album-cover summary {
+	overflow: hidden;
+	color: #50575e;
+	font-size: 12px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+
+.cpgs-covers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	max-height: 220px;
+	margin: 8px 0 4px;
+	padding: 0;
+	overflow-y: auto;
+	border: 0;
+}
+
+.cpgs-cover,
+.cpgs-cover-newest {
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+
+.cpgs-cover input,
+.cpgs-cover-newest input {
+	position: absolute;
+	opacity: 0;
+}
+
+.cpgs-cover img {
+	display: block;
+	width: 64px;
+	height: 64px;
+	border: 2px solid transparent;
+	border-radius: 4px;
+	object-fit: cover;
+}
+
+.cpgs-cover-newest span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 64px;
+	height: 64px;
+	padding: 4px;
+	border: 2px solid #dcdcde;
+	border-radius: 4px;
+	font-size: 11px;
+	line-height: 1.2;
+	text-align: center;
+}
+
+.cpgs-cover input:checked + img,
+.cpgs-cover-newest input:checked + span {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.cpgs-cover input:focus-visible + img,
+.cpgs-cover-newest input:focus-visible + span {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.cpgs-refresh-albums .dashicons {
+	margin: 3px 4px 0 -2px;
+}

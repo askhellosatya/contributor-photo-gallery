@@ -1,184 +1,940 @@
+# Copyright (C) 2026 HelloSatya (Satyam Vishwakarma)
+# This file is distributed under the GPL v3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Contributor Photo Gallery 2.0.3\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-08 00:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Language: \n"
+"Project-Id-Version: Contributor Photo Gallery 3.2.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/contributor-photo-gallery\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T16:25:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: contributor-photo-gallery\n"
 
-#: includes/class-admin.php:1
+#. Plugin Name of the plugin
+#: contributor-photo-gallery.php:3
+#: includes/class-cpglry-admin.php:47
+#: includes/class-cpglry-admin.php:48
+#: includes/class-cpglry-admin.php:153
+#: templates/admin/settings-page.php:113
+#: blocks/gallery/index.js:484
 msgid "Contributor Photo Gallery"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Contributor User ID"
+#. Plugin URI of the plugin
+#: contributor-photo-gallery.php:4
+msgid "https://wordpress.org/plugins/contributor-photo-gallery/"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Photos Per Gallery"
+#. Description of the plugin
+#: contributor-photo-gallery.php:5
+msgid "Showcase your contributions to WordPress.org/photos with elegant and responsive photo galleries."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Grid Layout"
+#. Author of the plugin
+#: contributor-photo-gallery.php:9
+msgid "HelloSatya (Satyam Vishwakarma)"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Cache Duration"
+#. Author URI of the plugin
+#: contributor-photo-gallery.php:10
+msgid "https://hellosatya.com/"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Link Behavior"
+#: includes/class-cpglry-admin.php:58
+#: includes/class-cpglry-admin.php:59
+#: includes/class-cpglry-admin.php:73
+msgid "Settings"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Photo Descriptions"
+#: includes/class-cpglry-admin.php:154
+msgid "Connect your WordPress.org account to start showing your photos."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Performance"
+#: includes/class-cpglry-admin.php:155
+#: templates/admin/settings-page.php:169
+msgid "Start setup"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Settings saved successfully!"
+#: includes/class-cpglry-admin.php:265
+msgid "That WordPress.org username could not be found. Check the spelling, or use your numeric user ID."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Configure your contribution display settings."
+#: includes/class-cpglry-admin.php:267
+msgid "Settings saved."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Fine-tune performance and display preferences."
+#: includes/class-cpglry-admin.php:280
+msgid "5 minutes"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Your unique contributor numeric ID (not your username)."
+#: includes/class-cpglry-admin.php:281
+msgid "15 minutes"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "View guide →"
+#: includes/class-cpglry-admin.php:282
+msgid "30 minutes"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Recommended: 12 for portfolios, 20-24 for showcases"
+#: includes/class-cpglry-admin.php:283
+msgid "1 hour (recommended)"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Single column"
+#: includes/class-cpglry-admin.php:284
+msgid "2 hours"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Compact layout"
+#: includes/class-cpglry-admin.php:285
+msgid "6 hours"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Portfolio style"
+#: includes/class-cpglry-admin.php:286
+msgid "24 hours"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Balanced grid"
+#: includes/class-cpglry-admin.php:348
+#: includes/class-cpglry-admin.php:362
+#: includes/class-cpglry-admin.php:405
+#: includes/class-cpglry-admin.php:453
+msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Dense gallery"
+#: includes/class-cpglry-admin.php:370
+msgid "Add a WordPress.org username or user ID to see the preview."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Full width"
+#: includes/class-cpglry-admin.php:386
+msgid "No photos found for this contributor yet."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Grid automatically adapts for mobile devices."
+#: includes/class-cpglry-admin.php:410
+#: assets/js/admin.js:581
+msgid "Enter a WordPress.org username or user ID."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Longer cache improves performance but delays updates."
+#: includes/class-cpglry-admin.php:417
+msgid "No WordPress.org photo contributor found with that name. Check the spelling, or use your numeric user ID."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Open photo links in new tab"
+#: includes/class-cpglry-admin.php:458
+#: includes/class-cpglry-albums.php:73
+#: includes/class-cpglry-api.php:107
+msgid "No contributor is set."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Keeps visitors on your site while exploring photos."
+#. translators: %s: error message.
+#: includes/class-cpglry-admin.php:467
+#, php-format
+msgid "Photos could not be refreshed, so the saved ones are still shown. %s"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Show photo descriptions"
+#. translators: 1: number of photos, such as "290 photos", 2: number of albums, such as "10 albums".
+#: includes/class-cpglry-admin.php:481
+#, php-format
+msgid "Photos refreshed: %1$s in %2$s."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Display captions for better context."
+#. translators: %s: number of photos.
+#: includes/class-cpglry-admin.php:483
+#: templates/albums.php:71
+#, php-format
+msgid "%s photo"
+msgid_plural "%s photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of albums.
+#: includes/class-cpglry-admin.php:485
+#, php-format
+msgid "%s album"
+msgid_plural "%s albums"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-cpglry-albums.php:188
+msgid "Photo categories could not be loaded from WordPress.org."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Enable lazy loading"
+#: includes/class-cpglry-albums.php:316
+#: includes/class-cpglry-albums.php:364
+msgid "Photos could not be loaded from WordPress.org."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Improves page speed by loading images on demand."
+#: includes/class-cpglry-api.php:39
+msgid "Invalid response from API"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "How to Find Your Contributor User ID"
+#: includes/class-cpglry-api.php:124
+#: includes/class-cpglry-api.php:129
+msgid "That WordPress.org contributor could not be found."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Important:"
+#: includes/class-cpglry-block.php:104
+msgid "Could not find that WordPress.org username. Check the spelling or use the numeric user ID."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Your User ID is a unique number (like"
+#: includes/class-cpglry-block.php:128
+msgid "No categories are selected for this album gallery."
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "), not your username."
+#: includes/class-cpglry-frontend.php:53
+msgid "Photo album"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Visit your author page:"
+#: includes/class-cpglry-frontend.php:54
+msgid "Close"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "View page source:"
+#: includes/class-cpglry-frontend.php:55
+msgid "Previous photo"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Right-click → \"View page source\" or press"
+#: includes/class-cpglry-frontend.php:56
+msgid "Next photo"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Search for User ID:"
+#: includes/class-cpglry-frontend.php:57
+msgid "Zoom in"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Press"
+#: includes/class-cpglry-frontend.php:58
+msgid "Zoom out"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid ", search for"
+#: includes/class-cpglry-frontend.php:59
+msgid "Full screen"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Find:"
+#: includes/class-cpglry-frontend.php:60
+msgid "Exit full screen"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "The number at the end is your User ID"
+#: includes/class-cpglry-frontend.php:61
+msgid "Play slideshow"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Example:"
+#: includes/class-cpglry-frontend.php:62
+msgid "Pause slideshow"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "Username:"
+#: includes/class-cpglry-frontend.php:63
+msgid "Download"
 msgstr ""
 
-#: includes/class-admin.php:1
-msgid "User ID:"
+#: includes/class-cpglry-frontend.php:64
+msgid "Play video"
 msgstr ""
 
-# Add more strings as you build UI.
+#. translators: %1: current photo number, %2: number of photos. Keep %1 and %2 as they are.
+#: includes/class-cpglry-frontend.php:66
+msgid "%1 of %2"
+msgstr ""
+
+#: includes/class-cpglry-frontend.php:67
+msgid "This photo could not be loaded."
+msgstr ""
+
+#: includes/class-cpglry-frontend.php:225
+msgid "No albums to show for this contributor."
+msgstr ""
+
+#: templates/admin/settings-page.php:18
+msgid "Source"
+msgstr ""
+
+#: templates/admin/settings-page.php:19
+#: templates/admin/setup.php:38
+msgid "Layout"
+msgstr ""
+
+#: templates/admin/settings-page.php:20
+#: blocks/gallery/index.js:235
+msgid "Cards"
+msgstr ""
+
+#: templates/admin/settings-page.php:21
+#: blocks/gallery/index.js:305
+#: blocks/gallery/index.js:309
+msgid "Captions"
+msgstr ""
+
+#: templates/admin/settings-page.php:22
+msgid "Advanced"
+msgstr ""
+
+#: templates/admin/settings-page.php:25
+#: templates/admin/setup.php:18
+#: blocks/gallery/index.js:47
+msgid "Modern"
+msgstr ""
+
+#: templates/admin/settings-page.php:26
+#: templates/admin/setup.php:19
+#: blocks/gallery/index.js:48
+msgid "Polaroid"
+msgstr ""
+
+#: templates/admin/settings-page.php:27
+#: templates/admin/setup.php:20
+#: blocks/gallery/index.js:49
+msgid "Circle"
+msgstr ""
+
+#: templates/admin/settings-page.php:28
+#: templates/admin/setup.php:21
+#: blocks/gallery/index.js:50
+msgid "Fixed height"
+msgstr ""
+
+#: templates/admin/settings-page.php:31
+#: templates/admin/settings-page.php:37
+#: blocks/gallery/index.js:53
+#: blocks/gallery/index.js:59
+msgid "None"
+msgstr ""
+
+#: templates/admin/settings-page.php:32
+#: blocks/gallery/index.js:60
+msgid "Light"
+msgstr ""
+
+#: templates/admin/settings-page.php:33
+#: blocks/gallery/index.js:61
+msgid "Medium"
+msgstr ""
+
+#: templates/admin/settings-page.php:34
+#: blocks/gallery/index.js:62
+msgid "Strong"
+msgstr ""
+
+#: templates/admin/settings-page.php:38
+#: blocks/gallery/index.js:54
+msgid "Solid"
+msgstr ""
+
+#: templates/admin/settings-page.php:39
+#: blocks/gallery/index.js:55
+msgid "Dashed"
+msgstr ""
+
+#: templates/admin/settings-page.php:40
+#: blocks/gallery/index.js:56
+msgid "Dotted"
+msgstr ""
+
+#: templates/admin/settings-page.php:43
+#: blocks/gallery/index.js:65
+msgid "Left"
+msgstr ""
+
+#: templates/admin/settings-page.php:44
+#: blocks/gallery/index.js:66
+msgid "Center"
+msgstr ""
+
+#: templates/admin/settings-page.php:45
+#: blocks/gallery/index.js:67
+msgid "Right"
+msgstr ""
+
+#: templates/admin/settings-page.php:48
+#: blocks/gallery/index.js:34
+msgid "Grid"
+msgstr ""
+
+#: templates/admin/settings-page.php:49
+#: blocks/gallery/index.js:35
+#: blocks/gallery/index.js:436
+msgid "Albums"
+msgstr ""
+
+#: templates/admin/settings-page.php:52
+msgid "Most photos"
+msgstr ""
+
+#: templates/admin/settings-page.php:53
+#: blocks/gallery/index.js:39
+msgid "A to Z"
+msgstr ""
+
+#: templates/admin/settings-page.php:54
+msgid "Custom"
+msgstr ""
+
+#: templates/admin/settings-page.php:59
+msgid "Portfolio page"
+msgstr ""
+
+#: templates/admin/settings-page.php:60
+msgid "About page"
+msgstr ""
+
+#: templates/admin/settings-page.php:61
+msgid "Blog post"
+msgstr ""
+
+#: templates/admin/settings-page.php:62
+msgid "Sidebar"
+msgstr ""
+
+#: templates/admin/settings-page.php:63
+msgid "Albums by category"
+msgstr ""
+
+#: templates/admin/settings-page.php:64
+msgid "Two albums only"
+msgstr ""
+
+#. translators: %s: field label, such as Card background.
+#: templates/admin/settings-page.php:81
+#, php-format
+msgid "%s hex value"
+msgstr ""
+
+#. translators: %s: field label, such as Card background.
+#: templates/admin/settings-page.php:82
+msgid "Reset"
+msgstr ""
+
+#: templates/admin/settings-page.php:114
+msgid "Show your WordPress.org Photo Directory contributions on your site."
+msgstr ""
+
+#: templates/admin/settings-page.php:117
+msgid "Contribute photos"
+msgstr ""
+
+#: templates/admin/settings-page.php:118
+msgid "Documentation"
+msgstr ""
+
+#: templates/admin/settings-page.php:135
+msgid "You're set up."
+msgstr ""
+
+#: templates/admin/settings-page.php:136
+msgid "Fine-tune the look below, then add the Contributor Photo Gallery block or the [cp_gallery] shortcode to any page."
+msgstr ""
+
+#: templates/admin/settings-page.php:152
+#: templates/albums.php:34
+msgid "View on WordPress.org"
+msgstr ""
+
+#. translators: %s: WordPress.org user ID.
+#: templates/admin/settings-page.php:160
+#, php-format
+msgid "Contributor #%s"
+msgstr ""
+
+#: templates/admin/settings-page.php:163
+msgid "Profile details couldn't be loaded right now."
+msgstr ""
+
+#: templates/admin/settings-page.php:168
+msgid "No contributor connected"
+msgstr ""
+
+#: templates/admin/settings-page.php:174
+msgid "Photos"
+msgstr ""
+
+#: templates/admin/settings-page.php:178
+msgid "Pages with a gallery"
+msgstr ""
+
+#: templates/admin/settings-page.php:182
+msgid "Copy shortcode"
+msgstr ""
+
+#: templates/admin/settings-page.php:183
+msgid "Clear cache"
+msgstr ""
+
+#: templates/admin/settings-page.php:184
+msgid "Run setup again"
+msgstr ""
+
+#: templates/admin/settings-page.php:193
+msgid "Settings sections"
+msgstr ""
+
+#: templates/admin/settings-page.php:203
+#: blocks/gallery/index.js:494
+#: blocks/gallery/index.js:544
+msgid "WordPress.org username or user ID"
+msgstr ""
+
+#: templates/admin/settings-page.php:205
+msgid "A username is converted to its numeric user ID when you save."
+msgstr ""
+
+#: templates/admin/settings-page.php:211
+#: blocks/gallery/index.js:567
+msgid "Display mode"
+msgstr ""
+
+#: templates/admin/settings-page.php:217
+msgid "Albums group your photos by Photo Directory category. Each album opens all of its photos in a lightbox."
+msgstr ""
+
+#: templates/admin/settings-page.php:220
+#: templates/admin/setup.php:87
+#: blocks/gallery/index.js:589
+msgid "Columns"
+msgstr ""
+
+#: templates/admin/settings-page.php:226
+msgid "Galleries switch to one column on small screens."
+msgstr ""
+
+#: templates/admin/settings-page.php:229
+#: templates/admin/setup.php:95
+msgid "Photos per gallery"
+msgstr ""
+
+#: templates/admin/settings-page.php:234
+msgid "The preview shows up to two rows."
+msgstr ""
+
+#: templates/admin/settings-page.php:237
+#: blocks/gallery/index.js:463
+msgid "Album order"
+msgstr ""
+
+#: templates/admin/settings-page.php:243
+msgid "For a custom order, drag the categories below or use their arrow buttons."
+msgstr ""
+
+#: templates/admin/settings-page.php:246
+#: blocks/gallery/index.js:442
+msgid "Categories"
+msgstr ""
+
+#: templates/admin/settings-page.php:260
+msgid "No categorized photos found for this contributor yet."
+msgstr ""
+
+#: templates/admin/settings-page.php:262
+msgid "Untick a category to hide its album. New categories show automatically."
+msgstr ""
+
+#: templates/admin/settings-page.php:271
+msgid "Newest photo"
+msgstr ""
+
+#. translators: %s: category name.
+#: templates/admin/settings-page.php:283
+#, php-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: category name.
+#: templates/admin/settings-page.php:284
+#, php-format
+msgid "Move %s down"
+msgstr ""
+
+#: templates/admin/settings-page.php:288
+msgid "Cover:"
+msgstr ""
+
+#. translators: %s: category name.
+#: templates/admin/settings-page.php:295
+#, php-format
+msgid "Cover photo for %s"
+msgstr ""
+
+#: templates/admin/settings-page.php:320
+#: templates/admin/setup.php:107
+#: blocks/gallery/index.js:239
+msgid "Card style"
+msgstr ""
+
+#: templates/admin/settings-page.php:331
+#: blocks/gallery/index.js:246
+msgid "Card background"
+msgstr ""
+
+#: templates/admin/settings-page.php:333
+msgid "Border"
+msgstr ""
+
+#: templates/admin/settings-page.php:335
+#: blocks/gallery/index.js:252
+msgid "Border style"
+msgstr ""
+
+#: templates/admin/settings-page.php:341
+msgid "Border width in pixels"
+msgstr ""
+
+#: templates/admin/settings-page.php:344
+#: blocks/gallery/index.js:276
+msgid "Border color"
+msgstr ""
+
+#: templates/admin/settings-page.php:349
+#: blocks/gallery/index.js:282
+msgid "Shadow"
+msgstr ""
+
+#: templates/admin/settings-page.php:359
+msgid "Show captions"
+msgstr ""
+
+#: templates/admin/settings-page.php:359
+msgid "Shows each photo title under the image."
+msgstr ""
+
+#: templates/admin/settings-page.php:360
+#: blocks/gallery/index.js:317
+msgid "Caption color"
+msgstr ""
+
+#: templates/admin/settings-page.php:362
+#: blocks/gallery/index.js:323
+msgid "Caption alignment"
+msgstr ""
+
+#: templates/admin/settings-page.php:373
+msgid "Keep photo data for"
+msgstr ""
+
+#: templates/admin/settings-page.php:379
+msgid "New photos appear after this time, or right away when you clear the cache."
+msgstr ""
+
+#: templates/admin/settings-page.php:382
+msgid "Refresh photos now"
+msgstr ""
+
+#: templates/admin/settings-page.php:383
+msgid "Albums keep showing the saved photos while they update in the background. This fetches them from WordPress.org right away."
+msgstr ""
+
+#: templates/admin/settings-page.php:385
+#: blocks/gallery/index.js:349
+msgid "Open photos in a new tab"
+msgstr ""
+
+#: templates/admin/settings-page.php:385
+msgid "Photo links go to WordPress.org; this keeps visitors on your site."
+msgstr ""
+
+#: templates/admin/settings-page.php:386
+#: blocks/gallery/index.js:360
+msgid "Lazy-load images"
+msgstr ""
+
+#: templates/admin/settings-page.php:386
+msgid "Loads images as visitors scroll, for faster pages."
+msgstr ""
+
+#: templates/admin/settings-page.php:392
+msgid "Live preview"
+msgstr ""
+
+#: templates/admin/settings-page.php:393
+msgid "Preview width"
+msgstr ""
+
+#: templates/admin/settings-page.php:394
+msgid "Desktop"
+msgstr ""
+
+#: templates/admin/settings-page.php:395
+msgid "Tablet"
+msgstr ""
+
+#: templates/admin/settings-page.php:396
+msgid "Phone"
+msgstr ""
+
+#: templates/admin/settings-page.php:401
+msgid "Loading preview…"
+msgstr ""
+
+#: templates/admin/settings-page.php:407
+#: templates/admin/settings-page.php:417
+msgid "Copy"
+msgstr ""
+
+#: templates/admin/settings-page.php:409
+msgid "Add this shortcode, or the Contributor Photo Gallery block, to any page. It uses the settings on this screen."
+msgstr ""
+
+#: templates/admin/settings-page.php:411
+msgid "More shortcode examples"
+msgstr ""
+
+#: templates/admin/settings-page.php:428
+msgid "Discard changes"
+msgstr ""
+
+#: templates/admin/settings-page.php:429
+msgid "Save changes"
+msgstr ""
+
+#: templates/admin/setup.php:25
+msgid "Set up Contributor Photo Gallery"
+msgstr ""
+
+#: templates/admin/setup.php:31
+msgid "Set up your photo gallery"
+msgstr ""
+
+#: templates/admin/setup.php:32
+msgid "Three quick steps. You can change everything later."
+msgstr ""
+
+#: templates/admin/setup.php:36
+msgid "Setup steps"
+msgstr ""
+
+#: templates/admin/setup.php:37
+msgid "Connect"
+msgstr ""
+
+#: templates/admin/setup.php:39
+msgid "Style"
+msgstr ""
+
+#: templates/admin/setup.php:66
+msgid "Which WordPress.org account should the gallery show?"
+msgstr ""
+
+#. translators: %s: link to the WordPress.org Photo Directory.
+#: templates/admin/setup.php:71
+#, php-format
+msgid "Use the username you sign in to WordPress.org with, or your numeric user ID. Your photos must be published in the %s."
+msgstr ""
+
+#: templates/admin/setup.php:72
+msgid "Photo Directory"
+msgstr ""
+
+#: templates/admin/setup.php:78
+msgid "Find"
+msgstr ""
+
+#: templates/admin/setup.php:85
+msgid "How should the gallery be laid out?"
+msgstr ""
+
+#: templates/admin/setup.php:105
+msgid "Pick a card style"
+msgstr ""
+
+#: templates/admin/setup.php:118
+msgid "Colors, borders, shadows and captions can be fine-tuned after setup, with a live preview."
+msgstr ""
+
+#: templates/admin/setup.php:122
+msgid "Back to settings"
+msgstr ""
+
+#: templates/admin/setup.php:122
+msgid "Skip setup"
+msgstr ""
+
+#: templates/admin/setup.php:124
+msgid "Back"
+msgstr ""
+
+#: templates/admin/setup.php:125
+msgid "Continue"
+msgstr ""
+
+#: templates/admin/setup.php:126
+msgid "Finish setup"
+msgstr ""
+
+#. translators: 1: album (category) name, 2: number of photos, such as "42 photos".
+#: templates/albums.php:73
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: assets/js/admin.js:71
+msgid "Copied"
+msgstr ""
+
+#: assets/js/admin.js:265
+msgid "The preview couldn't be loaded."
+msgstr ""
+
+#: assets/js/admin.js:275
+msgid "The preview couldn't be loaded. Check your connection and try again."
+msgstr ""
+
+#: assets/js/admin.js:327
+msgid "Unsaved changes"
+msgstr ""
+
+#: assets/js/admin.js:364
+msgid "The cache couldn't be cleared. Try again."
+msgstr ""
+
+#: assets/js/admin.js:376
+msgid "Cache cleared. Galleries will load fresh photos."
+msgstr ""
+
+#: assets/js/admin.js:483
+msgid "Photos couldn't be refreshed. Try again."
+msgstr ""
+
+#: assets/js/admin.js:545
+msgid "Contributor found"
+msgstr ""
+
+#. translators: %s: number of photos.
+#: assets/js/admin.js:548
+#, js-format
+msgid "%s photos found"
+msgstr ""
+
+#: assets/js/admin.js:614
+msgid "No contributor found. Check the spelling and try again."
+msgstr ""
+
+#: assets/js/admin.js:625
+msgid "WordPress.org couldn't be reached. Check your connection and try again."
+msgstr ""
+
+#: blocks/gallery/index.js:38
+msgid "Most photos first"
+msgstr ""
+
+#: blocks/gallery/index.js:40
+msgid "Custom (from plugin settings)"
+msgstr ""
+
+#. translators: %s: the value set on the plugin's settings screen.
+#: blocks/gallery/index.js:79
+#, js-format
+msgid "Plugin setting (%s)"
+msgstr ""
+
+#: blocks/gallery/index.js:209
+msgid "Reset to plugin settings"
+msgstr ""
+
+#: blocks/gallery/index.js:259
+msgid "Border width (px)"
+msgstr ""
+
+#: blocks/gallery/index.js:310
+msgid "Show"
+msgstr ""
+
+#: blocks/gallery/index.js:311
+msgid "Hide"
+msgstr ""
+
+#: blocks/gallery/index.js:342
+msgid "Links and loading"
+msgstr ""
+
+#: blocks/gallery/index.js:353
+msgid "Yes"
+msgstr ""
+
+#: blocks/gallery/index.js:354
+msgid "No"
+msgstr ""
+
+#: blocks/gallery/index.js:364
+msgid "On"
+msgstr ""
+
+#: blocks/gallery/index.js:365
+msgid "Off"
+msgstr ""
+
+#. translators: 1: category name, 2: number of photos.
+#: blocks/gallery/index.js:414
+#, js-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: blocks/gallery/index.js:445
+msgid "Using the categories from plugin settings."
+msgstr ""
+
+#: blocks/gallery/index.js:456
+msgid "Photo categories could not be loaded."
+msgstr ""
+
+#: blocks/gallery/index.js:488
+msgid "Enter a WordPress.org username or numeric user ID to show their photo contributions."
+msgstr ""
+
+#: blocks/gallery/index.js:499
+msgid "e.g. makarandmane"
+msgstr ""
+
+#: blocks/gallery/index.js:512
+msgid "Or set a default in plugin settings"
+msgstr ""
+
+#: blocks/gallery/index.js:537
+msgid "Gallery settings"
+msgstr ""
+
+#. translators: %s: default user from plugin settings.
+#: blocks/gallery/index.js:551
+#, js-format
+msgid "Leave empty to use the default from settings (%s)."
+msgstr ""
+
+#: blocks/gallery/index.js:557
+msgid "No default user is set in plugin settings."
+msgstr ""
+
+#: blocks/gallery/index.js:577
+msgid "Number of photos"
+msgstr ""
+
+#: blocks/gallery/index.js:604
+msgid "Card styles and colors"
+msgstr ""
+
+#: blocks/gallery/block.json
+msgctxt "block title"
+msgid "Contributor Photo Gallery"
+msgstr ""
+
+#: blocks/gallery/block.json
+msgctxt "block description"
+msgid "Show your WordPress.org/photos contributions in a responsive grid, or as albums by category."
+msgstr ""
+
+#: blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "photos"
+msgstr ""
+
+#: blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "wordpress.org"
+msgstr ""
+
+#: blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "contributor"
+msgstr ""
+
+#: blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "gallery"
+msgstr ""
+
+#: blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "grid"
+msgstr ""
