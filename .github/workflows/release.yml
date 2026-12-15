@@ -15,6 +15,8 @@ name: Release
 #   3. Tag that commit, build the zip from it, publish the GitHub release.
 #   4. Deploy, only while the repo variable DEPLOY_ENABLED is 'true'.
 #
+# Forks are skipped.
+#
 # Optional repo variable: PLUGIN_SLUG (zip folder name; defaults to the repo name).
 
 on:
@@ -35,9 +37,10 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # Releases are made by the upstream repo only, never by a fork.
     # The bot's own release commit never needs another release. The author is
     # checked too, so a pull request titled "Release v..." still gets released.
-    if: ${{ !(startsWith(github.event.head_commit.message, 'Release v') && github.event.head_commit.author.name == 'github-actions[bot]') }}
+    if: ${{ !github.event.repository.fork && !(startsWith(github.event.head_commit.message, 'Release v') && github.event.head_commit.author.name == 'github-actions[bot]') }}
     outputs:
       released: ${{ steps.publish.outputs.released }}
       tag: ${{ steps.plan.outputs.tag }}
