@@ -22,8 +22,6 @@ name: Deploy
 #          vars:    WPORG_SLUG (defaults to PLUGIN_SLUG, then the repo name)
 #          secrets: SVN_USERNAME, SVN_PASSWORD
 #
-# Forks are skipped.
-#
 # Secrets are masked in logs. Runs in the "production" environment, so you can
 # add required reviewers there for an extra approval step.
 
@@ -61,8 +59,6 @@ concurrency:
 
 jobs:
   deploy:
-    # Deploys are made by the upstream repo only, never by a fork.
-    if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     environment: production
     env:

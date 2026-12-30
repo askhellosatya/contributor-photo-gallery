@@ -186,6 +186,7 @@ issue → branch → pull request (Closes #N) → squash merge to main → autom
 - `main` is protected: changes go through pull requests, and every pull request closes an issue.
 - CI runs PHP 8.0–8.5 syntax checks, PHPCS, PHPStan, JS/CSS lint and WordPress Plugin Check on every pull request.
 - A merge that changes the plugin zip releases automatically: the version goes up (patch, or minor/major with a `release:minor` or `release:major` label), the changelog is written from the closed issues, and a GitHub release is published with the zip.
+- Forks don't release, so syncing `main` in a fork does nothing; a fork that is a project of its own sets the repository variable `RELEASE_ON_FORK` to `true`.
 - The release is then deployed to WordPress.org while the repository variable `DEPLOY_ENABLED` is `true`.
 
 </details>
