@@ -35,8 +35,9 @@ class CPGLRY_API {
 
 		$body   = wp_remote_retrieve_body( $response );
 		$photos = json_decode( $body, true );
-		if ( json_last_error() !== JSON_ERROR_NONE ) {
-			return new WP_Error( 'json_error', esc_html__( 'Invalid response from API', 'contributor-photo-gallery' ) );
+		// An error reply can be valid JSON too: show it as an error, and don't cache it.
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) || ! is_array( $photos ) ) {
+			return new WP_Error( 'cpglry_api_error', __( 'Photos could not be loaded from WordPress.org. Please try again later.', 'contributor-photo-gallery' ) );
 		}
 
 		set_transient( $cache_key, $photos, $cache_time );
