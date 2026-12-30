@@ -167,16 +167,13 @@ class CPGLRY_Admin {
 		$validated = array();
 
 		$value = sanitize_text_field( $input['default_user_id'] ?? '' );
-		if ( '' === $value ) {
-			$validated['default_user_id'] = '';
-		} elseif ( ctype_digit( $value ) ) {
-			$validated['default_user_id'] = absint( $value );
-		} elseif ( $resolve_username ) {
-			$user_id                      = CPGLRY_API::get_photo_directory_user_id( $value );
-			$validated['default_user_id'] = $user_id ? $user_id : '';
-		} else {
-			$validated['default_user_id'] = '';
+		$ids   = '';
+		if ( '' !== $value && ( $resolve_username || preg_match( '/^[0-9,\s]+$/', $value ) ) ) {
+			$resolved = CPGLRY_API::resolve_contributors( $value );
+			$ids      = is_wp_error( $resolved ) ? '' : $resolved;
 		}
+		// One contributor stays an integer, as saved by earlier versions.
+		$validated['default_user_id'] = ctype_digit( $ids ) ? absint( $ids ) : $ids;
 
 		$validated['default_per_page'] = max( 1, min( 50, absint( $input['default_per_page'] ?? $defaults['default_per_page'] ) ) );
 		$validated['default_columns']  = max( 1, min( 6, absint( $input['default_columns'] ?? $defaults['default_columns'] ) ) );
@@ -216,7 +213,12 @@ class CPGLRY_Admin {
 		$validated = self::sanitize_options( $input );
 
 		if ( '' !== sanitize_text_field( $input['default_user_id'] ?? '' ) && '' === $validated['default_user_id'] ) {
-			add_settings_error( 'cpglry_options', 'cpglry_user_not_found', esc_html__( 'That WordPress.org username could not be found. Check the spelling, or use your numeric user ID.', 'contributor-photo-gallery' ), 'error' );
+			// Keep what was saved, so one typo does not empty the gallery.
+			$saved                        = cpglry_get_plugin_options();
+			$validated['default_user_id'] = $saved['default_user_id'];
+
+			$error = CPGLRY_API::resolve_contributors( $input['default_user_id'] );
+			add_settings_error( 'cpglry_options', 'cpglry_user_not_found', esc_html( is_wp_error( $error ) ? $error->get_error_message() : __( 'The contributors could not be saved. Try again.', 'contributor-photo-gallery' ) ), 'error' );
 		} else {
 			add_settings_error( 'cpglry_options', 'settings_saved', esc_html__( 'Settings saved.', 'contributor-photo-gallery' ), 'updated' );
 		}
@@ -286,7 +288,7 @@ class CPGLRY_Admin {
 			return;
 		}
 
-		$cpglry_profile = empty( $cpglry_options['default_user_id'] ) ? null : CPGLRY_API::get_contributor_profile( $cpglry_options['default_user_id'] );
+		$cpglry_profile = empty( $cpglry_options['default_user_id'] ) ? null : CPGLRY_API::get_team_profile( $cpglry_options['default_user_id'] );
 		$cpglry_pages   = self::get_gallery_page_count();
 		include CPGLRY_PLUGIN_PATH . 'templates/admin/settings-page.php';
 	}
@@ -358,11 +360,14 @@ class CPGLRY_Admin {
 			wp_send_json_error( array( 'message' => __( 'Enter a WordPress.org username or user ID.', 'contributor-photo-gallery' ) ) );
 		}
 
-		$user_id = ctype_digit( $value ) ? absint( $value ) : CPGLRY_API::get_photo_directory_user_id( strtolower( $value ) );
-		$profile = $user_id ? CPGLRY_API::get_contributor_profile( $user_id ) : null;
+		$user_id = CPGLRY_API::resolve_contributors( $value );
+		if ( is_wp_error( $user_id ) ) {
+			wp_send_json_error( array( 'message' => $user_id->get_error_message() ) );
+		}
 
-		if ( ! $user_id || is_wp_error( $profile ) ) {
-			wp_send_json_error( array( 'message' => __( 'No WordPress.org photo contributor found with that name. Check the spelling, or use your numeric user ID.', 'contributor-photo-gallery' ) ) );
+		$profile = CPGLRY_API::get_team_profile( $user_id );
+		if ( is_wp_error( $profile ) ) {
+			wp_send_json_error( array( 'message' => $profile->get_error_message() ) );
 		}
 
 		$thumbs = array();

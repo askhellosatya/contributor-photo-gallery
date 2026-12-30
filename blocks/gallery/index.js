@@ -370,13 +370,13 @@
 					'contributor-photo-gallery'
 				),
 				instructions: __(
-					'Enter a WordPress.org username or numeric user ID to show their photo contributions.',
+					'Enter WordPress.org usernames or numeric user IDs, separated by commas, to show their photo contributions.',
 					'contributor-photo-gallery'
 				),
 			},
 			el( components.TextControl, {
 				label: __(
-					'WordPress.org username or user ID',
+					'WordPress.org usernames or user IDs',
 					'contributor-photo-gallery'
 				),
 				hideLabelFromVision: true,
@@ -386,7 +386,7 @@
 				),
 				value: props.attributes.userId,
 				onChange( value ) {
-					props.setAttributes( { userId: value.trim() } );
+					props.setAttributes( { userId: value } );
 				},
 			} ),
 			props.settingsUrl &&
@@ -406,7 +406,7 @@
 		const setAttributes = props.setAttributes;
 		const blockProps = blockEditor.useBlockProps();
 
-		const effectiveUserId = attributes.userId || defaultUserId;
+		const effectiveUserId = attributes.userId.trim() || defaultUserId;
 		const perPage = attributes.perPage || defaultPerPage;
 		const columns = attributes.columns || defaultColumns;
 
@@ -424,7 +424,7 @@
 				},
 				el( components.TextControl, {
 					label: __(
-						'WordPress.org username or user ID',
+						'WordPress.org usernames or user IDs',
 						'contributor-photo-gallery'
 					),
 					help: defaultUserId
@@ -442,7 +442,7 @@
 							),
 					value: attributes.userId,
 					onChange( value ) {
-						setAttributes( { userId: value.trim() } );
+						setAttributes( { userId: value } );
 					},
 				} ),
 				el( components.RangeControl, {

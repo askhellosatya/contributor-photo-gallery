@@ -44,6 +44,95 @@ class CPGLRY_API {
 	}
 
 	/**
+	 * Most contributors one gallery can show.
+	 */
+	const MAX_CONTRIBUTORS = 20;
+
+	/**
+	 * Split a comma-separated list of usernames and user IDs.
+	 *
+	 * @param string|int $value List, such as "alice, bob, 21053005".
+	 * @return string[]
+	 */
+	public static function split_contributors( $value ) {
+		$names = array_map( 'trim', explode( ',', (string) $value ) );
+		return array_values( array_unique( array_filter( $names, 'strlen' ) ) );
+	}
+
+	/**
+	 * Turn a comma-separated list of usernames and user IDs into user IDs.
+	 *
+	 * @param string|int $value List of contributors.
+	 * @return string|WP_Error Comma-separated user IDs, or an error naming the unknown usernames.
+	 */
+	public static function resolve_contributors( $value ) {
+		$names = self::split_contributors( $value );
+		if ( count( $names ) > self::MAX_CONTRIBUTORS ) {
+			return new WP_Error(
+				'cpglry_too_many_users',
+				/* translators: %d: largest number of contributors. */
+				sprintf( __( 'A gallery can show up to %d contributors.', 'contributor-photo-gallery' ), self::MAX_CONTRIBUTORS )
+			);
+		}
+
+		$ids     = array();
+		$unknown = array();
+		foreach ( $names as $name ) {
+			$id = ctype_digit( $name ) ? absint( $name ) : self::get_photo_directory_user_id( strtolower( $name ) );
+			if ( $id ) {
+				$ids[] = absint( $id );
+			} else {
+				$unknown[] = $name;
+			}
+		}
+
+		if ( $unknown || ! $ids ) {
+			return new WP_Error(
+				'cpglry_user_not_found',
+				/* translators: %s: the usernames that were not found. */
+				sprintf( __( 'Could not find these WordPress.org contributors: %s. Check the spelling, or use the numeric user ID.', 'contributor-photo-gallery' ), implode( ', ', $unknown ? $unknown : array( (string) $value ) ) )
+			);
+		}
+
+		return implode( ',', array_unique( $ids ) );
+	}
+
+	/**
+	 * Combined profile of one or more contributors, for the admin screens.
+	 *
+	 * @param string $user_ids Comma-separated user IDs.
+	 * @return array|WP_Error Same keys as get_contributor_profile().
+	 */
+	public static function get_team_profile( $user_ids ) {
+		$profiles = array();
+		foreach ( self::split_contributors( $user_ids ) as $user_id ) {
+			$profile = self::get_contributor_profile( $user_id );
+			if ( is_wp_error( $profile ) ) {
+				return $profile;
+			}
+			$profiles[] = $profile;
+		}
+
+		if ( ! $profiles ) {
+			return new WP_Error( 'cpglry_no_user', __( 'No contributor is set.', 'contributor-photo-gallery' ) );
+		}
+		if ( 1 === count( $profiles ) ) {
+			return $profiles[0];
+		}
+
+		$counts = array_column( $profiles, 'photos' );
+
+		return array(
+			'id'     => implode( ',', array_column( $profiles, 'id' ) ),
+			'name'   => implode( ', ', array_column( $profiles, 'name' ) ),
+			'slug'   => '',
+			'link'   => 'https://wordpress.org/photos/',
+			'avatar' => $profiles[0]['avatar'],
+			'photos' => in_array( null, $counts, true ) ? null : array_sum( $counts ),
+		);
+	}
+
+	/**
 	 * Get WordPress.org photo directory user ID.
 	 *
 	 * @param string $username Username.
