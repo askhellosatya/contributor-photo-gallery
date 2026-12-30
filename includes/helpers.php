@@ -132,7 +132,7 @@ function cpglry_sanitize_style_overrides( $overrides ) {
 /**
  * Camera details of a photo, ready to show. Values the photo does not have are left out.
  *
- * @param array $meta The image_meta of a photo's media.
+ * @param mixed $meta The image_meta of a photo's media, as the API returns it.
  * @return array List of array( label, value ) pairs.
  */
 function cpglry_get_exif( $meta ) {
