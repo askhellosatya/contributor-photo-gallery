@@ -13,8 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * The Contributor Photo Gallery block.
+ */
 class CPGLRY_Block {
 
+	/**
+	 * Hook the block registration.
+	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register' ) );
 	}
@@ -94,7 +100,7 @@ class CPGLRY_Block {
 			// way the settings screen does (the result is cached in a transient).
 			if ( ! ctype_digit( $user ) ) {
 				$resolved = CPGLRY_API::get_photo_directory_user_id( strtolower( $user ) );
-				if ( empty( $resolved ) || is_wp_error( $resolved ) ) {
+				if ( empty( $resolved ) ) {
 					return sprintf(
 						'<div %1$s><div class="cpg-shortcode-error">%2$s</div></div>',
 						$this->wrapper_attributes(),

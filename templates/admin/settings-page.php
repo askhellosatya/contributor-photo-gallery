@@ -56,16 +56,16 @@ $cpglry_examples = array(
  * @param string $key     Option key.
  * @param string $label   Field label.
  * @param string $value   Current color.
- * @param string $default Default color.
+ * @param string $default_color Default color.
  */
-$cpglry_color_field = static function ( $key, $label, $value, $default ) {
+$cpglry_color_field = static function ( $key, $label, $value, $default_color ) {
 	?>
 	<div class="cpgs-field">
 		<label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label>
 		<div class="cpg-color-group">
 			<input type="color" id="<?php echo esc_attr( $key ); ?>" name="cpglry_options[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $value ); ?>" class="cpg-color-picker" />
-			<input type="text" value="<?php echo esc_attr( $value ); ?>" class="cpg-color-text" maxlength="7" spellcheck="false" placeholder="<?php echo esc_attr( $default ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: field label, such as Card background. */ __( '%s hex value', 'contributor-photo-gallery' ), $label ) ); ?>" />
-			<button type="button" class="button cpg-color-reset" data-default="<?php echo esc_attr( $default ); ?>"><?php esc_html_e( 'Reset', 'contributor-photo-gallery' ); ?></button>
+			<input type="text" value="<?php echo esc_attr( $value ); ?>" class="cpg-color-text" maxlength="7" spellcheck="false" placeholder="<?php echo esc_attr( $default_color ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: field label, such as Card background. */ __( '%s hex value', 'contributor-photo-gallery' ), $label ) ); ?>" />
+			<button type="button" class="button cpg-color-reset" data-default="<?php echo esc_attr( $default_color ); ?>"><?php esc_html_e( 'Reset', 'contributor-photo-gallery' ); ?></button>
 		</div>
 	</div>
 	<?php

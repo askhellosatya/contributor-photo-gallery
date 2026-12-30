@@ -22,7 +22,7 @@ function cpglry_get_default_options() {
 		'cache_time'          => 3600,
 		'open_in_new_tab'     => 1,
 		'enable_lazy_loading' => 1,
-		// Card Styling
+		// Card Styling.
 		'card_style'          => 'default',
 		'card_bg_color'       => '#ffffff',
 		'card_border_style'   => 'solid',
@@ -30,7 +30,7 @@ function cpglry_get_default_options() {
 		'card_border_color'   => '#e5e5e5',
 		'card_shadow_style'   => 'subtle',
 		'show_captions'       => 1,
-		// NEW: caption text color
+		// NEW: caption text color.
 		'caption_text_color'  => '#0f1724',
 		'caption_alignment'   => 'center',
 	);
@@ -56,8 +56,11 @@ function cpglry_get_plugin_options() {
  * CPGLRY_Cache class implementation.
  */
 if ( ! function_exists( 'cpglry_clear_photo_cache' ) ) {
+	/**
+	 * Clear the cached photos.
+	 */
 	function cpglry_clear_photo_cache() {
-		if ( class_exists( 'CPGLRY_Cache' ) && method_exists( 'CPGLRY_Cache', 'clear' ) ) {
+		if ( class_exists( 'CPGLRY_Cache' ) ) {
 			CPGLRY_Cache::clear();
 		}
 	}

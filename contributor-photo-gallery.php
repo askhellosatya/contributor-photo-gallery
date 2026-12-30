@@ -48,40 +48,40 @@ new CPGLRY_Block();
 register_activation_hook(
 	__FILE__,
 	function () {
-		// If new option already exists, nothing to do
+		// If new option already exists, nothing to do.
 		if ( get_option( 'cpglry_options' ) !== false ) {
 			return;
 		}
 
-		// Try migrating from a common legacy option key
+		// Try migrating from a common legacy option key.
 		$legacy_keys = array( 'wpcontrib_options', 'wpcontrib_photos_settings', 'contrib_photo_settings' );
 		foreach ( $legacy_keys as $lk ) {
 			$legacy = get_option( $lk );
 			if ( ! empty( $legacy ) && is_array( $legacy ) ) {
-				// merge with defaults to be safe
+				// merge with defaults to be safe.
 				$defaults = cpglry_get_default_options();
 				$merged   = array_merge( $defaults, $legacy );
 				update_option( 'cpglry_options', $merged );
-				// keep the legacy option in place (do not delete automatically)
+				// keep the legacy option in place (do not delete automatically).
 				return;
 			}
 		}
 
 		add_action(
 			'update_option_cpglry_options',
-			function ( $old_value, $value, $option_name ) {
-				// Only clear if values actually changed
+			function ( $old_value, $value ) {
+				// Only clear if values actually changed.
 				if ( $old_value === $value ) {
 					return;
 				}
 
-				// If cpglry_Cache exists, call its clear method; otherwise, try to delete a known transient
-				if ( class_exists( 'CPGLRY_Cache' ) && method_exists( 'CPGLRY_Cache', 'clear' ) ) {
+				// If cpglry_Cache exists, call its clear method; otherwise, try to delete a known transient.
+				if ( class_exists( 'CPGLRY_Cache' ) ) {
 					CPGLRY_Cache::clear();
 				} else {
-					// Fallback: remove a known plugin transient prefix if used
+					// Fallback: remove a known plugin transient prefix if used.
 					global $wpdb;
-					// Example: clear any transient beginning with 'cpglry_photos_'
+					// Example: clear any transient beginning with 'cpglry_photos_'.
                     $wpdb->query( // phpcs:ignore
 						$wpdb->prepare(
 							"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
@@ -91,10 +91,10 @@ register_activation_hook(
 				}
 			},
 			10,
-			3
+			2
 		);
 
-		// If nothing to migrate, ensure defaults exist
+		// If nothing to migrate, ensure defaults exist.
 		add_option( 'cpglry_options', cpglry_get_default_options() );
 	}
 );
@@ -134,9 +134,15 @@ add_action(
  * Implementation: handler lives in CPGLRY_Frontend class for clean separation.
  */
 if ( ! function_exists( 'cpglry_shortcode_handler' ) ) {
+	/**
+	 * Render the gallery shortcode.
+	 *
+	 * @param array|string $atts Shortcode attributes.
+	 * @return string
+	 */
 	function cpglry_shortcode_handler( $atts = array() ) {
-		// Delegate to class frontend static helper
-		if ( class_exists( 'CPGLRY_Frontend' ) && method_exists( 'CPGLRY_Frontend', 'render_shortcode' ) ) {
+		// Delegate to class frontend static helper.
+		if ( class_exists( 'CPGLRY_Frontend' ) ) {
 			return CPGLRY_Frontend::render_shortcode( $atts );
 		}
 		return '';
