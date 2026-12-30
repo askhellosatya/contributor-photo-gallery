@@ -56,7 +56,13 @@ class CPGLRY_API {
 	 */
 	public static function split_contributors( $value ) {
 		$names = array_map( 'trim', explode( ',', (string) $value ) );
-		return array_values( array_unique( array_filter( $names, 'strlen' ) ) );
+		$names = array_filter(
+			$names,
+			static function ( $name ) {
+				return '' !== $name;
+			}
+		);
+		return array_values( array_unique( $names ) );
 	}
 
 	/**
@@ -106,7 +112,7 @@ class CPGLRY_API {
 	public static function get_team_profile( $user_ids ) {
 		$profiles = array();
 		foreach ( self::split_contributors( $user_ids ) as $user_id ) {
-			$profile = self::get_contributor_profile( $user_id );
+			$profile = self::get_contributor_profile( absint( $user_id ) );
 			if ( is_wp_error( $profile ) ) {
 				return $profile;
 			}
