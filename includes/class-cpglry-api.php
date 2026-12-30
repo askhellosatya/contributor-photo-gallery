@@ -11,8 +11,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Requests to the WordPress.org Photo Directory.
+ */
 class CPGLRY_API {
 
+	/**
+	 * A contributor's latest photos, cached.
+	 *
+	 * @param int|string $user_id    WordPress.org user ID.
+	 * @param int        $per_page   Number of photos.
+	 * @param int        $cache_time Seconds to keep them.
+	 * @return array|WP_Error
+	 */
 	public static function get_photos( $user_id, $per_page, $cache_time ) {
 		$cache_key = 'cpglry_photos_' . md5( $user_id . '_' . $per_page );
 		$photos    = get_transient( $cache_key );
@@ -52,7 +63,7 @@ class CPGLRY_API {
 	public static function get_photo_directory_user_id( $username ) {
 		// Sanitize username and build a stable transient key.
 		$username = sanitize_text_field( (string) $username );
-		if ( $username === '' ) {
+		if ( '' === $username ) {
 			return false;
 		}
 
@@ -78,7 +89,7 @@ class CPGLRY_API {
 		}
 
 		$content = wp_remote_retrieve_body( $response );
-		if ( empty( $content ) || ! is_string( $content ) ) {
+		if ( empty( $content ) ) {
 			return false;
 		}
 

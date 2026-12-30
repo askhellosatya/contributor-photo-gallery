@@ -11,6 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Clears the plugin's cached data.
+ */
 class CPGLRY_Cache {
 
 	/**

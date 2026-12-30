@@ -20,22 +20,22 @@ if ( ! isset( $cpglry_photos ) || ! is_array( $cpglry_photos ) ) {
 	$cpglry_photos = array();
 }
 
-// Resolve columns as integer (prioritize shortcode attribute then saved option)
+// Resolve columns as integer (prioritize shortcode attribute then saved option).
 $cpglry_columns = intval( $atts['columns'] ?? ( $cpglry_options['default_columns'] ?? 4 ) );
-$cpglry_columns = max( 1, min( 6, $cpglry_columns ) ); // ensure within 1..6
+$cpglry_columns = max( 1, min( 6, $cpglry_columns ) ); // ensure within 1..6.
 
 $cpglry_card_style    = $cpglry_options['card_style'] ?? 'default';
 $cpglry_show_captions = isset( $cpglry_options['show_captions'] ) ? ! empty( $cpglry_options['show_captions'] ) : true;
 $cpglry_caption_color = isset( $cpglry_options['caption_text_color'] ) ? $cpglry_options['caption_text_color'] : '#0f1724';
 
-// Build CSS custom properties safely
+// Build CSS custom properties safely.
 $cpglry_css_vars = array();
 
-// Normalize hex color for comparison, simple lower-case trim helper
+// Normalize hex color for comparison, simple lower-case trim helper.
 $cpglry_normalize_hex = function ( $c ) {
 	$c = trim( (string) $c );
 	$c = strtolower( $c );
-	// expand short hex like #fff to #ffffff if needed, or return as-is
+	// expand short hex like #fff to #ffffff if needed, or return as-is.
 	if ( preg_match( '/^#([0-9a-f]{3})$/', $c, $m ) ) {
 		return '#' . $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2];
 	}
@@ -44,22 +44,22 @@ $cpglry_normalize_hex = function ( $c ) {
 
 if ( ! empty( $cpglry_options['card_bg_color'] ) ) {
 	$cpglry_bg = $cpglry_normalize_hex( $cpglry_options['card_bg_color'] );
-	// treat '#ffffff' and '#fff' as default white, skip if white
-	if ( $cpglry_bg !== '#ffffff' ) {
+	// treat '#ffffff' and '#fff' as default white, skip if white.
+	if ( '#ffffff' !== $cpglry_bg ) {
 		$cpglry_css_vars[] = '--cpg-card-bg: ' . esc_attr( $cpglry_bg );
 	}
 }
 
-if ( ! empty( $cpglry_options['card_border_style'] ) && $cpglry_options['card_border_style'] !== 'none' ) {
+if ( ! empty( $cpglry_options['card_border_style'] ) && 'none' !== $cpglry_options['card_border_style'] ) {
 	$cpglry_border_width = intval( $cpglry_options['card_border_width'] ?? 1 );
 	$cpglry_border_color = isset( $cpglry_options['card_border_color'] ) ? $cpglry_normalize_hex( $cpglry_options['card_border_color'] ) : '#e5e5e5';
 	$cpglry_border_style = esc_attr( $cpglry_options['card_border_style'] );
-	// Ensure a sane border width
+	// Ensure a sane border width.
 	$cpglry_border_width = max( 0, min( 20, $cpglry_border_width ) );
 	$cpglry_css_vars[]   = '--cpg-card-border: ' . esc_attr( $cpglry_border_width ) . 'px ' . $cpglry_border_style . ' ' . esc_attr( $cpglry_border_color );
 }
 
-// shadow presets
+// shadow presets.
 $cpglry_shadow_styles = array(
 	'none'   => array(
 		'base'  => 'none',
@@ -88,13 +88,13 @@ if ( ! empty( $cpglry_caption_color ) ) {
 	$cpglry_css_vars[] = '--cpg-caption-color: ' . esc_attr( $cpglry_caption_color );
 }
 
-// caption alignment (center is the stylesheet default, so only other values need a variable)
+// caption alignment (center is the stylesheet default, so only other values need a variable).
 $cpglry_caption_align = isset( $cpglry_options['caption_alignment'] ) ? $cpglry_options['caption_alignment'] : 'center';
 if ( in_array( $cpglry_caption_align, array( 'left', 'right' ), true ) ) {
 	$cpglry_css_vars[] = '--cpg-caption-align: ' . $cpglry_caption_align;
 }
 
-// Build style value (not attribute)
+// Build style value (not attribute).
 $cpglry_style_value = '';
 if ( ! empty( $cpglry_css_vars ) ) {
 	$cpglry_style_value = implode( '; ', $cpglry_css_vars );
@@ -102,7 +102,7 @@ if ( ! empty( $cpglry_css_vars ) ) {
 
 $cpglry_caption_class = ! $cpglry_show_captions ? ' cpg-no-captions' : '';
 
-// echo container, escape style value at the point of output
+// echo container, escape style value at the point of output.
 echo '<div class="cpg-gallery-grid columns-' . esc_attr( $cpglry_columns ) . esc_attr( $cpglry_caption_class ) . '" data-cpg-columns="' . esc_attr( $cpglry_columns ) . '"'
 	. ( $cpglry_style_value ? ' style="' . esc_attr( $cpglry_style_value ) . '"' : '' ) . '>';
 
@@ -111,16 +111,16 @@ foreach ( $cpglry_photos as $cpglry_photo ) {
 	$cpglry_title     = '';
 	$cpglry_link      = isset( $cpglry_photo['link'] ) ? $cpglry_photo['link'] : '';
 
-	// robust extraction of featured media URL
+	// robust extraction of featured media URL.
 	if ( isset( $cpglry_photo['_embedded']['wp:featuredmedia'][0]['media_details']['sizes'] ) ) {
 		$cpglry_sizes = $cpglry_photo['_embedded']['wp:featuredmedia'][0]['media_details']['sizes'];
-		// prefer 'large' then 'full' then first available
+		// prefer 'large' then 'full' then first available.
 		if ( isset( $cpglry_sizes['large']['source_url'] ) ) {
 			$cpglry_image_url = $cpglry_sizes['large']['source_url'];
 		} elseif ( isset( $cpglry_sizes['full']['source_url'] ) ) {
 			$cpglry_image_url = $cpglry_sizes['full']['source_url'];
 		} else {
-			// get any size
+			// get any size.
 			$cpglry_first = reset( $cpglry_sizes );
 			if ( isset( $cpglry_first['source_url'] ) ) {
 				$cpglry_image_url = $cpglry_first['source_url'];
@@ -137,7 +137,7 @@ foreach ( $cpglry_photos as $cpglry_photo ) {
 		$cpglry_open_in_new = isset( $cpglry_options['open_in_new_tab'] ) ? (bool) $cpglry_options['open_in_new_tab'] : true;
 		$cpglry_target      = $cpglry_open_in_new ? '_blank' : '';
 		$cpglry_lazy        = isset( $cpglry_options['enable_lazy_loading'] ) ? (bool) $cpglry_options['enable_lazy_loading'] : true;
-		// include noreferrer as recommended when opening new tab
+		// include noreferrer as recommended when opening new tab.
 		$cpglry_rel = $cpglry_open_in_new ? 'noopener noreferrer' : '';
 
 		echo '<div class="cpg-photo-card cpg-style-' . esc_attr( $cpglry_card_style ) . '">';
