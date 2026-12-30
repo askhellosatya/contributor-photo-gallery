@@ -88,23 +88,8 @@ class CPGLRY_Block {
 		$atts = array();
 
 		if ( ! empty( $attributes['userId'] ) ) {
-			$user = sanitize_text_field( $attributes['userId'] );
-
-			// The API needs a numeric ID; resolve WordPress.org usernames the same
-			// way the settings screen does (the result is cached in a transient).
-			if ( ! ctype_digit( $user ) ) {
-				$resolved = CPGLRY_API::get_photo_directory_user_id( strtolower( $user ) );
-				if ( empty( $resolved ) || is_wp_error( $resolved ) ) {
-					return sprintf(
-						'<div %1$s><div class="cpg-shortcode-error">%2$s</div></div>',
-						$this->wrapper_attributes(),
-						esc_html__( 'Could not find that WordPress.org username. Check the spelling or use the numeric user ID.', 'contributor-photo-gallery' )
-					);
-				}
-				$user = (string) $resolved;
-			}
-
-			$atts['user_id'] = $user;
+			// Usernames are resolved by the renderer, as for the shortcode.
+			$atts['user_id'] = sanitize_text_field( $attributes['userId'] );
 		}
 		if ( ! empty( $attributes['perPage'] ) ) {
 			$atts['per_page'] = absint( $attributes['perPage'] );

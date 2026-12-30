@@ -34,6 +34,7 @@ Your photos stay hosted on WordPress.org and link back to it, and the gallery pi
 * **Four card styles.** Modern, Polaroid, Circle and Fixed height, in 1 to 6 columns.
 * **Styling without code.** Card background, border style, width and color, shadow, and caption color and alignment, all with a live preview. Set them once for every gallery, or per block.
 * **Username or user ID.** Enter either; usernames are resolved for you.
+* **Team gallery.** Enter up to 20 contributors, separated by commas, to show their photos together, newest first.
 * **Fast pages.** Photo data is cached (5 minutes to 24 hours) and images lazy-load by default.
 * **Accessible and SEO-friendly.** Photo titles become `alt` text, links are real links to each photo, and colors are yours to set for good contrast.
 * **Works with any theme.** Classes and CSS variables make it easy to restyle.
@@ -61,7 +62,7 @@ The Cards, Captions, and Links and loading options style this block only. Each s
 
 * `per_page`: photos to show, 1 to 50. Example: `[cp_gallery per_page="12"]`
 * `columns`: grid columns, 1 to 6. Example: `[cp_gallery columns="3"]`
-* `user_id`: a numeric WordPress.org user ID, to show someone else's photos. Example: `[cp_gallery user_id="21053005"]`
+* `user_id`: whose photos to show, as WordPress.org usernames or numeric user IDs. Separate several with commas for a team gallery. Example: `[cp_gallery user_id="hellosatya,9338005"]`
 
 ### Support
 

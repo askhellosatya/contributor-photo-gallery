@@ -40,7 +40,7 @@ Everything is on one screen, with a live preview of your real gallery at desktop
 
 | Tab | What you can set |
 |---|---|
-| Source | WordPress.org username or user ID |
+| Source | WordPress.org usernames or user IDs (comma-separated for a team gallery) |
 | Layout | Columns (1–6), photos per gallery (1–50) |
 | Cards | Card style, background color, border style, width and color, shadow |
 | Captions | Show or hide, color, alignment (left, center, right) |
@@ -71,7 +71,7 @@ Each option starts on the plugin setting, and **Reset to plugin settings** puts 
 |---|---|---|
 | `per_page` | 1–50 | `[cp_gallery per_page="12"]` |
 | `columns` | 1–6 | `[cp_gallery columns="3"]` |
-| `user_id` | A numeric WordPress.org user ID | `[cp_gallery user_id="21053005"]` |
+| `user_id` | WordPress.org usernames or user IDs, comma-separated | `[cp_gallery user_id="hellosatya,9338005"]` |
 
 <details>
 <summary>Ready-made examples</summary>

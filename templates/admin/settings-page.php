@@ -143,7 +143,7 @@ $cpglry_toggle = static function ( $key, $label, $help, $value ) {
 					<strong>
 						<?php
 						/* translators: %s: WordPress.org user ID. */
-						echo esc_html( sprintf( __( 'Contributor #%s', 'contributor-photo-gallery' ), $cpglry_options['default_user_id'] ) );
+						echo esc_html( sprintf( __( 'Contributors: %s', 'contributor-photo-gallery' ), $cpglry_options['default_user_id'] ) );
 						?>
 					</strong>
 					<span class="cpgs-muted"><?php esc_html_e( "Profile details couldn't be loaded right now.", 'contributor-photo-gallery' ); ?></span>
@@ -186,9 +186,9 @@ $cpglry_toggle = static function ( $key, $label, $help, $value ) {
 
 				<section class="cpgs-tabpanel" role="tabpanel" id="cpgs-panel-source" aria-labelledby="cpgs-tab-source">
 					<div class="cpgs-field">
-						<label for="default_user_id"><?php esc_html_e( 'WordPress.org username or user ID', 'contributor-photo-gallery' ); ?></label>
+						<label for="default_user_id"><?php esc_html_e( 'WordPress.org usernames or user IDs', 'contributor-photo-gallery' ); ?></label>
 						<input type="text" id="default_user_id" name="cpglry_options[default_user_id]" value="<?php echo esc_attr( $cpglry_options['default_user_id'] ); ?>" class="regular-text" placeholder="hellosatya" autocomplete="off" spellcheck="false" />
-						<p class="cpgs-help"><?php esc_html_e( 'A username is converted to its numeric user ID when you save.', 'contributor-photo-gallery' ); ?></p>
+						<p class="cpgs-help"><?php esc_html_e( 'For a team gallery, separate several with commas. Usernames are converted to numeric user IDs when you save.', 'contributor-photo-gallery' ); ?></p>
 					</div>
 				</section>
 

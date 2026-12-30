@@ -126,6 +126,11 @@ class CPGLRY_Frontend {
 			return '<div class="cpg-shortcode-error">Please configure a User ID in the plugin settings.</div>';
 		}
 
+		$user_id = CPGLRY_API::resolve_contributors( $user_id );
+		if ( is_wp_error( $user_id ) ) {
+			return '<div class="cpg-shortcode-error">' . esc_html( $user_id->get_error_message() ) . '</div>';
+		}
+
 		$cpglry_photos = CPGLRY_API::get_photos( $user_id, $per_page, $cpglry_options['cache_time'] );
 
 		if ( is_wp_error( $cpglry_photos ) ) {

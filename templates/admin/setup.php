@@ -59,12 +59,12 @@ $cpglry_styles     = array(
 			?>
 
 			<section class="cpgs-step is-current" data-step="1">
-				<h3><label for="cpgs-setup-user"><?php esc_html_e( 'Which WordPress.org account should the gallery show?', 'contributor-photo-gallery' ); ?></label></h3>
+				<h3><label for="cpgs-setup-user"><?php esc_html_e( 'Which WordPress.org accounts should the gallery show?', 'contributor-photo-gallery' ); ?></label></h3>
 				<p class="cpgs-help">
 					<?php
 					printf(
 						/* translators: %s: link to the WordPress.org Photo Directory. */
-						esc_html__( 'Use the username you sign in to WordPress.org with, or your numeric user ID. Your photos must be published in the %s.', 'contributor-photo-gallery' ),
+						esc_html__( 'Use a WordPress.org username or numeric user ID. For a team gallery, separate several with commas. Photos must be published in the %s.', 'contributor-photo-gallery' ),
 						'<a href="https://wordpress.org/photos/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Photo Directory', 'contributor-photo-gallery' ) . '</a>'
 					);
 					?>
