@@ -331,6 +331,17 @@
 				},
 				toggleChoice( {
 					label: __(
+						'Show photos in a popup',
+						'contributor-photo-gallery'
+					),
+					on: __( 'Yes', 'contributor-photo-gallery' ),
+					off: __( 'No', 'contributor-photo-gallery' ),
+					value: attributes.popup,
+					fallback: styleDefaults.popup,
+					onChange: set( 'popup' ),
+				} ),
+				toggleChoice( {
+					label: __(
 						'Open photos in a new tab',
 						'contributor-photo-gallery'
 					),
@@ -352,7 +363,7 @@
 					onChange: set( 'lazyLoading' ),
 				} ),
 				resetButton(
-					[ 'openInNewTab', 'lazyLoading' ],
+					[ 'popup', 'openInNewTab', 'lazyLoading' ],
 					attributes,
 					setAttributes
 				)

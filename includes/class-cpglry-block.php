@@ -61,6 +61,7 @@ class CPGLRY_Block {
 					'captionAlignment' => $options['caption_alignment'],
 					'openInNewTab'     => (bool) $options['open_in_new_tab'],
 					'lazyLoading'      => (bool) $options['enable_lazy_loading'],
+					'popup'            => (bool) $options['enable_popup'],
 				),
 				'settingsUrl' => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=contributor-photo-gallery' ) : '',
 			)

@@ -22,6 +22,7 @@ function cpglry_get_default_options() {
 		'cache_time'          => 3600,
 		'open_in_new_tab'     => 1,
 		'enable_lazy_loading' => 1,
+		'enable_popup'        => 0,
 		// Card Styling
 		'card_style'          => 'default',
 		'card_bg_color'       => '#ffffff',
@@ -83,6 +84,7 @@ function cpglry_style_override_keys() {
 		'captionAlignment' => 'caption_alignment',
 		'openInNewTab'     => 'open_in_new_tab',
 		'lazyLoading'      => 'enable_lazy_loading',
+		'popup'            => 'enable_popup',
 	);
 }
 
@@ -101,7 +103,7 @@ function cpglry_sanitize_style_overrides( $overrides ) {
 		'caption_alignment' => array( 'left', 'center', 'right' ),
 	);
 	$colors  = array( 'card_bg_color', 'card_border_color', 'caption_text_color' );
-	$toggles = array( 'show_captions', 'open_in_new_tab', 'enable_lazy_loading' );
+	$toggles = array( 'show_captions', 'open_in_new_tab', 'enable_lazy_loading', 'enable_popup' );
 	$clean   = array();
 
 	foreach ( (array) $overrides as $key => $value ) {
@@ -125,4 +127,43 @@ function cpglry_sanitize_style_overrides( $overrides ) {
 	}
 
 	return $clean;
+}
+
+/**
+ * Camera details of a photo, ready to show. Values the photo does not have are left out.
+ *
+ * @param array $meta The image_meta of a photo's media.
+ * @return array List of array( label, value ) pairs.
+ */
+function cpglry_get_exif( $meta ) {
+	$meta = is_array( $meta ) ? $meta : array();
+	$exif = array();
+
+	if ( ! empty( $meta['camera'] ) ) {
+		$exif[] = array( __( 'Camera', 'contributor-photo-gallery' ), sanitize_text_field( $meta['camera'] ) );
+	}
+
+	$aperture = (float) ( $meta['aperture'] ?? 0 );
+	if ( $aperture > 0 ) {
+		$exif[] = array( __( 'Aperture', 'contributor-photo-gallery' ), 'f/' . round( $aperture, 1 ) );
+	}
+
+	$focal = (float) ( $meta['focal_length'] ?? 0 );
+	if ( $focal > 0 ) {
+		$exif[] = array( __( 'Focal length', 'contributor-photo-gallery' ), round( $focal, 1 ) . ' mm' );
+	}
+
+	$iso = absint( $meta['iso'] ?? 0 );
+	if ( $iso ) {
+		$exif[] = array( __( 'ISO', 'contributor-photo-gallery' ), (string) $iso );
+	}
+
+	// Shutter speed arrives as seconds, such as 0.0199.
+	$shutter = (float) ( $meta['shutter_speed'] ?? 0 );
+	if ( $shutter > 0 ) {
+		$seconds = $shutter < 1 ? '1/' . round( 1 / $shutter ) : (string) round( $shutter, 1 );
+		$exif[]  = array( __( 'Shutter speed', 'contributor-photo-gallery' ), $seconds . ' s' );
+	}
+
+	return $exif;
 }

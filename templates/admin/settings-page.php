@@ -275,6 +275,7 @@ $cpglry_toggle = static function ( $key, $label, $help, $value ) {
 						</select>
 						<p class="cpgs-help"><?php esc_html_e( 'New photos appear after this time, or right away when you clear the cache.', 'contributor-photo-gallery' ); ?></p>
 					</div>
+					<?php $cpglry_toggle( 'enable_popup', __( 'Show photos in a popup', 'contributor-photo-gallery' ), __( 'A click opens the photo and its camera details on your site, with a link to WordPress.org.', 'contributor-photo-gallery' ), $cpglry_options['enable_popup'] ); ?>
 					<?php $cpglry_toggle( 'open_in_new_tab', __( 'Open photos in a new tab', 'contributor-photo-gallery' ), __( 'Photo links go to WordPress.org; this keeps visitors on your site.', 'contributor-photo-gallery' ), $cpglry_options['open_in_new_tab'] ); ?>
 					<?php $cpglry_toggle( 'enable_lazy_loading', __( 'Lazy-load images', 'contributor-photo-gallery' ), __( 'Loads images as visitors scroll, for faster pages.', 'contributor-photo-gallery' ), $cpglry_options['enable_lazy_loading'] ); ?>
 				</section>
