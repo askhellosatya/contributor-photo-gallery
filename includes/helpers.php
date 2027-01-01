@@ -158,10 +158,10 @@ function cpglry_get_exif( $meta ) {
 		$exif[] = array( __( 'ISO', 'contributor-photo-gallery' ), (string) $iso );
 	}
 
-	// Shutter speed arrives as seconds, such as 0.0199.
+	// Shutter speed arrives as seconds, such as 0.0199. Like cameras, show a fraction up to 1/4 s and a decimal above it.
 	$shutter = (float) ( $meta['shutter_speed'] ?? 0 );
 	if ( $shutter > 0 ) {
-		$seconds = $shutter < 1 ? '1/' . round( 1 / $shutter ) : (string) round( $shutter, 1 );
+		$seconds = $shutter <= 0.25 ? '1/' . round( 1 / $shutter ) : (string) round( $shutter, 1 );
 		$exif[]  = array( __( 'Shutter speed', 'contributor-photo-gallery' ), $seconds . ' s' );
 	}
 
