@@ -29,6 +29,25 @@ class CPGLRY_Frontend {
 	}
 
 	/**
+	 * Load the photo popup script. Only galleries with the popup turned on need it.
+	 */
+	private static function enqueue_popup() {
+		if ( wp_script_is( 'cpg-popup' ) ) {
+			return;
+		}
+		wp_enqueue_script( 'cpg-popup', CPGLRY_PLUGIN_URL . 'assets/js/popup.js', array(), CPGLRY_VERSION, true );
+		wp_localize_script(
+			'cpg-popup',
+			'cpglryPopup',
+			array(
+				'close' => __( 'Close', 'contributor-photo-gallery' ),
+				'view'  => __( 'View on WordPress.org', 'contributor-photo-gallery' ),
+				'label' => __( 'Photo details', 'contributor-photo-gallery' ),
+			)
+		);
+	}
+
+	/**
 	 * Load the stylesheet in the head only on pages whose content has a gallery.
 	 * Galleries elsewhere (widgets, templates, archives) load it when they render.
 	 */
@@ -137,6 +156,9 @@ class CPGLRY_Frontend {
 		// Make sure the styles load wherever the gallery is shown.
 		self::register_style();
 		wp_enqueue_style( 'cpg-frontend' );
+		if ( ! empty( $cpglry_options['enable_popup'] ) ) {
+			self::enqueue_popup();
+		}
 
 		ob_start();
 		include CPGLRY_PLUGIN_PATH . 'templates/grid.php';

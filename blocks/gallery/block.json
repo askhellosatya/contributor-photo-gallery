@@ -57,6 +57,9 @@
 		},
 		"lazyLoading": {
 			"type": "boolean"
+		},
+		"popup": {
+			"type": "boolean"
 		}
 	},
 	"supports": {

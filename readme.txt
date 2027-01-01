@@ -33,6 +33,7 @@ Your photos stay hosted on WordPress.org and link back to it, and the gallery pi
 * **Block and shortcode.** Use the block in the block editor, or `[cp_gallery]` anywhere shortcodes work. The block supports wide and full alignment and margin.
 * **Four card styles.** Modern, Polaroid, Circle and Fixed height, in 1 to 6 columns.
 * **Styling without code.** Card background, border style, width and color, shadow, and caption color and alignment, all with a live preview. Set them once for every gallery, or per block.
+* **Photo popup.** Optionally open photos on your site with their camera details (EXIF).
 * **Username or user ID.** Enter either; usernames are resolved for you.
 * **Fast pages.** Photo data is cached (5 minutes to 24 hours) and images lazy-load by default.
 * **Accessible and SEO-friendly.** Photo titles become `alt` text, links are real links to each photo, and colors are yours to set for good contrast.

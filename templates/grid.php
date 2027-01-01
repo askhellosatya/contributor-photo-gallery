@@ -141,7 +141,12 @@ foreach ( $cpglry_photos as $cpglry_photo ) {
 		$cpglry_rel = $cpglry_open_in_new ? 'noopener noreferrer' : '';
 
 		echo '<div class="cpg-photo-card cpg-style-' . esc_attr( $cpglry_card_style ) . '">';
-		echo '<a href="' . esc_url( $cpglry_link ) . '"' . ( $cpglry_target ? ' target="' . esc_attr( $cpglry_target ) . '"' : '' ) . ( $cpglry_rel ? ' rel="' . esc_attr( $cpglry_rel ) . '"' : '' ) . '>';
+		echo '<a href="' . esc_url( $cpglry_link ) . '"';
+		if ( ! empty( $cpglry_options['enable_popup'] ) ) {
+			$cpglry_exif = cpglry_get_exif( $cpglry_photo['_embedded']['wp:featuredmedia'][0]['media_details']['image_meta'] ?? array() );
+			echo ' data-cpg-popup data-cpg-exif="' . esc_attr( wp_json_encode( $cpglry_exif ) ) . '"';
+		}
+		echo ( $cpglry_target ? ' target="' . esc_attr( $cpglry_target ) . '"' : '' ) . ( $cpglry_rel ? ' rel="' . esc_attr( $cpglry_rel ) . '"' : '' ) . '>';
 		echo '<div class="cpg-photo-image"><img src="' . esc_url( $cpglry_image_url ) . '" alt="' . esc_attr( $cpglry_title ) . '"' . ( $cpglry_lazy ? ' loading="lazy"' : '' ) . '></div>';
 
 		if ( $cpglry_show_captions && ! empty( $cpglry_title ) ) {

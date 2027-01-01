@@ -198,6 +198,7 @@ class CPGLRY_Admin {
 		$validated['cache_time']          = array_key_exists( absint( $input['cache_time'] ?? 0 ), self::cache_choices() ) ? absint( $input['cache_time'] ) : 3600;
 		$validated['open_in_new_tab']     = ! empty( $input['open_in_new_tab'] ) ? 1 : 0;
 		$validated['enable_lazy_loading'] = ! empty( $input['enable_lazy_loading'] ) ? 1 : 0;
+		$validated['enable_popup']        = ! empty( $input['enable_popup'] ) ? 1 : 0;
 
 		return $validated;
 	}
